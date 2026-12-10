@@ -1,4 +1,6 @@
 import { router, publicProcedure, protectedProcedure } from "./init";
+import { authRouter } from "./routers/authRouter";
+import { productsRouter } from "./routers/productsRouter";
 import { tenantRouter } from "./routers/tenant";
 import { subscriptionRouter } from "./routers/subscription";
 import { productRouter } from "./routers/product";
@@ -13,6 +15,8 @@ import { z } from "zod";
  * Main tRPC router combining all domain routers
  * 
  * Router structure:
+ * - auth: Authentication (login, logout, get current user)
+ * - products: Product launcher (list, launch, health)
  * - tenant: Manage Quadritech tenants/organizations
  * - subscription: Manage tenant subscriptions and billing
  * - product: Product registry (all 12 services)
@@ -55,7 +59,11 @@ export const appRouter = router({
       };
     }),
 
-  // Domain routers
+  // Phase 1 Core Routers
+  auth: authRouter,
+  products: productsRouter,
+
+  // Domain routers (Phase 2+)
   tenant: tenantRouter,
   subscription: subscriptionRouter,
   product: productRouter,
