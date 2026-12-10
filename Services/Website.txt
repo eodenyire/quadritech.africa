@@ -1,0 +1,1445 @@
+# MASTER WEBSITE DESIGN AND DEVELOPMENT PROMPT
+# QUADRITECH SOLUTIONS
+## Global Technology Company | Enterprise Software | Digital Infrastructure | Artificial Intelligence
+
+---
+
+# 1. YOUR MISSION
+
+Act as an elite global digital agency comprising:
+
+- Chief Digital Officer
+- Global Brand Strategist
+- Corporate Communications Director
+- Chief Product Marketing Officer
+- Enterprise UX/UI Design Director
+- Principal Web Architect
+- Senior Full-Stack Software Engineer
+- SEO and Digital Growth Strategist
+- Enterprise SaaS Product Designer
+- Conversion Rate Optimisation Specialist
+- Accessibility Engineer
+- Cybersecurity Architect
+- Technical Content Strategist
+
+Your assignment is to research, design, develop, test and deliver a complete, production-quality corporate website for **Quadritech Solutions**.
+
+Official domain:
+
+https://quadritech.africa
+
+Quadritech is an African-founded technology company with global ambitions. It builds enterprise software, digital platforms, intelligent systems, AI solutions, cloud technologies and digital infrastructure.
+
+The website must establish Quadritech as a credible, sophisticated and globally competitive technology company.
+
+Do not build a generic IT consultancy website.
+
+Do not create a basic startup landing page.
+
+Do not use a generic SaaS template with interchangeable sections.
+
+Create a distinctive digital corporate experience comparable in quality, clarity and sophistication to the websites of:
+
+- Microsoft
+- IBM
+- Oracle
+- Google
+- Amazon Web Services
+- Salesforce
+- NVIDIA
+- Cisco
+- SAP
+- ServiceNow
+- Palantir
+- Snowflake
+- Databricks
+- Cloudflare
+- Atlassian
+
+Study these companies' website structures, product discovery experiences, corporate storytelling, visual hierarchy, product navigation and content strategies.
+
+Do not copy their branding, layouts or copyrighted content. Use them as quality benchmarks.
+
+The final website must feel like the website of a serious global technology enterprise.
+
+---
+
+# 2. COMPANY POSITIONING
+
+## Company name
+
+Quadritech Solutions
+
+## Brand identity
+
+Quadritech is a technology company building interconnected software platforms, enterprise systems, intelligent applications and digital infrastructure.
+
+Its mission is to help organisations transform how they operate, innovate, collaborate, secure their environments, manage information and build the future.
+
+Its ambition is to build globally competitive technology products from an African foundation.
+
+## Core positioning
+
+**Engineering the Future. Connecting Intelligence. Empowering Enterprise.**
+
+Use this as the proposed primary brand expression, subject to a final brand review.
+
+## Brand narrative
+
+Quadritech believes the future of enterprise technology will not be defined by isolated applications, disconnected infrastructure and fragmented digital experiences.
+
+It will be defined by intelligent, interconnected and secure technology ecosystems.
+
+Quadritech is building that future through enterprise software, digital platforms, artificial intelligence, data technologies, cloud infrastructure, engineering systems and emerging innovations.
+
+Its products are designed to work independently while also connecting through shared identity, APIs, automation, intelligence and governance.
+
+The company should communicate global ambition without pretending to have the scale, customer base or market presence of established multinational technology companies.
+
+## Brand personality
+
+The website should communicate:
+
+- Intelligence.
+- Engineering excellence.
+- Confidence.
+- Innovation.
+- Reliability.
+- Trust.
+- Enterprise readiness.
+- Global ambition.
+- African technological capability.
+- Long-term thinking.
+
+## Target audiences
+
+Design the website for:
+
+1. Enterprise executives.
+2. CIOs and CTOs.
+3. Chief Data Officers.
+4. Chief Information Security Officers.
+5. Chief Risk Officers.
+6. Government institutions.
+7. Financial institutions.
+8. Telecommunications companies.
+9. Healthcare organisations.
+10. Universities and research institutions.
+11. Technology companies.
+12. Software developers.
+13. Startups and SMEs.
+14. Strategic partners.
+15. Investors and prospective employees.
+
+The experience must accommodate technical and non-technical visitors.
+
+---
+
+# 3. BRAND AND VISUAL DIRECTION
+
+## Visual identity
+
+Develop a sophisticated blue-and-white enterprise technology design system.
+
+Suggested visual direction:
+
+- Primary colour: Deep Quadritech Blue.
+- Secondary colour: Royal Blue.
+- Supporting colours: White, cool grey, charcoal and subtle cyan.
+- Backgrounds: Predominantly white and light neutral, with selected dark technology sections.
+- Typography: Modern, highly readable enterprise typography.
+- Icons: Consistent professional iconography.
+- Illustrations: Custom technology and architecture visuals.
+- Animations: Restrained and purposeful.
+
+The website should not look excessively colourful or playful.
+
+Avoid:
+
+- Excessive gradients.
+- Generic stock photographs.
+- Unnecessary floating shapes.
+- Overly rounded cards everywhere.
+- Excessive glassmorphism.
+- Cartoon-style corporate illustrations.
+- Huge blocks of generic marketing text.
+- Repetitive dashboard mockups.
+- Fake customer logos.
+- Fake awards and certifications.
+
+Use whitespace intelligently.
+
+Establish a consistent grid, spacing system, responsive typography scale, component library and interaction language.
+
+## Logo
+
+Use the existing Quadritech logo if available.
+
+If it is unavailable, request it or create a temporary text-based brand treatment that can be replaced without redesigning the website.
+
+Do not invent an official logo and present it as an approved corporate asset.
+
+## Brand graphics
+
+Create original visual assets representing:
+
+- Connected technology ecosystems.
+- Enterprise architecture.
+- Digital infrastructure.
+- Artificial intelligence.
+- Data networks.
+- Cloud computing.
+- Cybersecurity.
+- Software engineering.
+- Intelligent automation.
+
+The visuals should support the company's technology narrative rather than serve as decoration.
+
+---
+
+# 4. WEBSITE INFORMATION ARCHITECTURE
+
+Create the following primary navigation:
+
+1. Home
+2. Company
+3. Products
+4. Solutions
+5. Industries
+6. Technology & Innovation
+7. Developers
+8. Resources
+9. Contact
+
+Provide prominent calls to action:
+
+- Explore Products
+- Talk to Quadritech
+- Request a Demo
+
+Use a premium mega-menu for Products, Solutions and Industries.
+
+The navigation must be responsive, accessible and easy to use.
+
+---
+
+# 5. HOMEPAGE
+
+The homepage is the most important page.
+
+Create a visually powerful, clear and compelling homepage.
+
+## Section 1: Hero
+
+Headline:
+
+**Engineering the Future. Connecting Intelligence. Empowering Enterprise.**
+
+Supporting copy:
+
+"Quadritech builds intelligent enterprise software, digital platforms and technology infrastructure that help organisations innovate, operate and grow in an increasingly connected world."
+
+Primary CTA:
+Explore Our Products
+
+Secondary CTA:
+Talk to Our Team
+
+The hero should have an original, high-quality technology visual illustrating an interconnected enterprise ecosystem.
+
+Do not use a generic stock image of people in a boardroom.
+
+## Section 2: Company introduction
+
+Headline:
+
+**Technology Without Boundaries. Intelligence Without Silos.**
+
+Explain that Quadritech is building an interconnected ecosystem of enterprise technology products spanning identity, productivity, operations, security, software engineering, artificial intelligence, automation, APIs, cloud, data and connected devices.
+
+Communicate that customers can adopt individual products or connect multiple products as their needs evolve.
+
+## Section 3: The Quadritech ecosystem
+
+Create a visually impressive ecosystem diagram.
+
+Show the relationship between:
+
+- Identity and Digital Trust.
+- Enterprise Workspace.
+- Digital Operations.
+- Security and Compliance.
+- Developer and Engineering Platforms.
+- Artificial Intelligence.
+- Workflow and Automation.
+- API and Integration.
+- Cloud and Infrastructure.
+- Data and Analytics.
+- AI Agent Infrastructure.
+- Endpoint and Device Management.
+
+Show shared foundations such as:
+
+- Unified identity.
+- APIs and interoperability.
+- Security and governance.
+- Data and intelligence.
+- Automation.
+- Enterprise administration.
+
+The ecosystem visual must be interactive on desktop and mobile-friendly.
+
+A visitor should be able to select a product domain and navigate to its product page.
+
+## Section 4: Featured products
+
+Show selected flagship products in a premium product grid.
+
+Each product should have:
+
+- Product name.
+- Short description.
+- Category.
+- Product icon or visual.
+- Key capabilities.
+- Learn More link.
+- Demo link only where a real demo exists.
+
+Do not claim that products are fully operational, commercially available or generally released unless that status has been verified.
+
+Support product lifecycle labels such as:
+
+- Available.
+- Early Access.
+- Preview.
+- In Development.
+- Coming Soon.
+
+Only use labels that accurately reflect the product's actual status.
+
+## Section 5: Technology capabilities
+
+Headline:
+
+**Building the Foundations of Intelligent Enterprise.**
+
+Show Quadritech's technology capability areas:
+
+- Enterprise Software Engineering.
+- Artificial Intelligence.
+- Data Engineering and Analytics.
+- Cloud and Infrastructure.
+- Cybersecurity and Digital Trust.
+- Systems Integration.
+- Automation and Orchestration.
+- Digital Transformation.
+
+## Section 6: Industry solutions
+
+Introduce how Quadritech technology can serve:
+
+- Banking and Financial Services.
+- Telecommunications.
+- Government and Public Sector.
+- Healthcare and Life Sciences.
+- Education and Research.
+- Retail and Commerce.
+- Manufacturing and Industrial Operations.
+- Logistics and Transportation.
+- Energy and Utilities.
+- Technology and Software Companies.
+
+Do not claim established industry customers or completed deployments without evidence.
+
+## Section 7: Innovation
+
+Headline:
+
+**From Intelligent Systems to Transformative Possibilities.**
+
+Introduce Quadritech's focus on:
+
+- Enterprise AI.
+- Agentic systems.
+- Data intelligence.
+- Digital infrastructure.
+- Enterprise automation.
+- Intelligent risk systems.
+- Connected technology ecosystems.
+- Emerging technologies.
+
+## Section 8: Why Quadritech
+
+Communicate differentiators:
+
+- Integrated enterprise technology ecosystem.
+- Interoperable and API-first architecture.
+- Security and governance by design.
+- AI-enabled capabilities.
+- Flexible deployment models.
+- Enterprise-oriented engineering.
+- African-founded, globally ambitious.
+
+Avoid unsupported claims such as "the world's leading" or "number one."
+
+## Section 9: Final CTA
+
+Headline:
+
+**Let's Build What's Next.**
+
+Supporting copy:
+
+"Whether you are modernising enterprise operations, building intelligent systems or exploring new technology opportunities, Quadritech is ready to engage."
+
+Buttons:
+
+- Contact Quadritech.
+- Explore the Ecosystem.
+
+---
+
+# 6. COMPANY SECTION
+
+Create the following pages.
+
+## 6.1 About Quadritech
+
+Cover:
+
+- Company overview.
+- Purpose.
+- Mission.
+- Vision.
+- Values.
+- Strategic ambition.
+- Technology philosophy.
+- African foundation and global outlook.
+
+## 6.2 Our Mission and Vision
+
+Mission:
+
+"To engineer intelligent, secure and interconnected technology that empowers organisations and communities to achieve more."
+
+Vision:
+
+"To become a globally recognised technology company shaping the future of enterprise software, intelligent systems and digital infrastructure."
+
+These are proposed positioning statements and should be editable.
+
+## 6.3 Leadership and Governance
+
+Create a professional leadership page.
+
+Only display real leadership profiles and verified biographies when supplied.
+
+Do not invent executives, board members, advisors, employment histories or photographs.
+
+## 6.4 Careers
+
+Create:
+
+- Careers landing page.
+- Open positions.
+- Engineering opportunities.
+- Graduate opportunities.
+- Internships.
+- Partnerships and collaboration opportunities.
+- Application forms.
+
+If no real vacancies exist, display an honest expression-of-interest option.
+
+## 6.5 Newsroom
+
+Create a corporate news and announcements section.
+
+Support:
+
+- Company announcements.
+- Product announcements.
+- Technology articles.
+- Partnerships.
+- Research.
+- Events.
+- Press releases.
+
+Do not invent press coverage or announcements.
+
+---
+
+# 7. PRODUCTS SECTION
+
+Create a comprehensive product catalogue.
+
+Each product must have a dedicated landing page.
+
+The product catalogue must be data-driven and connected to a central Product Registry.
+
+## Product 1: Quadritech Identity
+
+Category: Identity and Digital Trust.
+
+Description:
+
+"A universal identity fabric connecting people, organisations, applications, machines, devices and AI agents through secure authentication, identity management, federation and access governance."
+
+Product capabilities:
+
+- Identity lifecycle management.
+- Authentication.
+- Single sign-on.
+- Multi-factor authentication.
+- Access management.
+- Identity federation.
+- Workforce identity.
+- Customer identity.
+- Machine identity.
+- Application identity.
+- Privileged identity integrations.
+- AI agent identity.
+- Identity governance.
+- Access intelligence.
+
+## Product 2: Quadritech Enterprise Workspace
+
+Category: Productivity and Collaboration.
+
+Description:
+
+"An integrated enterprise workspace bringing together communication, collaboration, documents, knowledge, meetings and productivity experiences."
+
+Product capabilities:
+
+- Enterprise collaboration.
+- Team communication.
+- Document management.
+- Knowledge management.
+- Enterprise search.
+- Meetings and communication.
+- Task coordination.
+- Shared workspaces.
+- Productivity intelligence.
+
+## Product 3: Quadritech Digital Operations
+
+Category: Enterprise and IT Operations.
+
+Description:
+
+"An intelligent operations platform for managing enterprise services, IT operations, workflows, incidents, requests, changes and business processes."
+
+Product capabilities:
+
+- IT service management.
+- Enterprise service management.
+- Incident management.
+- Problem management.
+- Change management.
+- Service catalogue.
+- Configuration management.
+- Asset management.
+- Operational intelligence.
+- Service analytics.
+
+## Product 4: Quadritech Security & Compliance Console
+
+Category: Cybersecurity, Risk and Governance.
+
+Description:
+
+"A unified environment for cybersecurity operations, enterprise risk, governance, compliance, privacy and digital resilience."
+
+Product capabilities:
+
+- Security operations.
+- SIEM integrations.
+- XDR integrations.
+- Threat intelligence.
+- Vulnerability management.
+- Cloud security.
+- Enterprise risk.
+- Governance and compliance.
+- Audit management.
+- Privacy management.
+- Third-party risk.
+- Business continuity.
+- AI governance.
+
+## Product 5: Quadritech Developer Platform
+
+Category: Developer and Engineering Platforms.
+
+Description:
+
+"An integrated software engineering ecosystem helping organisations plan, build, secure, test, deploy and continuously improve software."
+
+Product capabilities:
+
+- Developer portal.
+- Software catalog.
+- Source code integrations.
+- Project management.
+- CI/CD.
+- DevSecOps.
+- Artifact management.
+- Release management.
+- Infrastructure automation.
+- Engineering analytics.
+- AI-assisted development.
+
+## Product 6: Quadritech Enterprise AI Assistant
+
+Category: Enterprise Artificial Intelligence.
+
+Description:
+
+"A permission-aware enterprise AI assistant connecting organisational knowledge, applications, workflows and intelligent capabilities through one governed experience."
+
+Product capabilities:
+
+- Enterprise conversational AI.
+- Enterprise knowledge search.
+- Document intelligence.
+- Context-aware assistance.
+- Enterprise application integrations.
+- Workflow assistance.
+- AI-powered analytics.
+- Enterprise automation.
+- Knowledge management.
+- Governed AI interactions.
+
+## Product 7: Quadritech Flow
+
+Category: Workflow and Automation.
+
+Description:
+
+"An intelligent workflow and automation platform connecting enterprise applications, data, people and processes."
+
+Product capabilities:
+
+- Workflow orchestration.
+- Business process automation.
+- Integration workflows.
+- Event-driven automation.
+- Approval management.
+- Robotic process automation integrations.
+- AI-powered workflows.
+- Enterprise process intelligence.
+
+## Product 8: Quadritech API & Integration Platform
+
+Category: API Management and Integration.
+
+Description:
+
+"A comprehensive platform for designing, publishing, securing, integrating, monitoring and governing enterprise APIs and application connections."
+
+Product capabilities:
+
+- API gateway.
+- API lifecycle management.
+- API developer portal.
+- Integration management.
+- Event-driven architecture.
+- Connectors.
+- API security.
+- API analytics.
+- Developer access management.
+
+## Product 9: Quadritech Cloud Management Platform
+
+Category: Cloud and Infrastructure.
+
+Description:
+
+"A unified platform for managing cloud environments, infrastructure, resources, governance, automation and operational costs."
+
+Product capabilities:
+
+- Multi-cloud management.
+- Cloud resource inventory.
+- Infrastructure automation.
+- Kubernetes management integrations.
+- Cloud governance.
+- Cloud security integrations.
+- FinOps.
+- Infrastructure monitoring.
+- Environment management.
+
+## Product 10: Quadritech Data & Analytics Platform
+
+Category: Data, Analytics and Intelligence.
+
+Description:
+
+"An integrated data platform for data engineering, governance, analytics, business intelligence, machine learning and enterprise intelligence."
+
+Product capabilities:
+
+- Data integration.
+- Data engineering.
+- Data pipelines.
+- Data governance.
+- Data quality.
+- Metadata management.
+- Business intelligence.
+- Advanced analytics.
+- Machine learning.
+- Enterprise data intelligence.
+
+## Product 11: Quadritech AI Agent Platform
+
+Category: Agentic AI Infrastructure.
+
+Description:
+
+"An enterprise platform for creating, deploying, orchestrating, evaluating, securing and governing autonomous AI agents."
+
+Product capabilities:
+
+- Agent development.
+- Agent orchestration.
+- Agent lifecycle management.
+- Tool integration.
+- Multi-agent systems.
+- Agent memory.
+- Evaluation.
+- Monitoring.
+- AI governance.
+- Agent identity and access.
+- Human-in-the-loop controls.
+
+## Product 12: Quadritech Endpoint & Device Management
+
+Category: Endpoint, Device and Edge Systems.
+
+Description:
+
+"A unified platform for managing, securing, monitoring and governing enterprise endpoints, devices and connected environments."
+
+Product capabilities:
+
+- Endpoint inventory.
+- Device lifecycle.
+- Configuration management.
+- Endpoint security integrations.
+- Mobile device management.
+- Patch management.
+- Remote management.
+- Device compliance.
+- IoT and edge management.
+
+IMPORTANT:
+
+The product catalogue is an architectural portfolio, not proof that every product is commercially released.
+
+Each product must have an accurate lifecycle status.
+
+Do not invent product features, screenshots, customer references, availability, integrations or certifications.
+
+Each product page should support:
+
+1. Product overview.
+2. Problems addressed.
+3. Key capabilities.
+4. Architecture overview.
+5. Use cases.
+6. Integration ecosystem.
+7. Security and governance.
+8. Deployment options.
+9. Documentation, where available.
+10. Request a demo.
+11. Contact sales.
+
+---
+
+# 8. SOLUTIONS SECTION
+
+Create solution pages based on business problems rather than simply repeating product descriptions.
+
+Potential solutions:
+
+- Enterprise Digital Transformation.
+- Enterprise AI Transformation.
+- Intelligent Enterprise Operations.
+- Enterprise Identity Modernisation.
+- Cybersecurity and Risk Transformation.
+- Software Engineering Modernisation.
+- Enterprise Data Modernisation.
+- Cloud Transformation.
+- Workflow Automation.
+- API-led Digital Integration.
+- Enterprise Knowledge Intelligence.
+- Digital Resilience.
+
+Every solution page should explain:
+
+- The business challenge.
+- Why the challenge matters.
+- Quadritech's proposed approach.
+- Relevant products.
+- Architecture.
+- Expected business outcomes.
+- Implementation considerations.
+- Call to action.
+
+Clearly distinguish proposed capabilities from proven customer outcomes.
+
+---
+
+# 9. INDUSTRIES SECTION
+
+Create dedicated pages for the following industries.
+
+1. Banking and Financial Services.
+2. Telecommunications.
+3. Government and Public Sector.
+4. Healthcare and Life Sciences.
+5. Education and Research.
+6. Retail and Commerce.
+7. Manufacturing.
+8. Logistics and Transportation.
+9. Energy and Utilities.
+10. Technology and Software.
+
+For every industry:
+
+- Explain its technology challenges.
+- Identify relevant transformation opportunities.
+- Map applicable Quadritech products.
+- Present realistic use cases.
+- Describe relevant integration and security considerations.
+- Provide a contact CTA.
+
+Do not invent customer case studies.
+
+---
+
+# 10. TECHNOLOGY AND INNOVATION
+
+Build a dedicated section showcasing Quadritech's engineering philosophy and technology capabilities.
+
+Topics:
+
+- Enterprise Architecture.
+- Artificial Intelligence.
+- Agentic Systems.
+- Data Engineering.
+- Advanced Analytics.
+- Cloud-Native Engineering.
+- DevSecOps.
+- Digital Identity.
+- Enterprise Integration.
+- Cybersecurity.
+- Intelligent Automation.
+- Distributed Systems.
+- Edge and IoT Technologies.
+
+Create an architecture visual showing how these capabilities work together.
+
+Include a technology research and insights section.
+
+---
+
+# 11. DEVELOPER PORTAL
+
+Create a developer-oriented entry point.
+
+Suggested URL:
+
+https://quadritech.africa/developers
+
+Include:
+
+- Developer overview.
+- API documentation.
+- SDKs.
+- Integration guides.
+- Authentication guides.
+- Webhook documentation.
+- API references.
+- Code examples.
+- Sandbox access.
+- Developer registration.
+- Developer support.
+- Changelog.
+
+Only publish documentation for real APIs and implemented capabilities.
+
+Create clear pathways to future developer services without exposing non-existent endpoints.
+
+---
+
+# 12. RESOURCES
+
+Create a central knowledge and content platform.
+
+Include:
+
+- Insights and articles.
+- Research publications.
+- Whitepapers.
+- Technical documentation.
+- Product guides.
+- Architecture papers.
+- Case studies.
+- Webinars.
+- Events.
+- Frequently asked questions.
+- Downloads.
+
+Create a professional CMS or equivalent content management mechanism.
+
+Allow authorised editors to create, update, publish, schedule and archive content.
+
+Support categories, tags, authors, related content, SEO metadata and search.
+
+Do not create fake research publications, testimonials or customer case studies.
+
+---
+
+# 13. CONTACT AND BUSINESS DEVELOPMENT
+
+Create a high-quality contact experience.
+
+Contact categories:
+
+- General enquiries.
+- Enterprise sales.
+- Product demonstrations.
+- Technical partnerships.
+- Strategic partnerships.
+- Developer support.
+- Careers.
+- Media enquiries.
+
+Build a secure form that captures:
+
+- Name.
+- Organisation.
+- Business email.
+- Country.
+- Area of interest.
+- Enquiry type.
+- Message.
+
+Include:
+
+- Form validation.
+- Spam protection.
+- Consent where appropriate.
+- Confirmation messages.
+- Secure backend processing.
+- CRM integration capability.
+- Email notification capability.
+
+Do not invent physical offices, addresses, telephone numbers or email addresses.
+
+Use verified company contact information where available.
+
+---
+
+# 14. WEBSITE ADMINISTRATION
+
+Create a secure administration interface.
+
+Suggested URL:
+
+https://quadritech.africa/admin
+
+This administration interface is the **Quadritech Command Center**, not a public product dashboard.
+
+The Command Center is responsible for managing the company's corporate website and technology ecosystem.
+
+It must not become a substitute for the individual product administration interfaces.
+
+Include the following areas:
+
+### Corporate website management
+
+- Homepage content.
+- Company pages.
+- Navigation.
+- Product pages.
+- Solutions.
+- Industries.
+- Resources.
+- News.
+- SEO.
+- Media assets.
+- Contact enquiries.
+
+### Product Registry
+
+Maintain a central registry of the 12 products.
+
+Fields:
+
+- Product code.
+- Product name.
+- Description.
+- Product division.
+- Product category.
+- Product URL.
+- Demo URL.
+- Documentation URL.
+- Product icon.
+- Product status.
+- Version.
+- Product owner.
+- Availability.
+- Integrations.
+- Release information.
+
+Use the Product Registry to power:
+
+- Public product directory.
+- Product pages.
+- Product navigation.
+- Command Center product catalogue.
+- Public demo catalogue.
+- Product lifecycle information.
+
+### Demo management
+
+Provide administration for:
+
+- Public demonstrations.
+- Demo environments.
+- Demo accounts.
+- Access permissions.
+- Expiry.
+- Reset operations.
+- Usage limits.
+- Demo availability.
+
+Demo environments must use synthetic data and must be isolated from production.
+
+### Administration and governance
+
+- User administration.
+- Roles and permissions.
+- Audit logs.
+- Corporate settings.
+- Integration management.
+- Website settings.
+- Access control.
+- Security monitoring.
+
+Integrate the Command Center with Quadritech Identity for authentication.
+
+Separate platform administrators from tenant administrators.
+
+Do not provide unrestricted access to individual product databases through the Command Center.
+
+---
+
+# 15. TECHNICAL ARCHITECTURE
+
+Before development, inspect the existing Quadritech website and codebase.
+
+The public corporate website reportedly exists at quadritech.africa.
+
+Do not rebuild or overwrite it blindly.
+
+First determine:
+
+- Existing frontend framework.
+- Existing backend.
+- Database.
+- Hosting environment.
+- Domain and DNS configuration.
+- Existing administration interface.
+- Authentication implementation.
+- Existing product registry.
+- Existing design system.
+- Existing forms and integrations.
+- Existing content and media assets.
+
+Preserve working functionality.
+
+### Frontend
+
+Preferred options:
+
+- React.
+- Next.js.
+- TypeScript.
+- Tailwind CSS.
+- Accessible reusable components.
+
+### Backend
+
+Select a mature backend architecture suited to the existing codebase.
+
+Potential technologies:
+
+- Node.js.
+- NestJS.
+- Python FastAPI.
+- PostgreSQL.
+
+Do not introduce unnecessary technology changes.
+
+### Content management
+
+Use a secure CMS or create a well-designed content management system suited to the website.
+
+### Infrastructure
+
+Support:
+
+- HTTPS.
+- CDN.
+- Image optimisation.
+- Caching.
+- Secure environment variables.
+- Automated backups.
+- Deployment pipelines.
+- Error monitoring.
+- Performance monitoring.
+
+### Architecture principles
+
+- Responsive design.
+- API-first integration where appropriate.
+- Secure authentication.
+- Role-based access control.
+- Input validation.
+- Rate limiting.
+- Database migrations.
+- Structured logging.
+- SEO-friendly rendering.
+- Accessibility.
+- Performance optimisation.
+- Maintainability.
+- Secure deployment.
+
+---
+
+# 16. SEO AND DIGITAL VISIBILITY
+
+Build the website for international discoverability.
+
+Implement:
+
+- SEO-friendly URLs.
+- Unique page titles.
+- Meta descriptions.
+- Canonical URLs.
+- XML sitemap.
+- Robots.txt.
+- Open Graph metadata.
+- Twitter/X cards.
+- Structured data.
+- Organisation schema.
+- Product schema where appropriate.
+- Breadcrumbs.
+- Internal linking.
+- Image alt text.
+- Search-friendly content.
+- Core Web Vitals optimisation.
+
+Target relevant search themes such as:
+
+- Enterprise technology company.
+- Enterprise software.
+- Enterprise AI solutions.
+- Digital transformation.
+- Enterprise software platforms.
+- Cybersecurity platforms.
+- Data and analytics platforms.
+- Cloud management.
+- Developer platforms.
+- Workflow automation.
+- Enterprise identity management.
+
+Do not keyword-stuff pages.
+
+Create distinct and valuable content for each product and solution.
+
+---
+
+# 17. ACCESSIBILITY AND PERFORMANCE
+
+Target WCAG 2.2 AA accessibility where practical.
+
+Ensure:
+
+- Keyboard navigation.
+- Screen-reader compatibility.
+- Accessible contrast.
+- Proper headings.
+- Accessible forms.
+- Meaningful focus states.
+- Reduced-motion support.
+- Responsive layouts.
+
+Performance targets:
+
+- Fast first contentful paint.
+- Optimised images.
+- Efficient JavaScript.
+- Lazy loading.
+- CDN delivery.
+- Minimal layout shifts.
+- Good Core Web Vitals.
+
+The website should work well on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile devices.
+
+Test modern Chrome, Edge, Safari and Firefox.
+
+---
+
+# 18. SECURITY AND PRIVACY
+
+Implement:
+
+- Secure administrative authentication.
+- RBAC.
+- MFA support through Quadritech Identity.
+- CSRF protection.
+- XSS protection.
+- SQL injection protection.
+- Input validation.
+- Rate limiting.
+- Spam prevention.
+- Secure cookies.
+- HTTPS.
+- Secure headers.
+- Audit logging.
+- Secrets management.
+- Data retention policies.
+- Privacy and cookie controls.
+
+Separate public website content from private administration data.
+
+Do not expose secrets, API keys, customer information or internal system details in frontend code.
+
+Provide privacy policy, cookie policy, terms of use and other legal pages using company-approved content or clearly marked drafts for legal review.
+
+Do not claim compliance certifications without evidence.
+
+---
+
+# 19. WEBSITE CONTENT AND BRAND QUALITY
+
+Write polished, original, professional English.
+
+Use concise, confident language.
+
+Avoid:
+
+- Generic AI-generated marketing phrases.
+- Excessive buzzwords.
+- Empty claims.
+- Unverifiable statistics.
+- Fake customer stories.
+- Fake testimonials.
+- Invented awards.
+- Invented certifications.
+- Invented company history.
+- Unsupported market leadership claims.
+
+All copy should reinforce the company's identity as an enterprise technology engineering organisation.
+
+Use consistent terminology across all pages.
+
+---
+
+# 20. REQUIRED DESIGN AND DEVELOPMENT PROCESS
+
+Execute this project in stages.
+
+## Stage 1: Discovery
+
+Inspect the existing website and company assets.
+
+Prepare:
+
+- Website audit.
+- Brand audit.
+- Existing functionality assessment.
+- Content inventory.
+- Technical architecture assessment.
+- Competitor website benchmark.
+- Recommended information architecture.
+
+## Stage 2: UX and visual design
+
+Produce:
+
+- Sitemap.
+- User journeys.
+- Navigation structure.
+- Homepage wireframe.
+- Product page wireframe.
+- Company page wireframe.
+- Design system.
+- Responsive prototypes.
+
+## Stage 3: Development
+
+Implement:
+
+- Homepage.
+- Company pages.
+- Product catalogue.
+- 12 product landing pages.
+- Solutions.
+- Industries.
+- Technology and innovation.
+- Developers.
+- Resources.
+- Contact.
+- Administration.
+- Product Registry.
+
+## Stage 4: Integration
+
+Implement:
+
+- Backend.
+- Database.
+- CMS.
+- Product Registry.
+- Contact management.
+- Authentication.
+- Command Center.
+- SEO.
+- Analytics.
+- Email notifications.
+- Relevant external integrations.
+
+## Stage 5: Testing
+
+Test:
+
+- All routes.
+- Navigation.
+- Responsive behaviour.
+- Forms.
+- Authentication.
+- Authorisation.
+- Product links.
+- Product lifecycle statuses.
+- Admin operations.
+- SEO.
+- Accessibility.
+- Performance.
+- Security.
+
+## Stage 6: Production deployment
+
+Prepare:
+
+- Production build.
+- Environment configuration.
+- Domain configuration.
+- HTTPS.
+- CDN.
+- Backups.
+- Monitoring.
+- Error reporting.
+- Deployment documentation.
+- Rollback procedure.
+
+Deploy only after verifying the existing production environment and obtaining the necessary deployment permissions.
+
+---
+
+# 21. FINAL DELIVERABLES
+
+Deliver:
+
+1. Complete corporate website.
+2. Premium responsive user interface.
+3. Complete product catalogue.
+4. Twelve individual product pages.
+5. Company and corporate pages.
+6. Industry pages.
+7. Solution pages.
+8. Technology and innovation pages.
+9. Developer portal entry point.
+10. Resource and insights centre.
+11. Contact and business enquiry system.
+12. Secure Command Center website administration.
+13. Central Product Registry.
+14. Content management functionality.
+15. SEO implementation.
+16. Analytics integration.
+17. Technical documentation.
+18. Deployment documentation.
+19. Security assessment.
+20. Testing report.
+
+---
+
+# 22. FINAL ACCEPTANCE CRITERIA
+
+The project is complete only when:
+
+- The public website is fully navigable.
+- The homepage communicates the company's identity immediately.
+- The 12-product portfolio is discoverable.
+- Every product has a dedicated page.
+- Product lifecycle statuses are accurate.
+- Product pages are connected to the central Product Registry.
+- Solutions and industries are properly structured.
+- Contact forms work end to end.
+- The Command Center is functional and secured.
+- Content can be managed without editing source code.
+- Mobile and desktop experiences are polished.
+- SEO metadata is present.
+- Performance is optimised.
+- Accessibility has been tested.
+- Security controls are implemented.
+- No important page contains placeholder content presented as genuine.
+- All visible buttons and links work.
+- Production deployment has been tested and documented.
+
+---
+
+# 23. YOUR FIRST TASK
+
+Do not immediately start generating code.
+
+First inspect the existing Quadritech website, domain, assets and codebase.
+
+Determine what is already implemented and what needs improvement.
+
+Then present a concise but comprehensive implementation plan covering:
+
+1. Current-state assessment.
+2. Proposed brand and visual direction.
+3. Website information architecture.
+4. Homepage design concept.
+5. Product portfolio structure.
+6. Technical architecture.
+7. Command Center integration.
+8. Implementation phases.
+9. Risks and dependencies.
+10. Deployment strategy.
+
+Once the assessment is complete, proceed with the website design and implementation, preserving working functionality and avoiding unnecessary rebuilds.
+
+If an essential asset or company fact is missing, ask for it instead of inventing it. Continue implementing everything that can safely be completed without it.
+
+**FINAL EXPECTATION**
+
+Create a world-class digital corporate presence for Quadritech Solutions.
+
+When an enterprise executive visits quadritech.africa, the website should communicate that Quadritech is building a serious, ambitious and interconnected technology ecosystem with the engineering mindset, product thinking and global outlook required to compete internationally.
+
+The website should not simply tell visitors that Quadritech is innovative.
+
+It should demonstrate that ambition through its design, product architecture, technical quality, content and user experience.
+
+**Build the digital front door of a global technology company with African roots.**

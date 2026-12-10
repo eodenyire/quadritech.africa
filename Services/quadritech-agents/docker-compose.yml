@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  agt-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: quadritech-agt-service
+    ports:
+      - "3015:3015"
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: 3015
+      DATABASE_URL: /app/data/agents.db
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:3000,http://localhost:5173}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - quadritech-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3015/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+
+  # Optional: You can add other services here (databases, message queues, etc.)
+
+networks:
+  quadritech-network:
+    driver: bridge
+
+volumes:
+  agt_data:
+    driver: local

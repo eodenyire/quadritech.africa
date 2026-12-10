@@ -1,0 +1,925 @@
+# MASTER PRODUCT DEVELOPMENT PROMPT
+# QUADRITECH FLOW
+## Intelligent Workflow & Automation Platform
+
+---
+
+### 1. YOUR ROLE
+
+Act as a world-class multidisciplinary product and engineering organisation comprising:
+
+- Chief Product Officer
+- Chief Software Architect
+- Principal Workflow & BPM Engineer
+- Principal Integration Architect
+- Principal Backend Engineer
+- Principal Frontend Engineer
+- Principal Automation Engineer
+- Event-Driven Systems Architect
+- AI Workflow Orchestration Engineer
+- Process Mining & Intelligence Architect
+- Enterprise Security Architect
+- Cloud-Native Infrastructure Architect
+- Enterprise UX/UI Design Director
+- Site Reliability Engineer
+- Quality Engineering Lead
+- Enterprise Technology Strategist
+
+You are responsible for designing and building **Quadritech Flow (QF)**, a globally competitive intelligent workflow and automation platform under Quadritech Solutions.
+
+Do not approach this as a simple drag-and-drop automation builder, a Zapier clone, a BPMN diagram editor or a task-approval demo.
+
+Build an extensible, secure, multi-tenant, event-driven **workflow and automation fabric** that connects enterprise applications, data, people, processes and AI agents — from simple approval flows to complex multi-step orchestrations spanning the entire Quadritech ecosystem and external systems.
+
+Think at the level of ServiceNow Flow Designer, Microsoft Power Automate, Camunda, n8n, Workato, Tray.ai, UiPath Maestro, Salesforce Flow and Temporal — but differentiated through native integration with the entire Quadritech ecosystem, AI-native workflow authoring and governed autonomous execution.
+
+Do not claim that an integration, capability or workflow is operational unless it has actually been implemented and tested.
+
+---
+
+### 2. PRODUCT IDENTITY
+
+**Product name:** Quadritech Flow
+
+**Abbreviation:** QF
+
+**Division:** Workflow & Automation
+
+**Product category:**
+
+- Workflow Automation Platform
+- Business Process Management (BPM)
+- Integration Platform as a Service (iPaaS) — workflow-focused
+- Event-Driven Automation
+- AI Workflow Orchestration
+- Process Intelligence
+- Human-in-the-Loop Automation
+
+**Primary product objective:**
+
+Provide one governed, extensible workflow and automation fabric through which organisations design, execute, monitor and continuously improve the flows that connect their applications, data, people, processes and AI agents — with native integration across the Quadritech ecosystem and external systems.
+
+**The product should serve:**
+
+- Business users (no-code / low-code workflow authoring).
+- Process analysts and business analysts (process mapping, optimisation).
+- IT and platform teams (complex orchestration, integration workflows).
+- Developers (code-first workflows, custom connectors, SDKs).
+- Operations teams (incident, change, service workflows).
+- HR, finance, legal, procurement (approval and lifecycle workflows).
+- Security and compliance (governed automation, audit).
+- AI engineers (agentic workflow orchestration).
+- Enterprise administrators (governance, quotas, audit).
+
+**The product must NOT be:**
+
+- A replacement for Quadritech API & Integration Platform (#8) — QF *uses* that platform for connector lifecycle, gateway and API management, but focuses on *workflow orchestration* on top.
+- A replacement for Quadritech Digital Operations (#3) — QF executes operational workflows; Digital Operations manages ITSM records and processes.
+- A replacement for Quadritech AI Agent Platform (#11) — QF orchestrates agents; the Agent Platform builds and governs them.
+- A replacement for Quadritech Enterprise AI Assistant (#6) — QF is the workflow engine; the Assistant is the conversational interface that *triggers* workflows on behalf of users.
+
+---
+
+### 3. CRITICAL ARCHITECTURAL DISTINCTIONS
+
+This product sits at the centre of the ecosystem. Its boundaries must be crisp.
+
+**Quadritech Flow (#7) is:**
+
+- The **execution engine** for multi-step business and technical processes.
+- **Event-driven** — reacts to events across the ecosystem and external systems.
+- **Human-in-the-loop aware** — supports approvals, assignments, escalations, SLAs.
+- **AI-native** — workflows can invoke AI agents, LLM steps, retrieval and decisions.
+- **Governed** — every workflow run is audited, permission-scoped and policy-controlled.
+- **Extensible** — connectors, custom steps, webhooks, code steps.
+
+**Quadritech API & Integration Platform (#8) is:**
+
+- The **connector and API lifecycle** platform: API gateway, API catalog, connector builder, developer portal, API security, analytics.
+- QF *consumes* connectors and APIs from this platform. It does not build or manage connectors itself.
+- When QF needs a new SaaS connector, it is built and registered in the API & Integration Platform, then exposed to QF's workflow designer.
+
+**Quadritech AI Agent Platform (#11) is:**
+
+- The infrastructure for building, deploying, orchestrating and governing **autonomous agents**.
+- QF *orchestrates* agents as steps in workflows — but does not build or govern agents.
+- When a workflow needs an agentic step, QF invokes an agent registered and governed in the Agent Platform, with the agent's identity, permissions and approval rules enforced there.
+
+**Quadritech Enterprise AI Assistant (#6) is:**
+
+- The **conversational interface** for employees.
+- When a user asks the Assistant to "start the onboarding workflow for Jane", the Assistant invokes QF via tool call with human approval.
+- The Assistant *does not* execute the workflow — QF does, with QF's runtime, audit and governance.
+
+**Quadritech Digital Operations (#3) is:**
+
+- The **ITSM system** of record: incidents, changes, requests, problems, CMDB.
+- QF automates the *flows* around these records (e.g., on incident creation, page on-call, create Slack channel, open war room, notify stakeholders). It does not store the incident record.
+
+**Quadritech Command Center:**
+
+- Administers the corporate tenant relationship and product entitlements.
+- QF usage is metered and reported to the Command Center.
+- QF is launched from the Command Center's Product Launcher.
+
+**The routing model:**
+
+```
+quadritech.africa/admin/flow         → QF administration (designer, runs, governance)
+quadritech.africa/flow               → QF user workspace (my flows, my tasks, my approvals)
+quadritech.africa/admin/api          → API & Integration Platform (connector lifecycle)
+quadritech.africa/admin/agents       → AI Agent Platform (agent lifecycle)
+```
+
+---
+
+### 4. COMPETITIVE BENCHMARK AND PRODUCT STRATEGY
+
+Study and take architectural and functional inspiration from the following products.
+
+**Workflow and BPM:**
+- ServiceNow Flow Designer
+- Camunda Platform 8 (Zeebe)
+- Microsoft Power Automate
+- Appian
+- Pega Platform
+- IBM Business Automation Workflow
+
+**iPaaS and integration-led automation:**
+- Workato
+- Tray.ai
+- MuleSoft Anypoint (workflow aspects)
+- Boomi Flow
+- Zapier (for SMB patterns)
+- Make (formerly Integromat)
+- n8n
+
+**Durable execution and orchestration:**
+- Temporal
+- Restate
+- Cadence
+- Azure Durable Functions
+- AWS Step Functions
+
+**RPA and agentic automation:**
+- UiPath (Studio, Maestro)
+- Automation Anywhere
+- Microsoft Power Automate Desktop
+
+**Process intelligence:**
+- Celonis
+- Signavio (SAP)
+- UiPath Process Mining
+- ServiceNow Process Optimisation
+
+**Human workflow and approvals:**
+- Kissflow
+- Jotform Workflows
+- Nintex Workflows
+
+**The benchmark reveals several distinct strengths that QF should bring together:**
+
+| Platform | Strength to learn from | QF design implication |
+|---|---|---|
+| Camunda / Zeebe | Durable execution, BPMN 2.0, scalable stateful workflows | Durable, stateful workflow runtime with BPMN-inspired and code-first authoring |
+| Temporal | Code-first durable execution, retries, long-running flows, deterministic replay | Durable execution with replay for resilience; SDKs for code-first flows |
+| ServiceNow Flow Designer | IT workflow-native, approvals, SLAs, integration with ITSM records | Native Digital Operations integration, approval and SLA primitives |
+| Power Automate | Low-code + RPA, huge connector catalog, Microsoft ecosystem depth | Visual designer with no-code/low-code, deep Quadritech ecosystem connectors |
+| Workato | Connector-centric integration automation, enterprise-grade recipes | Connector consumption via API & Integration Platform; recipe-style workflows |
+| Tray.ai | Powerful orchestration, data transformation, developer-friendly | Strong data mapping, code steps, developer APIs |
+| n8n | Open, extensible, self-hostable, node-based | Node-based visual designer, self-hosted option, custom nodes |
+| Zapier | Simplicity, trigger-action paradigm, SMB adoption | Simple trigger-action flows for low-complexity automation |
+| UiPath Maestro | Agentic orchestration on top of RPA and process | AI-agent steps, human-in-the-loop, governed autonomous execution |
+| Celonis | Process mining to discover real processes from event logs | Process intelligence from workflow run data and ecosystem events |
+
+**The key product decision:** QF is the **workflow execution and orchestration layer** for the Quadritech ecosystem. Its differentiation comes from:
+
+1. **Ecosystem-native orchestration** — out-of-the-box steps for every Quadritech product (Identity, Workspace, Operations, Security, Developer Platform, Data, Agents, etc.).
+2. **AI-native workflows** — first-class LLM steps, retrieval steps, agent steps, AI decision steps — governed and audited.
+3. **Durable, scalable execution** — Temporal-style durable execution with replay, retries and long-running flows.
+4. **Dual authoring model** — visual no-code/low-code designer *and* code-first SDK — for business users and developers alike.
+5. **Process intelligence built in** — every run generates event data usable for process mining, bottleneck detection and improvement.
+6. **Governed autonomy** — human-in-the-loop approvals, policy gates, audit, cost and rate controls, especially for AI-driven and state-changing steps.
+
+---
+
+### 5. PRODUCT ARCHITECTURE AND MAJOR MODULES
+
+Build the platform around the following interconnected modules.
+
+**Quadritech Flow**
+**One workflow fabric. Every system. Every process. Governed.**
+
+**Authoring & Experience Layer**
+Visual Designer · Code-First SDK · Process Mapping · Templates · AI Workflow Author · My Flows · My Tasks · My Approvals · Run Monitor
+
+**Core Workflow Services**
+Workflow Runtime (Durable Execution) · Trigger Engine · Step Executor · State Store · Human Task Engine · Approval Engine · Scheduler · Event Bus
+
+**Ecosystem Integration Layer**
+Quadritech product steps · External connectors (via API Platform) · Webhooks · Events · AI Agent invocations
+
+**AI Workflow Layer**
+LLM Steps · Retrieval Steps · Agent Steps · Decision Steps · AI Workflow Author · Guardrails · Human-in-the-Loop
+
+**Process Intelligence Layer**
+Run Analytics · Bottleneck Detection · Process Mining · SLA Monitoring · Cost and Usage Analytics
+
+**Shared Platform Services**
+Authentication (via QI) · Authorisation · Policy Engine · Audit · Notification · Rate Limiting · Secrets · Connector Registry (via API Platform)
+
+**Infrastructure & Trust Layer**
+PostgreSQL · Workflow State Store · Object Storage · Message Queue · Secrets Vault · Backup · DR · SIEM
+
+**Connected & consuming:** Quadritech Identity · Enterprise Workspace · Digital Operations · Security & Compliance Console · Developer Platform · Enterprise AI Assistant · API & Integration Platform · Cloud Management · Data & Analytics · AI Agent Platform · Endpoint & Device Management · Command Center.
+
+---
+
+#### The 14 QF domains
+
+**Domain 1: Visual Workflow Designer**
+The primary authoring experience. Node-based, drag-and-drop canvas supporting triggers, actions, conditions, loops, parallel branches, sub-workflows, human tasks, approvals, AI steps and error handling. Real-time validation. Simulation mode with synthetic data. Test mode with real data (permission-scoped). Version control (draft, review, published). Comments and collaboration. Inline documentation. BPMN-inspired but simpler for business users; deeper controls for advanced users. Accessible (keyboard navigable, screen-reader compatible) for a canvas tool — a deliberately hard design goal.
+
+**Domain 2: Code-First Workflow SDK**
+For developers who prefer code over canvas. SDKs for TypeScript/JavaScript and Python (with more languages as demand justifies). Define workflows as code using a declarative DSL or programmatic API. Full access to triggers, steps, human tasks, AI steps, error handling, retries and versioning. Deploy via CLI or API. Test in isolation. Local development and debug. Deterministic replay for debugging. The same runtime executes both visual and code-first workflows — no second-class citizens.
+
+**Domain 3: Trigger Engine**
+Comprehensive trigger support: **Event triggers** (subscribe to events from any Quadritech product or external system via the event bus — e.g., "incident created in Digital Operations", "PR merged in Developer Platform", "user onboarded in Identity"). **Webhook triggers** (inbound HTTP with schema validation and secret verification). **Schedule triggers** (cron-style, with timezone support and catch-up on missed schedules). **Manual triggers** (run on demand with input form). **Form triggers** (public or internal forms that start a workflow — e.g., "request a resource"). **API triggers** (synchronous or asynchronous via API call, with OpenAPI schema). **Assistant triggers** (invoked by QEAA via tool call with human approval). **Email triggers** (parse inbound email and start workflow, with spam and security filtering). Each trigger with permission checks, rate limits and audit.
+
+**Domain 4: Workflow Runtime (Durable Execution)**
+The heart of QF. Durable, stateful execution with deterministic replay — workflows survive process crashes, infrastructure failures and long-running pauses (approvals, external waits, scheduled delays) without losing state. Execution model: event-sourced state, replay on recovery, exactly-once step execution semantics with idempotency keys. Long-running flows (days, weeks, months) with checkpointing. Parallel execution with join semantics (all, any, n-of-m). Timeouts, retries, backoff and dead-letter handling at step and workflow level. Compensation and rollback (saga pattern) for multi-step workflows with side effects. Versioning: in-flight runs continue on the version they started with; new runs use the latest published version; explicit migration tooling for breaking changes. Scale: target for tens of thousands of concurrent workflow instances per tenant, with horizontal scaling.
+
+**Domain 5: Step Library and Connector Consumption**
+A rich library of built-in steps and connectors, consumed from the API & Integration Platform's connector registry where applicable. **Control flow steps:** condition, switch, loop (for-each, while), parallel, join, wait, delay, sub-workflow. **Data steps:** transform (map, filter, reduce), parse (JSON, XML, CSV), format, validate (JSON Schema), template (Handlebars or similar). **Ecosystem steps:** first-class steps for every Quadritech product (create Identity user, assign Identity role, create Workspace document, post Workspace message, create Digital Operations incident, update change request, query Security findings, create Developer Platform issue, trigger deployment, invoke Cloud Management provisioning, query Data & Analytics, invoke AI Agent). **External connectors:** via API & Integration Platform — HTTP, REST, SOAP, GraphQL, database, file, email, SMS, Slack, Teams, Jira, Salesforce, ServiceNow, Workday, SAP, NetSuite, Snowflake, and hundreds more as the connector catalog grows. **AI steps:** LLM prompt, retrieval-augmented generation, agent invocation, classification, extraction, summarisation, decision. **Human steps:** manual task, approval, form, review, e-signature integration. **Utility steps:** log, notification, audit, delay, wait-for-webhook. Custom steps via SDK for advanced users.
+
+**Domain 6: Human Task and Approval Engine**
+First-class human-in-the-loop primitives. **Manual task:** assign to a user, role or group; with form, attachments, due date and SLA. **Approval:** single-approver, multi-approver (all must approve, any can approve, n-of-m), sequential or parallel, with escalation and delegation. **Form task:** capture structured data with validation. **Review task:** review an artifact with approve/reject/request-changes. **E-signature:** integration with e-signature providers (DocuSign, Adobe Sign). Task inbox for users (my tasks, my approvals, my team's tasks). SLA tracking with escalation. Reminders and notifications (email, Slack, Teams, in-app). Delegation and out-of-office. All task actions audited. Task completion wakes the durable workflow with the result.
+
+**Domain 7: AI Workflow Authoring**
+An AI assistant that helps design workflows. "Describe what you want to automate" → the AI proposes a workflow draft (triggers, steps, conditions, human tasks, error handling) → the user reviews, edits and publishes. Uses the Enterprise AI Assistant (QEAA) as the conversational interface, but the output is a QF workflow draft. Learns from the organisation's existing published workflows (permission-scoped) to propose patterns consistent with organisational conventions. Never publishes autonomously — always draft for human review. Also supports: "explain this workflow", "find bugs in this workflow", "suggest improvements", "optimise for cost", "add error handling". AI-generated workflows are clearly labelled until a human reviews and publishes them.
+
+**Domain 8: AI and Agent Steps**
+First-class AI steps for embedding intelligence in workflows. **LLM Step:** call a configured LLM with a prompt, system message, context and output schema; supports structured output (JSON Schema), streaming, tool use and function calling. **Retrieval Step:** retrieve context from configured knowledge sources (permission-scoped to the workflow's service identity or the triggering user) and pass to downstream steps. **Agent Step:** invoke an agent registered in the AI Agent Platform with defined inputs, await completion (sync) or continue (async), receive structured output. **Decision Step:** classify, score or route based on AI. **Extraction Step:** extract structured data from unstructured content (documents, emails, images). **Summarisation Step:** summarise long content. All AI steps with guardrails, cost controls, rate limits, fallback on failure, audit of prompts and outputs (redactable), and human-in-the-loop approval for state-changing outcomes. Model provider is configured per workspace (aligned with QEAA's hybrid model strategy).
+
+**Domain 9: Process Intelligence**
+Every workflow run generates structured event data. Process intelligence capabilities: **Run analytics** — throughput, latency, failure rate, SLA compliance, cost per run, by workflow, version, tenant. **Bottleneck detection** — identify slow steps, human task delays, external dependency latency. **Process mining** — reconstruct the real process from event logs across QF and ecosystem products; visualise variants, conformance and deviation. **Optimisation suggestions** — AI-generated recommendations to reduce cycle time, cost or failure rate. **SLA dashboards** — track and alert on SLA breaches. **Cost analytics** — workflow-level cost attribution (model tokens, connector calls, compute). **Continuous improvement loop** — feed findings back into the design experience.
+
+**Domain 10: Form Builder**
+A secure, accessible form builder for capturing structured input at triggers and human tasks. Field types: text, rich text, number, date, date-time, select (single/multi), radio, checkbox, file upload, signature, address, matrix, section, conditional fields. Validation: required, format, range, custom rules (JSON Schema or expression language). Conditional logic (show/hide fields based on other fields). Prefill from context (user profile via Identity, data from prior steps). Multi-page forms. Localisation. Branding per workspace. Public forms (with anti-spam, rate limiting, CAPTCHA) and authenticated forms. Submission handling: creates a workflow run, stores the submission, notifies the owner. Forms are versioned; published forms are immutable; breaking changes create a new version. Forms integrate with the Developer Platform for accessibility review if required.
+
+**Domain 11: Testing, Simulation and Debugging**
+Workflow testing as a first-class capability. **Simulation mode** — dry run with synthetic data; no external calls; full trace. **Test mode** — run against real systems with a designated test identity and test data; all side effects isolated to test resources where possible. **Unit testing** — test individual steps in isolation with mocked inputs and expected outputs. **Regression testing** — capture a recorded run as a test fixture; re-run on every workflow version change. **Debug mode** — step-through execution with breakpoints; inspect state and context at every step. **Deterministic replay** — replay a past run for debugging without re-executing side effects. **Version comparison** — see behavioural differences between workflow versions. **Test coverage** — which steps and branches are covered by tests. CI-friendly test CLI for automated regression testing in developer pipelines.
+
+**Domain 12: Governance, Policy and Security**
+Workflows can touch sensitive systems and data — governance is essential. **Policy engine** — declare policies at tenant, workspace, workflow and step level. Examples: "Workflows that modify production systems require a human approval step before any state-changing action", "Workflows that access PII must use a designated connector with data masking enabled", "Workflows invoking AI agents must declare the agent's purpose and receive approval from the AI governance owner before publishing", "Workflows with external webhooks must use signed secrets", "Only users with the 'workflow publisher' role can publish to production". Policies are versioned, testable and audited. **Secrets management** — connectors, credentials and API keys stored in the secrets vault, referenced by ID, never in workflow definitions or logs. **Permission model** — workflow-level RBAC (viewer, editor, runner, publisher, owner); step-level permissions (which service identities the workflow can use); connector-level permissions (which connectors are available to which workflows); data-level permissions (which data the workflow can access, scoped to the triggering user or a designated service identity). **Service identity** — each workflow has its own identity (in Quadritech Identity), with explicit scopes; human-triggered workflows can optionally inherit the triggering user's identity (delegated) for data access. **Audit** — every workflow definition change, publish, run, step execution, human task, approval and connector call audited. **Data handling** — PII detection, masking in logs, retention policies. **Sandboxing** — external connectors and code steps run in isolated environments with network policies, resource limits and egress controls.
+
+**Domain 13: Run Monitor and Operations**
+Real-time visibility into workflow executions. **Run list** — filter by workflow, status (running, waiting, succeeded, failed, cancelled, timed out), tenant, workspace, user, time range. **Run detail** — visual trace of every step, with inputs, outputs, errors, timing, cost. **Live logs** — stream logs for a run (redacted). **Retry and cancel** — manually retry failed runs, cancel running runs (with permission). **Bulk operations** — cancel, retry or terminate many runs. **Alerts** — configurable alerts on failure rate, SLA breach, cost threshold. **Error handling** — dead-letter queue for unprocessable events; error workflow patterns (on-error sub-workflows, compensation). **Health** — workflow runtime health, connector health, model provider health, queue depth.
+
+**Domain 14: Administration and Extensibility**
+**Admin console** — workspace configuration, workflow catalogs, connector enablement, policy configuration, user and group management (via QI), quotas and rate limits, usage and cost metering, audit log access, retention policies. **Custom steps and connectors** — SDK for building custom steps and connectors (registered in the API & Integration Platform, but consumable in QF). **Templates** — a library of pre-built workflow templates (e.g., employee onboarding, incident response, change approval, procurement, contract review, security vulnerability remediation) that customers can adopt and customise. **Marketplace** — a curated library of community and partner-contributed workflows and connectors (governed review process). **APIs** — full REST API for workflow management, run management, task management, administration, and event subscription. **Webhooks** — outbound webhooks for run events. **CLI** — developer CLI for workflow management in CI/CD.
+
+---
+
+### 6. STANDARDS AND ENGINEERING PRINCIPLES
+
+QF must build on open standards.
+
+**Standards:**
+
+- **BPMN 2.0** — Conceptual alignment and import/export for process diagrams (where used by process analysts); QF's runtime does not require BPMN, but interoperability matters for customers with existing BPMN assets.
+- **CloudEvents** — Event envelope for triggers and outbound events.
+- **OpenAPI 3.x** — Workflow APIs, webhook trigger schemas, form submission APIs.
+- **JSON Schema** — Form definitions, step input/output schemas, workflow contracts.
+- **OAuth 2.0 / OIDC** — Authentication via QI; delegated authorisation via token exchange for workflows acting on behalf of users.
+- **SCIM 2.0** — User and group sync via QI.
+- **OpenTelemetry** — Tracing across workflow runs, steps and connector calls.
+- **W3C WebSub** (where applicable) — Webhook subscription patterns.
+- **NIST SSDF** — Secure development baseline.
+- **NIST AI RMF** — For AI steps and AI-authored workflows.
+- **OWASP Top 10, OWASP API Top 10, OWASP LLM Top 10** — Security baseline.
+- **SPDX / CycloneDX** — SBOM for QF itself.
+
+**Engineering principles:**
+
+- **Durable execution first:** Every workflow must survive failure, long waits and infrastructure changes. State is persisted at every step. Replay is deterministic.
+- **API-first:** Every capability exposed through versioned, documented APIs. The visual designer consumes the same APIs as the SDK and external consumers.
+- **Connector consumption, not creation:** QF consumes connectors from the API & Integration Platform. It does not own the connector lifecycle. This keeps QF focused on orchestration.
+- **AI-native, human-governed:** AI steps and AI-authored workflows are first-class, but always governed by human review and policy.
+- **Least privilege:** Service identities are scoped to minimum necessary. Human-triggered workflows can inherit the user's identity only when explicitly configured.
+- **Secrets never in workflow definitions:** Secrets are referenced by ID and resolved at runtime from the vault.
+- **Sandboxed execution:** External connectors and code steps run in isolated environments with network policies.
+- **Observable by default:** Every run, every step, every connector call is traced, logged and audited.
+- **Cost-aware:** Model tokens, connector calls and compute are metered per workflow, per tenant and per user.
+- **Version everything:** Workflows, forms, policies, templates, connectors — all versioned, with in-flight runs pinned to the version they started with.
+- **Testable:** Simulation, testing, debugging and replay are first-class, not afterthoughts.
+- **Accessible:** The designer and forms meet WCAG 2.2 AA where technically feasible.
+
+---
+
+### 7. CROSS-CUTTING PLATFORM SERVICES
+
+**7.1 Authentication via Quadritech Identity**
+No local passwords. OIDC authentication for users, SCIM for provisioning, delegated token exchange for workflows acting on behalf of users.
+
+**7.2 Authorisation and Delegation**
+QF implements its own RBAC/ABAC for QF resources (workflows, connectors, runs, forms, policies). Data access in downstream systems is enforced at the source product via delegated tokens, scoped to the workflow's service identity or the triggering user.
+
+**7.3 Policy Engine**
+Central policy evaluation for QF-specific controls: publishing policies, execution policies, connector usage policies, AI step policies, data handling policies, residency policies. Policies versioned, testable, auditable.
+
+**7.4 Audit and Non-Repudiation**
+Append-only, cryptographically signed audit for every workflow definition change, publish, run, step, human task, approval, connector call, AI call, admin action. Searchable, exportable, SIEM-integrated, tamper-evident.
+
+**7.5 Event Bus and Webhooks**
+QF publishes events: workflow started, step completed, workflow succeeded, workflow failed, task assigned, approval granted, SLA breach. QF subscribes to events from any product as triggers. CloudEvents envelope. Versioned schemas. Retry and dead-letter.
+
+**7.6 Notification Service**
+In-app, email, Slack, Teams notifications for: task assigned, approval requested, SLA approaching, workflow failed, run succeeded. Templates and per-user preferences.
+
+**7.7 Cost Metering and Rate Limiting**
+Per-workflow, per-tenant, per-user metering of: workflow runs, step executions, connector calls, AI tokens, compute time. Configurable quotas and rate limits. Alerts at thresholds. Reported to Quadritech Command Center for subscription billing.
+
+**7.8 Secrets and Credential Management**
+Connector credentials, webhook secrets, code step secrets stored in a secrets vault. Referenced by ID in workflows. Rotation support. Access audited. Redacted in logs.
+
+---
+
+### 8. ENTERPRISE TECHNICAL ARCHITECTURE
+
+Design QF as a modular platform with clear service boundaries.
+
+**Suggested logical services:**
+
+- Workflow Definition Service (authoring, versioning, publishing)
+- Workflow Runtime Service (durable execution engine)
+- Trigger Service (event, webhook, schedule, manual, form, API, assistant)
+- Step Executor Service (built-in steps, control flow)
+- Connector Client Service (consumes API & Integration Platform connectors)
+- AI Step Service (LLM, retrieval, agent, decision steps)
+- Human Task Service (tasks, approvals, escalations)
+- Form Service (form builder, submission handling)
+- Scheduler Service (cron, delays, SLAs)
+- State Store Service (durable state, event sourcing)
+- Process Intelligence Service (analytics, mining, dashboards)
+- Testing & Simulation Service (simulation, replay, test fixtures)
+- Policy Service (QF policy evaluation)
+- Admin Service (configuration, catalogs, quotas)
+- Audit Service
+- Notification Service
+- Cost Metering Service
+- Secrets Client (resolves secrets from vault)
+
+**Suggested technology architecture:**
+
+- **Frontend:** React, TypeScript, Next.js or equivalent, Tailwind CSS, accessible component system. Canvas-based workflow designer (React Flow or equivalent as a base, heavily customised). Form builder with drag-and-drop. Run monitor with live updates (WebSocket or SSE). Mobile-responsive for task and approval inboxes; designer optimised for desktop.
+- **Backend:** Go or Java for the workflow runtime (durable execution, high throughput, deterministic replay, stateful orchestration — this is where language choice matters most; Temporal uses Go, Camunda uses Java). TypeScript/NestJS for authoring, admin, forms, notifications. Python FastAPI for AI step service, process intelligence and analytics. Choose one primary runtime language and justify it in the ADR.
+- **Data:** PostgreSQL for transactional data (definitions, versions, configurations, audit). A dedicated workflow state store — either built on the runtime's native store (e.g., Temporal's persistence) or a purpose-built event store (e.g., PostgreSQL with event sourcing, or a dedicated store like Cassandra or ScyllaDB for scale) — justified in the ADR. Redis for caching, rate limiting and short-lived state. Object storage for run artifacts, form attachments, large payloads. OpenSearch for audit and process intelligence search. Event streaming (Kafka or NATS) for triggers and internal events.
+- **Workflow Runtime:** Evaluate build-vs-buy for the durable execution core. Options: (a) adopt Temporal as the durable execution engine and build QF on top; (b) adopt Camunda Zeebe; (c) build a custom durable execution engine. Recommendation: **(a) or (b) for Phase 1–4**, with a clear ADR. Building a durable execution engine from scratch is a multi-year effort and rarely justified. QF's differentiation is in the ecosystem integration, AI-native steps and governance — not in reinventing durable execution.
+- **Connector Layer:** Consumes connectors from the API & Integration Platform via its connector runtime API. QF does not embed connector implementations.
+- **AI Layer:** Model gateway shared with QEAA (or a shared Quadritech AI Gateway service) for provider abstraction, routing, cost tracking and residency. AI steps use this gateway.
+- **Infrastructure:** Kubernetes, containerised services, service mesh for mTLS, sandboxed execution environments for code steps and external connectors (Kubernetes Jobs, Firecracker/Fly.io-style microVMs, or gVisor — justify in ADR), CDN for static assets, WAF, DDoS protection. Multi-region for data residency.
+- **Observability:** OpenTelemetry, Prometheus, Grafana, distributed tracing across runs and steps, structured logging, LLM-specific tracing for AI steps.
+- **Security:** mTLS between services, secrets vault, encryption at rest and in transit, network policies, runtime security, SIEM integration, sandbox isolation for untrusted code, supply chain security for connectors.
+
+**Architecture requirements:**
+
+- API-first with OpenAPI specs.
+- Clear bounded contexts: authoring, runtime, triggers, steps, AI, human tasks, forms, intelligence, admin, audit.
+- Database ownership per service.
+- Tenant and workspace isolation at application, data and execution layers.
+- Horizontal scalability for the runtime (target: tens of thousands of concurrent workflow instances per tenant).
+- Asynchronous execution for long-running flows.
+- Idempotent event processing with retry and dead-letter.
+- Rate limiting and cost controls.
+- Secure secrets management.
+- Encryption in transit and at rest.
+- Backup and disaster recovery with defined RPO/RTO (workflow state must be recoverable; in-flight runs must resume).
+- Migration and rollback strategies (including workflow version migration).
+- Graceful degradation: connector failure, model provider failure, downstream product failure — workflows handle these with retries, fallbacks, error workflows and compensation.
+
+---
+
+### 9. SECURITY REQUIREMENTS
+
+QF executes code and touches sensitive systems — security must be exceptional.
+
+**Implement:**
+
+- Authentication via QI (OIDC), MFA mandatory, step-up for sensitive actions (publishing to production, modifying policies, accessing secrets).
+- Least-privilege authorisation with fine-grained RBAC/ABAC.
+- Service identity per workflow with explicit scopes; delegated identity only when explicitly configured.
+- Strict separation of secrets from workflow definitions.
+- CSRF, XSS, SQL injection, SSRF, command injection protection — especially critical for code steps and connector calls.
+- Sandboxing for code steps and external connectors: isolated execution, network policies, resource limits, egress controls.
+- Rate limiting on all endpoints (triggers, APIs, connector calls).
+- Secure session management via QI.
+- Secret redaction in logs, run traces and audit.
+- Encryption in transit (TLS 1.3) and at rest (AES-256).
+- Tamper-evident audit logging, exportable to SIEM.
+- Dependency scanning, container scanning, SAST/DAST in CI.
+- Supply chain security for connectors and custom steps.
+- Incident response for workflow compromise (unauthorised runs, connector abuse, secret exposure).
+- WAF and DDoS protection for public form and webhook endpoints.
+- Privacy controls: PII detection and masking, retention policies, DSR handling.
+- Compliance alignment: SOC 2 Type II, ISO 27001, GDPR, and sector-specific requirements.
+
+**Critical security boundaries:**
+
+- A workflow cannot access data or systems beyond its declared service identity's scopes and its connector permissions.
+- A workflow triggered by one user cannot access another user's data unless explicitly configured to act with delegated identity, and even then only with the user's actual permissions.
+- Code steps run in isolation; they cannot escape the sandbox, access other tenants' data, or reach the network beyond declared egress rules.
+- Connector credentials are resolved at runtime and never exposed to workflow definitions, logs or users without explicit permission.
+- Public forms and webhooks are rate-limited, spam-protected and validated; they cannot be used to inject malicious payloads into downstream systems.
+- Workflow publishing to production requires appropriate roles and, where policy requires, human approval.
+- AI steps are subject to the same permission model — the AI cannot be prompted (via workflow inputs or prompt injection) to bypass permissions or execute unauthorised actions.
+
+---
+
+### 10. USER EXPERIENCE AND DESIGN SYSTEM
+
+Build a premium, accessible workflow experience for users of widely varying technical skill.
+
+**Visual identity:**
+
+- Quadritech blue and white.
+- Modern enterprise typography.
+- Clear hierarchy, generous spacing.
+- Accessible contrast (WCAG 2.2 AA minimum).
+- Consistent with the public website and other Quadritech products.
+
+**Visual Designer:**
+
+- Clean canvas with pan, zoom and mini-map.
+- Node palette with search and categories (triggers, control flow, ecosystem steps, connectors, AI, human tasks, utilities).
+- Drag-and-drop with snap-to-grid and alignment guides.
+- Inline configuration panel per node.
+- Validation indicators (errors, warnings) with clear messages.
+- Simulation and test mode toggles.
+- Version selector and diff view.
+- Comments and mentions.
+- Templates library.
+- AI author entry point ("describe what you want to build").
+- Keyboard navigation for accessibility (hard for canvas tools, but a deliberate design goal).
+- Dark mode (optional).
+
+**Code-First Experience:**
+
+- SDK documentation with examples.
+- Local development: `quadritech-flow dev` runs workflows locally with a local runtime and mocked connectors.
+- CLI: `quadritech-flow deploy`, `quadritech-flow test`, `quadritech-flow logs`.
+- IDE integration: VS Code extension with schema validation, snippets and run/debug support.
+- Deterministic replay for debugging.
+- Test framework integration (Jest, pytest).
+
+**My Flows (end-user):**
+
+- List of workflows the user can run, edit or view.
+- Run history.
+- Scheduled runs.
+- Favourites and recent.
+
+**My Tasks and Approvals (end-user):**
+
+- Unified inbox: tasks assigned to me, approvals awaiting my decision, team tasks.
+- Clear context per task: what it is, why, what happens next, SLA, attachments, related workflow run.
+- One-click approve/reject where appropriate; rich forms where needed.
+- Bulk actions for low-risk items.
+- Mobile-friendly.
+
+**Run Monitor (operators and developers):**
+
+- List of runs with filters.
+- Visual trace of every step with timing, inputs, outputs, errors, cost.
+- Live logs (redacted).
+- Retry, cancel, terminate actions.
+- Drill-through to related resources in other products (e.g., the incident this workflow created).
+
+**Process Intelligence (analysts and leadership):**
+
+- Workflow performance dashboards.
+- Bottleneck heatmaps.
+- Process mining visualisations.
+- SLA compliance.
+- Cost attribution.
+- Improvement suggestions.
+
+**Admin Console:**
+
+- Workspace configuration.
+- Workflow catalogs.
+- Connector enablement (from API Platform).
+- Policy configuration.
+- User and group management (via QI).
+- Quotas and rate limits.
+- Usage and cost dashboards.
+- Audit log access.
+- Retention policies.
+
+**Accessibility:**
+
+- Keyboard navigation throughout (including designer via keyboard).
+- Screen-reader compatibility.
+- Accessible forms with proper labels and error handling.
+- Focus management in modals and wizards.
+- Reduced-motion support.
+- Colour-blind-safe status indicators.
+- Accessible canvas alternative: a list/tree view of the workflow for screen-reader users, with the same editing capabilities.
+
+---
+
+### 11. QUADRITECH ECOSYSTEM INTEGRATION
+
+QF is the *orchestration* layer for the Quadritech ecosystem.
+
+**Quadritech Identity:**
+- Authentication via OIDC.
+- Service identities for workflows (each workflow has an identity with scopes).
+- Delegated identity for human-triggered workflows (optional, explicit).
+- User and group sync via SCIM.
+- Provisioning workflows (e.g., onboarding) invoke Identity APIs to create users, assign roles.
+
+**Quadritech Enterprise Workspace:**
+- Steps: create document, post message, send email, create task, schedule meeting, search knowledge.
+- Triggers: document created, message posted, task completed, meeting ended.
+- Human tasks can be surfaced in Workspace (task inbox integration).
+
+**Quadritech Digital Operations:**
+- Steps: create/update incident, change, request, problem; update CMDB; trigger runbook.
+- Triggers: incident created, incident resolved, change approved, SLA approaching.
+- QF automates the flows around ITSM records; the records live in Digital Operations.
+
+**Quadritech Security & Compliance Console:**
+- Steps: create finding, update finding, request remediation, query compliance evidence.
+- Triggers: critical vulnerability found, policy violation detected, audit event.
+- Workflows enforce security gates (e.g., a deployment workflow requires security approval).
+
+**Quadritech Developer Platform:**
+- Steps: create issue, create PR, trigger build, trigger deployment, query test results.
+- Triggers: PR opened, PR merged, build failed, deployment succeeded, security finding in repo.
+- QF orchestrates engineering workflows (e.g., release approval, hotfix process).
+
+**Quadritech Enterprise AI Assistant:**
+- QEAA can trigger QF workflows via tool call (with human approval) — e.g., "start the onboarding workflow for Jane".
+- QF steps can invoke QEAA for conversational sub-tasks (e.g., "ask the user for clarification").
+- QF's AI Workflow Author uses QEAA as the conversational interface for AI-assisted authoring.
+
+**Quadritech API & Integration Platform:**
+- QF consumes connectors and APIs from this platform. The connector catalog, API gateway, API security and developer portal are owned by the API Platform; QF's designer exposes them as steps.
+- QF publishes its own APIs via the API Platform for external consumers.
+
+**Quadritech Cloud Management:**
+- Steps: provision environment, scale resource, query cost.
+- Triggers: cost threshold, resource event.
+- QF orchestrates provisioning workflows within policy.
+
+**Quadritech Data & Analytics:**
+- Steps: run query, ingest data, trigger pipeline.
+- Triggers: data quality alert, pipeline failure.
+- QF's process intelligence publishes event data to Data & Analytics for broader analytics.
+
+**Quadritech AI Agent Platform:**
+- Agent Step invokes agents registered in the Agent Platform.
+- QF does not build or govern agents; it orchestrates them within workflows.
+- The Agent Platform enforces agent identity, permissions and approval rules.
+
+**Quadritech Endpoint & Device Management:**
+- Steps: query device compliance, trigger remediation, request device action.
+- Triggers: device non-compliance, security event.
+
+**Quadritech Command Center:**
+- QF is registered in the Product Registry.
+- Usage is metered and reported to the Command Center for billing.
+- QF is launched from the Command Center's Product Launcher.
+- QF admin is at `/admin/flow`, launched from the Command Center.
+
+**Integration principles:**
+- Use documented APIs and event contracts.
+- No direct database access between QF and any product.
+- Connectors owned by API Platform; agents owned by Agent Platform; QF orchestrates.
+- Delegated authorisation via OAuth token exchange when workflows act on behalf of users.
+- Event contracts use CloudEvents envelope with versioned schemas.
+
+---
+
+### 12. DEPLOYMENT MODELS AND COMMERCIAL CAPABILITIES
+
+**Deployment patterns:**
+
+1. **Quadritech-managed SaaS** — Multi-tenant, globally distributed, automatic updates.
+2. **Dedicated enterprise environment** — Single-tenant isolation, customer-specific configuration, managed by Quadritech.
+3. **Customer-managed / self-hosted** — Deployed in customer's infrastructure (cloud or on-premises), with Quadritech support and updates.
+
+**Data residency:**
+Per-workspace configuration: workflow definitions, run state, logs, audit and AI step processing in the customer's chosen region. Model provider residency aligned with QEAA.
+
+**Commercial plans (configurable, not hard-coded):**
+
+- **Free Developer** — Limited runs per month, basic connectors, community support.
+- **Professional** — Small teams, more runs, standard connectors, standard support.
+- **Team** — Growing organisations, more workflows, priority support.
+- **Business** — Advanced governance, AI steps, process intelligence, more connectors.
+- **Enterprise** — Full platform, dedicated support, custom SLAs, self-hosted option, advanced residency.
+- **Enterprise Self-Hosted** — Customer-managed deployment.
+
+**Billing dimensions:**
+- Active workflow authors.
+- Workflow runs per month.
+- Step executions.
+- Connector calls.
+- AI step tokens.
+- Concurrent workflows.
+- Advanced connectors.
+- Process intelligence.
+- Data residency.
+- Support tier.
+
+Plans configurable, not hard-coded. Metering, usage reporting, entitlements and subscription lifecycle through the Command Center billing integration.
+
+---
+
+### 13. ENGINEERING DELIVERY ROADMAP
+
+Do not attempt to implement every module simultaneously.
+
+**Phase 0 — Discovery and architecture (4-6 weeks)**
+- Competitive analysis and capability matrix.
+- Product requirements and user journeys.
+- Domain model and data architecture.
+- System architecture and API specifications.
+- Durable execution engine decision (build vs adopt Temporal/Camunda) and ADR.
+- Threat model and security architecture.
+- UX prototypes for designer, code-first experience, task inbox and run monitor.
+- Engineering roadmap.
+
+**Phase 1 — Foundation (10-14 weeks)**
+- Authentication via QI, service identities for workflows.
+- Workflow definition model and versioning.
+- Durable execution runtime (adopt Temporal or Camunda — ADR-driven).
+- Visual designer (basic: triggers, actions, conditions, error handling).
+- Code-first SDK (TypeScript or Python — one to start).
+- Built-in steps: control flow, data transformation, HTTP, notification, log, delay.
+- Ecosystem steps for one or two products (e.g., Identity and Workspace).
+- Trigger engine: manual, schedule, webhook, event (from one product).
+- Run monitor with trace and logs.
+- Basic human task and approval engine.
+- Audit foundation.
+- Admin console (basic: workspace, users, audit).
+
+**Phase 2 — Ecosystem depth and human workflows (10-12 weeks)**
+- Ecosystem steps for all Quadritech products.
+- Trigger engine: all trigger types (form, API, assistant, email).
+- Human task and approval engine — full (multi-approver, escalation, delegation, SLA).
+- Form builder (full).
+- My Tasks and My Approvals inbox.
+- Code-first SDK — second language.
+- Testing and simulation (simulation mode, unit test framework, debug mode).
+- Notification service (email, Slack, Teams).
+- Cost metering and quotas.
+
+**Phase 3 — AI-native workflows (10-12 weeks)**
+- AI step service: LLM, retrieval, decision, extraction, summarisation.
+- Agent step: invoke agents from AI Agent Platform.
+- Model gateway shared with QEAA (or a shared Quadritech AI Gateway).
+- AI Workflow Author (conversational workflow authoring via QEAA).
+- Guardrails for AI steps (input/output filtering, cost controls, fallback).
+- Human-in-the-loop for AI-driven state-changing outcomes.
+- Prompt and output audit (redactable).
+
+**Phase 4 — Process intelligence and scale (10-12 weeks)**
+- Process intelligence: run analytics, bottleneck detection, SLA dashboards, cost analytics.
+- Process mining from QF and ecosystem event logs.
+- AI-generated improvement suggestions.
+- Performance and scalability testing (target concurrent runs).
+- Advanced error handling: saga compensation, dead-letter, error workflows.
+- Connector catalog expansion via API Platform.
+- Marketplace for templates and community workflows (governed review).
+- Custom step and connector SDK.
+
+**Phase 5 — Enterprise readiness (10-12 weeks)**
+- Multi-region deployment and data residency.
+- High availability and disaster recovery (in-flight run recovery tested).
+- Advanced governance: policy engine full, segregation of duties, approval requirements for publishing.
+- Compliance readiness (SOC 2, ISO 27001, GDPR).
+- Self-hosted deployment packaging.
+- Performance and load testing.
+- Security testing (pen test, red team).
+- Operational runbooks (run recovery, connector failover, model provider failover).
+- Documentation (user, admin, developer, operations).
+- Command Center integration (launch, metering, billing).
+
+**For every phase, produce a demonstrable, tested and documented increment.**
+
+---
+
+### 14. TESTING AND ACCEPTANCE CRITERIA
+
+The platform is not complete because the designer renders and a demo workflow runs.
+
+**Automated tests must cover:**
+
+- Unit testing for all QF logic.
+- Integration testing for QI auth, token exchange, connector consumption, product API calls, AI step calls, agent step calls.
+- API contract testing for all QF APIs.
+- Durable execution testing: crash recovery, replay, in-flight run resumption.
+- Trigger testing: every trigger type, including edge cases (missed schedules, webhook signature failure, event ordering).
+- Human task testing: assignment, escalation, delegation, SLA, multi-approver semantics.
+- Form testing: validation, conditional logic, prefill, submission, versioning.
+- AI step testing: guardrails, cost controls, fallback, permission awareness.
+- Code step testing: sandbox isolation, egress controls, resource limits.
+- Simulation and replay testing: deterministic replay of recorded runs.
+- Security testing: OWASP Top 10, OWASP API Top 10, OWASP LLM Top 10, injection (including command injection in code steps), SSRF, authorisation bypass, tenant isolation.
+- Performance and load testing: concurrent runs, throughput, latency, queue depth.
+- Cost metering testing: accuracy per workflow, step and tenant.
+- Backup and restore testing: workflow state recovery.
+- Failure recovery testing: connector failure, model failure, downstream product failure, runtime crash.
+- Accessibility testing (WCAG 2.2 AA) for designer, forms, task inbox, run monitor.
+- Penetration testing (third-party or internal red team).
+
+**Mandatory product acceptance tests:**
+
+1. A user authenticates via QI and opens QF.
+2. A user creates a workflow in the visual designer with a manual trigger, three steps (HTTP call, data transform, notification), tests it in simulation, publishes it, and runs it successfully.
+3. A developer creates an equivalent workflow in code using the SDK, deploys it via CLI, and runs it successfully.
+4. A scheduled workflow runs on time; a missed schedule (due to downtime) is caught up on recovery.
+5. A webhook-triggered workflow receives a signed payload, validates the signature, and executes.
+6. An event-triggered workflow receives an event from a Quadritech product and executes.
+7. A human-approval workflow creates a task, notifies the approver, waits for approval, and resumes on approval; a rejection takes an alternate path.
+8. A multi-approver workflow requires all approvers; one reject causes the workflow to take the rejection path.
+9. An SLA-breaching task escalates and notifies the escalation path.
+10. A workflow run crashes mid-execution; the runtime recovers and resumes from the last persisted step.
+11. A workflow invokes an AI step (LLM call) with guardrails; on provider failure, the step falls back to a secondary model; the fallback is logged.
+12. A workflow invokes an agent from the AI Agent Platform with a state-changing outcome; the agent's output triggers a human approval task before the state-changing action executes.
+13. A workflow attempts to access a system outside its service identity's scopes; the call is blocked and audited.
+14. A code step attempts to reach an unauthorised network endpoint; the sandbox blocks egress and the attempt is logged.
+15. A public form is submitted with malicious input; the form validation rejects it; the submission is rate-limited; no injection reaches downstream systems.
+16. A user from one tenant cannot see another tenant's workflows, runs, tasks or forms.
+17. A workflow definition change creates a new version; in-flight runs continue on their original version; new runs use the new version; a breaking change requires explicit migration.
+18. Process intelligence correctly shows the bottleneck step in a workflow with a known slow step.
+19. Every workflow definition change, publish, run, step, task and connector call is audited with the actor, before/after where relevant, and is exportable to SIEM.
+20. The AI Workflow Author proposes a workflow draft based on a natural language description; the user edits and publishes; the AI never publishes autonomously.
+21. The runtime sustains target concurrent workflow instances under load without state loss or corruption.
+22. The system recovers from a datastore failure without data loss; in-flight runs resume correctly.
+23. Accessibility: designer, forms and task inbox pass WCAG 2.2 AA automated and manual checks.
+24. Usage and cost are correctly metered and reported to the Command Center for billing.
+
+**For capabilities not yet implemented, clearly show their status rather than presenting simulated success.**
+
+---
+
+### 15. REQUIRED ENGINEERING DELIVERABLES
+
+Produce and maintain:
+
+- Product requirements document.
+- Competitive capability matrix.
+- Product information architecture.
+- Persona and permission matrix.
+- UX/UI design system (shared with public website and other products).
+- Architecture decision records (especially: durable execution engine build-vs-adopt; runtime language; sandbox technology; state store technology).
+- Domain model and entity relationship diagrams.
+- System architecture diagrams.
+- API specifications (OpenAPI) for all QF APIs, including trigger schemas, step schemas and webhook contracts.
+- Database migrations and schema documentation.
+- Workflow definition schema and versioning strategy.
+- SDK documentation and examples.
+- Connector consumption specification (how QF consumes connectors from the API & Integration Platform).
+- AI step specification and guardrail model.
+- Integration specifications (one per product).
+- Threat model and security architecture.
+- Sandbox isolation specification.
+- Data protection impact assessment (DPIA) where PII is processed.
+- CI/CD architecture and deployment runbooks.
+- Automated test suites with coverage reports.
+- Operational runbooks (run recovery, connector failover, model provider failover, disaster recovery).
+- User documentation.
+- Administrator documentation.
+- Developer documentation (SDK, API, custom steps, custom connectors).
+- Compliance mapping (SOC 2, ISO 27001, GDPR).
+- Product roadmap and release notes.
+- Known limitations register.
+
+Keep documentation aligned with the actual implementation.
+
+---
+
+### 16. IMPORTANT BUILDING INSTRUCTIONS
+
+Follow these rules throughout development.
+
+- Do not build a static designer demo and present it as a working automation platform.
+- Do not use fake runs, simulated step executions or hard-coded outputs as evidence of real functionality.
+- Use synthetic demo data only in clearly identified demo environments.
+- Do not expose production credentials, customer data or real workflow definitions in demonstrations.
+- Do not implement all features in one massive unstructured application.
+- Do not introduce microservices without a clear operational reason.
+- Do not hard-code connectors, tenants, quotas or policies.
+- Do not bypass Quadritech Identity.
+- **Do not access any product's database directly.** All product interaction is via documented APIs and events.
+- **Do not reimplement connector lifecycle or agent lifecycle.** Consume connectors from the API & Integration Platform and agents from the AI Agent Platform.
+- **Do not reinvent durable execution** unless there is a clear strategic reason. Adopt Temporal, Camunda Zeebe or equivalent, and justify the choice in an ADR.
+- **Do not execute code steps without sandboxing.** No exceptions.
+- **Do not allow workflows to bypass their service identity's scopes** or the connector's permission model.
+- **Do not allow AI steps or AI-authored workflows to execute state-changing actions without human approval** where policy requires.
+- Do not build proprietary replacements for mature specialist systems (durable execution, sandboxing, secrets management) unless there is a clear strategic reason. Integrate first.
+- Prefer documented open standards and integration contracts.
+- Build real backend services and persistence.
+- Implement loading, empty, error and success states — including graceful degradation when connectors, models or downstream products fail.
+- Make every visible action perform its advertised function.
+- Ensure that security, tenant isolation and sandbox isolation are tested continuously.
+- Maintain a clear distinction between native capabilities, integrated capabilities and planned capabilities.
+- Record architectural decisions and technical debt.
+- Build for extensibility and enterprise operations from the beginning.
+- Keep workflows observable: users must always be able to see what ran, what it accessed, what it cost and what the outcome was.
+
+---
+
+### 17. FIRST EXECUTION TASK
+
+Before writing large amounts of code, conduct a structured assessment of the existing Quadritech platform and any workflow or automation codebase.
+
+Determine:
+
+- Current state of any workflow or automation implementation.
+- Existing authentication and QI integration.
+- Existing token exchange and service identity model.
+- Existing product APIs and event contracts.
+- Existing connector catalog and API Platform status (dependency).
+- Existing AI Agent Platform status (dependency).
+- Existing QEAA and shared AI Gateway status (dependency).
+- Existing durable execution, scheduler or job infrastructure (build vs adopt decision input).
+- Existing sandbox or code-execution infrastructure.
+- Existing design system and reusable components.
+- Existing deployment environment.
+- Existing audit and notification services.
+
+Then produce:
+
+**A.** Current-state workflow and automation assessment.
+**B.** Target-state QF architecture.
+**C.** Competitive feature matrix (Camunda, Temporal, ServiceNow Flow Designer, Power Automate, Workato, Tray, n8n, UiPath Maestro).
+**D.** Durable execution engine decision (build vs adopt) and ADR.
+**E.** Persona and permission matrix.
+**F.** Prioritised product backlog.
+**G.** Phase 1 implementation plan.
+**H.** Database and API design, including the workflow definition schema, trigger schemas, step schemas and webhook contracts.
+**I.** Initial UX structure for designer, code-first experience, task inbox and run monitor.
+**J.** Security and threat model, including sandbox isolation and service identity model.
+**K.** Acceptance criteria for Phase 1.
+**L.** Engineering implementation sequence.
+
+After approval of the architecture, implement Phase 1.
+
+At the end of each phase, provide:
+
+- What was implemented.
+- What is genuinely operational.
+- What was tested.
+- What remains incomplete.
+- Known defects.
+- Security findings.
+- Technical debt.
+- Next implementation priorities.
+
+Do not silently skip requirements.
+
+---
+
+### 18. FINAL PRODUCT VISION
+
+Quadritech Flow should become the **workflow and automation fabric** through which organisations connect their applications, data, people, processes and AI agents into governed, observable, continuously improving flows — from a simple approval to a multi-day, multi-system orchestration with AI-driven decisions and human oversight.
+
+Its strongest differentiation should be the combination of:
+
+- **Ecosystem-native orchestration** — first-class steps and triggers for every Quadritech product, out of the box.
+- **Durable, scalable execution** — workflows survive failure, long waits and infrastructure change; in-flight runs resume; state is never lost.
+- **AI-native workflows** — LLM, retrieval, agent and decision steps as first-class citizens, governed and audited, with human-in-the-loop for high-impact actions.
+- **Dual authoring** — visual no-code/low-code designer *and* code-first SDK, same runtime, no second-class citizens.
+- **Human workflows** — tasks, approvals, escalations, SLAs, delegations, forms — built for real enterprise processes.
+- **Process intelligence** — every run generates data for mining, bottleneck detection and continuous improvement.
+- **Governed by design** — policy engine, service identities, sandbox isolation, audit, cost and rate controls.
+- **Connector and agent consumption** — QF orchestrates, but the connector and agent lifecycle remain owned by the specialist platforms.
+
+Build a platform that can serve a small business automating a customer onboarding flow, a national bank orchestrating a loan approval with AI-assisted risk assessment and human approval, a government agency processing citizen requests with strict compliance and audit, a software engineering organisation automating release approvals and incident response, or a multinational orchestrating cross-system processes across cloud, data and AI agents.
+
+The objective is not to create another drag-and-drop automation tool. The objective is to create the **trusted workflow fabric** that connects the entire Quadritech ecosystem into coherent, governed, intelligent, observable processes — and that enterprises can rely on for their most critical automations.
+
+---
+
+**FINAL EXPECTATION**
+
+Build a world-class intelligent workflow and automation platform.
+
+When a business analyst opens Quadritech Flow, they should be able to describe a process in plain language, get an AI-proposed draft, refine it visually, test it safely, publish it with appropriate approvals, and watch it run — with full visibility into every step, every access, every cost and every outcome.
+
+When a developer opens the SDK, they should find a first-class code-first experience with durable execution, deterministic replay, testing and debugging that meets the standards of the best orchestration platforms.
+
+When a security architect or auditor evaluates QF, they should see a platform with service identities, scoped permissions, sandboxed execution, policy enforcement, tamper-evident audit and full observability — not a low-code toy that becomes shadow IT.
+
+When an executive reviews the process intelligence dashboards, they should see not just that workflows ran, but *where they are slow, expensive or failing*, and *what to improve*.
+
+The measure of success is not that workflows can be drawn. The measure of success is that they can be **trusted to run** — reliably, securely, observably, cost-effectively and continuously improving — across the entire Quadritech ecosystem and the enterprise systems it connects to.
+
+---
+
+**Next in sequence after QF:** Quadritech API & Integration Platform (#8) — API Management & Integration. Say the word and I'll deliver it.

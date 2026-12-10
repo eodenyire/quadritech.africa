@@ -1,0 +1,64 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.0-alpine
+    container_name: quadritech-data-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: quadritech_data
+      MYSQL_USER: quadritech
+      MYSQL_PASSWORD: quadritech_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: quadritech-data-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      timeout: 3s
+      retries: 5
+
+  quadritech-data:
+    build: .
+    container_name: quadritech-data-service
+    environment:
+      NODE_ENV: development
+      PORT: 3014
+      DATABASE_URL: mysql://quadritech:quadritech_password@mysql:3306/quadritech_data
+      REDIS_URL: redis://redis:6379
+      ENABLE_AUDIT_LOG: "true"
+      LOG_LEVEL: info
+    ports:
+      - "3014:3014"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3014/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+  redis_data:
+
+networks:
+  default:
+    name: quadritech-network

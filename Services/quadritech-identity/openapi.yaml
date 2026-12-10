@@ -1,0 +1,551 @@
+openapi: 3.0.0
+info:
+  title: Quadritech Identity API
+  version: 1.0.0
+  description: Universal identity fabric for Quadritech ecosystem - OIDC/OAuth2.0 provider with MFA and audit logging
+  contact:
+    name: Quadritech Support
+    url: https://quadritech.dev
+  license:
+    name: MIT
+servers:
+  - url: https://identity.quadritech.dev
+    description: Production
+  - url: http://localhost:3001
+    description: Development
+
+tags:
+  - name: OIDC Discovery
+    description: OpenID Connect discovery and configuration
+  - name: OIDC/OAuth2
+    description: Authorization and token endpoints
+  - name: User Info
+    description: User profile and information endpoints
+  - name: Authentication
+    description: User authentication and account management
+  - name: User Management
+    description: User directory operations
+  - name: MFA
+    description: Multi-factor authentication
+  - name: Admin
+    description: Administrative operations
+
+paths:
+  /.well-known/openid-configuration:
+    get:
+      tags:
+        - OIDC Discovery
+      summary: OIDC Discovery Document
+      description: Returns the OpenID Connect discovery document with all supported endpoints and capabilities
+      responses:
+        "200":
+          description: Discovery document
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  issuer:
+                    type: string
+                  authorization_endpoint:
+                    type: string
+                  token_endpoint:
+                    type: string
+                  userinfo_endpoint:
+                    type: string
+                  logout_endpoint:
+                    type: string
+                  scopes_supported:
+                    type: array
+                    items:
+                      type: string
+
+  /oidc/authorize:
+    get:
+      tags:
+        - OIDC/OAuth2
+      summary: Authorization Endpoint
+      description: Initiates the OAuth2/OIDC authorization flow
+      parameters:
+        - name: client_id
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: redirect_uri
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uri
+        - name: response_type
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [code, token, id_token]
+        - name: scope
+          in: query
+          schema:
+            type: string
+            example: "openid profile email"
+        - name: state
+          in: query
+          schema:
+            type: string
+        - name: nonce
+          in: query
+          schema:
+            type: string
+        - name: code_challenge
+          in: query
+          schema:
+            type: string
+          description: PKCE code challenge
+        - name: code_challenge_method
+          in: query
+          schema:
+            type: string
+            enum: [S256, plain]
+      responses:
+        "302":
+          description: Redirect to login or back to client with authorization code
+        "400":
+          description: Invalid request
+
+  /oidc/token:
+    post:
+      tags:
+        - OIDC/OAuth2
+      summary: Token Endpoint
+      description: Exchanges authorization code for tokens or refreshes access token
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                grant_type:
+                  type: string
+                  enum:
+                    - authorization_code
+                    - refresh_token
+                    - password
+                code:
+                  type: string
+                  description: Authorization code (for authorization_code grant)
+                client_id:
+                  type: string
+                client_secret:
+                  type: string
+                redirect_uri:
+                  type: string
+                refresh_token:
+                  type: string
+                  description: Refresh token (for refresh_token grant)
+                code_verifier:
+                  type: string
+                  description: PKCE code verifier
+              required:
+                - grant_type
+                - client_id
+                - client_secret
+      responses:
+        "200":
+          description: Token response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  access_token:
+                    type: string
+                  refresh_token:
+                    type: string
+                  id_token:
+                    type: string
+                  token_type:
+                    type: string
+                  expires_in:
+                    type: integer
+        "400":
+          description: Invalid request
+
+  /oidc/userinfo:
+    get:
+      tags:
+        - User Info
+      summary: User Info Endpoint
+      description: Returns the authenticated user's profile information
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sub:
+                    type: string
+                  email:
+                    type: string
+                  email_verified:
+                    type: boolean
+                  name:
+                    type: string
+                  given_name:
+                    type: string
+                  family_name:
+                    type: string
+                  picture:
+                    type: string
+                  locale:
+                    type: string
+                  updated_at:
+                    type: integer
+        "401":
+          description: Unauthorized
+
+  /api/auth/login:
+    post:
+      tags:
+        - Authentication
+      summary: Login
+      description: Authenticate with username/email and password
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              required:
+                - username
+                - password
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      username:
+                        type: string
+                      email:
+                        type: string
+                      displayName:
+                        type: string
+        "401":
+          description: Invalid credentials
+
+  /api/auth/logout:
+    post:
+      tags:
+        - Authentication
+      summary: Logout
+      description: Invalidate session and logout
+      security:
+        - sessionAuth: []
+      responses:
+        "200":
+          description: Logout successful
+
+  /api/users/me:
+    get:
+      tags:
+        - User Management
+      summary: Get Current User
+      description: Retrieve the authenticated user's profile
+      security:
+        - sessionAuth: []
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthorized
+
+    put:
+      tags:
+        - User Management
+      summary: Update Profile
+      description: Update the authenticated user's profile
+      security:
+        - sessionAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                displayName:
+                  type: string
+                givenName:
+                  type: string
+                familyName:
+                  type: string
+                picture:
+                  type: string
+                locale:
+                  type: string
+                timezone:
+                  type: string
+      responses:
+        "200":
+          description: Profile updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthorized
+
+  /api/users:
+    get:
+      tags:
+        - Admin
+      summary: List Users
+      description: List all users (admin only)
+      security:
+        - sessionAuth: []
+      parameters:
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [active, inactive, suspended, deleted]
+      responses:
+        "200":
+          description: User list
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  users:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/User"
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+
+    post:
+      tags:
+        - Admin
+      summary: Create User
+      description: Create a new user (admin only)
+      security:
+        - sessionAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+                displayName:
+                  type: string
+                givenName:
+                  type: string
+                familyName:
+                  type: string
+                userType:
+                  type: string
+                  enum: [staff, customer, ai_agent, service]
+              required:
+                - username
+                - email
+      responses:
+        "201":
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "400":
+          description: Invalid request
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+
+  /api/mfa/devices:
+    get:
+      tags:
+        - MFA
+      summary: List MFA Devices
+      description: Get user's registered MFA devices
+      security:
+        - sessionAuth: []
+      responses:
+        "200":
+          description: MFA devices
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  devices:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/MfaDevice"
+        "401":
+          description: Unauthorized
+
+  /api/mfa/totp/register:
+    post:
+      tags:
+        - MFA
+      summary: Register TOTP Device
+      description: Register a new TOTP authenticator device
+      security:
+        - sessionAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nickname:
+                  type: string
+      responses:
+        "200":
+          description: TOTP registration
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  secret:
+                    type: string
+                  qrCode:
+                    type: string
+                    format: data-url
+                  backupCodes:
+                    type: array
+                    items:
+                      type: string
+        "401":
+          description: Unauthorized
+
+  /api/mfa/totp/verify:
+    post:
+      tags:
+        - MFA
+      summary: Verify TOTP Device
+      description: Verify TOTP device with authentication code
+      security:
+        - sessionAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                deviceId:
+                  type: integer
+                code:
+                  type: string
+              required:
+                - deviceId
+                - code
+      responses:
+        "200":
+          description: Device verified
+        "400":
+          description: Invalid code
+        "401":
+          description: Unauthorized
+
+components:
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        email:
+          type: string
+        displayName:
+          type: string
+        givenName:
+          type: string
+        familyName:
+          type: string
+        picture:
+          type: string
+        userType:
+          type: string
+          enum: [staff, customer, ai_agent, service]
+        status:
+          type: string
+          enum: [active, inactive, suspended, deleted]
+        emailVerified:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
+    MfaDevice:
+      type: object
+      properties:
+        id:
+          type: integer
+        deviceType:
+          type: string
+          enum: [totp, push, fido2, sms, email]
+        nickname:
+          type: string
+        verified:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+    sessionAuth:
+      type: apiKey
+      in: cookie
+      name: session_id

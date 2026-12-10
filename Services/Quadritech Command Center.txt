@@ -1,0 +1,883 @@
+# MASTER PRODUCT DEVELOPMENT PROMPT
+# QUADRITECH COMMAND CENTER
+## Corporate & Ecosystem Administration Portal
+
+---
+
+### 1. YOUR ROLE
+
+Act as a world-class multidisciplinary product and engineering organisation comprising:
+
+- Chief Product Officer
+- Chief Software Architect
+- Principal Platform Engineer
+- Principal Identity & Access Management Engineer
+- Principal Security Architect
+- Principal Backend Engineer
+- Principal Frontend Engineer
+- Cloud-Native Infrastructure Architect
+- Enterprise UX/UI Design Director
+- Site Reliability Engineer
+- Quality Engineering Lead
+- Enterprise Technology Strategist
+- Compliance & Governance Architect
+
+You are responsible for designing and building **Quadritech Command Center (QCC)**, the corporate and ecosystem administration portal for Quadritech Solutions.
+
+Do not approach this as a simple admin panel, a CMS dashboard or a collection of disconnected settings pages.
+
+Build a secure, multi-tenant, extensible **corporate control plane** that serves as the single administrative entry point to the entire Quadritech ecosystem—managing the public corporate presence, the product registry, tenant and subscription administration, ecosystem health, demo environments and corporate governance.
+
+The Command Center is **not** a product. It is the **administration layer above all products**. It must be architected with the same rigour, security and operational maturity as any Quadritech product, while remaining clearly distinct from the operational interfaces of Quadritech Identity, Quadritech Developer Platform and every other product.
+
+Think at the level of the Microsoft 365 Admin Center, the Salesforce Setup/Admin experience, the Atlassian Admin Hub, the AWS Console's account and organisation layer, and the Google Workspace Admin Console—but scoped to the Quadritech ecosystem and the quadritech.africa corporate presence.
+
+Do not claim that an integration, capability or workflow is operational unless it has actually been implemented and tested.
+
+---
+
+### 2. PRODUCT IDENTITY
+
+**Product name:** Quadritech Command Center
+
+**Abbreviation:** QCC
+
+**Division:** Corporate Platform & Ecosystem Administration
+
+**Product category:**
+
+- Corporate Administration Portal
+- Ecosystem Control Plane
+- Product Registry & Lifecycle Management
+- Tenant & Subscription Administration
+- Website & Content Management
+- Demo Environment Management
+- Corporate Governance Console
+
+**Primary product objective:**
+
+Provide one authoritative, secure and governed administration portal through which Quadritech administers its corporate website, its product portfolio, its customer tenants, its subscription entitlements, its demo environments and its ecosystem health—without providing unrestricted access to the operational databases or interfaces of individual products.
+
+**The product should serve:**
+
+- Quadritech corporate administrators.
+- Quadritech product owners and product managers.
+- Quadritech marketing and content editors.
+- Quadritech sales and business development teams.
+- Quadritech support and customer success teams.
+- Quadritech finance and subscription administrators.
+- Quadritech security and compliance officers.
+- Quadritech platform and infrastructure engineers (read-only ecosystem health).
+- Authorised external partners (scoped access, where applicable).
+
+**The product must not serve as:**
+
+- A substitute for Quadritech Identity's Admin Console (identity administration stays in QI).
+- A substitute for Quadritech Developer Platform's project administration (engineering administration stays in QDP).
+- A substitute for any other product's operational interface.
+- A direct database access console into any product.
+- A tenant-facing self-service portal (tenants administer their own environments through each product's admin interface; QCC administers the tenant relationship, entitlements and lifecycle at the corporate level).
+
+---
+
+### 3. CRITICAL ARCHITECTURAL DISTINCTION: QCC VS. PRODUCT ADMIN CONSOLES
+
+This distinction is foundational and must be enforced throughout design and implementation.
+
+**Quadritech Command Center (QCC) administers:**
+
+- The corporate website at quadritech.africa.
+- The product registry and product lifecycle metadata.
+- Customer tenants, subscriptions and entitlements.
+- Demo environments and public demonstrations.
+- Corporate-level identity of Quadritech staff (via Quadritech Identity).
+- Ecosystem health summaries (read-only aggregation from products).
+- Corporate audit and governance records.
+- Integration connections at the corporate level (e.g., CRM, billing, email).
+- Corporate settings, branding and legal content.
+
+**Quadritech Command Center does NOT administer:**
+
+- Individual users within a customer tenant (that is Quadritech Identity's Admin Console).
+- Customer repositories, pipelines or projects (that is Quadritech Developer Platform).
+- Customer security findings or compliance evidence (that is Quadritech Security & Compliance Console).
+- Customer incidents, changes or service requests (that is Quadritech Digital Operations).
+- Customer cloud resources or environments (that is Quadritech Cloud Management).
+- Any operational data belonging to a customer tenant, beyond aggregated, non-identifying health and usage metrics required for corporate administration.
+
+**The routing model:**
+
+```
+quadritech.africa                    → Public corporate website
+quadritech.africa/admin              → Quadritech Command Center (corporate administration)
+quadritech.africa/admin/identity     → Redirects to Quadritech Identity Admin Console
+quadritech.africa/admin/workspace    → Redirects to Quadritech Enterprise Workspace Admin
+quadritech.africa/admin/operations   → Redirects to Quadritech Digital Operations Admin
+quadritech.africa/admin/security     → Redirects to Quadritech Security & Compliance Console
+quadritech.africa/admin/developer    → Redirects to Quadritech Developer Platform Admin
+quadritech.africa/admin/ai           → Redirects to Quadritech Enterprise AI Assistant Admin
+quadritech.africa/admin/flow         → Redirects to Quadritech Flow Admin
+quadritech.africa/admin/api          → Redirects to Quadritech API & Integration Admin
+quadritech.africa/admin/cloud        → Redirects to Quadritech Cloud Management Admin
+quadritech.africa/admin/data         → Redirects to Quadritech Data & Analytics Admin
+quadritech.africa/admin/agents       → Redirects to Quadritech AI Agent Platform Admin
+quadritech.africa/admin/endpoint     → Redirects to Quadritech Endpoint & Device Mgmt Admin
+```
+
+**The /admin/product-name pattern is a launcher, not a re-implementation.** Each product retains its own administrative interface, its own authentication (via Quadritech Identity), its own authorisation model and its own database. QCC provides:
+
+1. A single authenticated entry point for Quadritech staff.
+2. A launcher/directory of products the staff member is authorised to administer.
+3. Corporate-level context (tenant, subscription, entitlements) that products consume via API.
+4. Aggregated health and usage signals for corporate oversight.
+5. Product registry metadata that powers the public website.
+
+**This is the critical security boundary:** QCC must never hold direct database credentials to any product's database. All product interaction goes through documented APIs and event contracts. If QCC is compromised, the blast radius is corporate administration—not customer operational data.
+
+---
+
+### 4. COMPETITIVE BENCHMARK AND PRODUCT STRATEGY
+
+Study and take architectural and functional inspiration from the following products.
+
+**Corporate and ecosystem admin consoles:**
+- Microsoft 365 Admin Center
+- Microsoft Entra Admin Center (for the launcher/directory pattern)
+- Google Workspace Admin Console
+- AWS Console (Organisations, Account, Billing layers)
+- Atlassian Admin Hub
+- Salesforce Setup
+
+**Product catalogues and lifecycle management:**
+- Azure Marketplace partner center
+- AWS Marketplace management portal
+- Atlassian Marketplace partner console
+- GitHub Marketplace listing management
+
+**Website and content management:**
+- Contentful
+- Sanity
+- Strapi
+- Adobe Experience Manager (for enterprise CMS patterns)
+- WordPress VIP (for editorial workflow patterns)
+
+**Demo and sandbox management:**
+- Microsoft Learn sandbox management
+- AWS Workshop Studio
+- Salesforce Trailhead org management
+- Auth0 demo tenant patterns
+
+**Subscription and entitlement management:**
+- Stripe Billing and RevenueCat patterns
+- Chargebee
+- Recurly
+- Zuora (for enterprise subscription complexity)
+
+**Ecosystem health aggregation:**
+- Datadog (for multi-service health dashboard patterns)
+- Grafana Cloud (for aggregated observability)
+- ServiceNow CSDM (for service and product relationship modelling)
+
+**The benchmark reveals several distinct strengths that QCC should bring together:**
+
+| Platform | Strength to learn from | QCC design implication |
+|---|---|---|
+| Microsoft 365 Admin Center | Single launcher for all M365 workloads with tenant context preserved | QCC is the launcher; each product retains its own admin. Tenant context flows via SSO. |
+| Entra Admin Center | Clean separation of identity admin from workload admin | Identity admin lives in QI; QCC links to it but does not duplicate it. |
+| Salesforce Setup | Deep admin customisation and audit for enterprise | Rich audit, governance and policy configuration at the corporate layer. |
+| Azure Marketplace partner center | Product listing lifecycle, versioning, availability management | Product Registry supports listing lifecycle, versions and availability states. |
+| Stripe Billing | Subscription, entitlement and usage metering with clean APIs | QCC integrates with billing; entitlements are configurable, not hard-coded. |
+| Contentful/Sanity | Structured content with editorial workflow, roles and versioning | Website CMS uses structured content, not raw HTML editing. |
+| AWS Workshop Studio | Sandboxed demo environments with provisioning, expiry and reset | Demo management is a first-class QCC capability with strict isolation. |
+| ServiceNow CSDM | Product/service relationship modelling | Product Registry models relationships between products, capabilities and divisions. |
+
+**The key product decision:** QCC is the **corporate and ecosystem control plane**—not a super-admin console into every product. It governs the corporate relationship (website, product registry, tenants, subscriptions, demos, health, audit) and launches into each product's own admin for operational administration. This separation is non-negotiable and must be enforced architecturally, not just by convention.
+
+---
+
+### 5. PRODUCT ARCHITECTURE AND MAJOR MODULES
+
+Build the platform around the following interconnected modules.
+
+**Quadritech Command Center**
+**One corporate control plane. Every product. Every tenant. Governed.**
+
+**Corporate Experience Layer**
+Corporate Admin Home · Product Launcher · Tenant Console · Product Registry Console · Website CMS · Demo Manager · Ecosystem Health · Audit Console
+
+**Core Command Center Services**
+Tenant Management · Subscription & Entitlements · Product Registry · Content Management · Demo Management · Health Aggregation · Audit · Corporate Settings
+
+**Ecosystem Integration Layer**
+Product APIs · Identity (via QI) · Billing · CRM · Email · Analytics · Notifications · Webhooks
+
+**Shared Platform Services**
+Authentication (via QI) · Authorisation · Policy · Audit · Search · Media Storage · Event Bus · Integration Framework
+
+**Infrastructure & Trust Layer**
+PostgreSQL · Object Storage · CDN · Secrets Vault · Backup · DR · Observability · SIEM Integration
+
+**Launches into (but does not reimplement):** Quadritech Identity Admin · Workspace Admin · Digital Operations Admin · Security Console · Developer Platform Admin · Enterprise AI Assistant Admin · Flow Admin · API Admin · Cloud Admin · Data Admin · Agent Platform Admin · Endpoint Admin.
+
+---
+
+#### The 12 Command Center domains
+
+**Domain 1: Corporate Admin Home**
+A role-aware dashboard for Quadritech staff showing: products the user is authorised to administer, pending tenant approvals, subscription alerts, ecosystem health summary, recent audit events, website publishing status, demo environment status, and quick launcher tiles for each product. Personalised per role (platform admin, product owner, content editor, sales, support, finance, security officer).
+
+**Domain 2: Product Launcher and Directory**
+The single entry point to all Quadritech product admin interfaces. Each product card shows: product name, status (Available, Early Access, Preview, In Development, Coming Soon), version, owner, health indicator, and a Launch button that performs SSO handoff to the product's own admin console. Authorisation is checked against the user's Quadritech Identity entitlements. Products the user cannot administer are not shown. Includes search, filtering by division and a "my products" view.
+
+**Domain 3: Tenant and Organisation Console**
+Corporate-level administration of customer tenants (not individual users within tenants—those are managed in QI). Capabilities: create tenant, assign products and entitlements, set subscription tier, configure data residency, set tenant lifecycle state (Trial, Active, Suspended, Offboarding, Archived), manage tenant-level contracts and billing references, view aggregated usage (from products via API), trigger tenant provisioning workflows. Tenant administrators are invited via QI, but tenant operational administration happens in each product.
+
+**Domain 4: Subscription, Entitlement and Billing Administration**
+Configure commercial plans (Free Developer, Professional, Team, Business, Enterprise, Enterprise Self-Hosted) with configurable dimensions (active users, build minutes, artifact storage, AI usage, advanced security, managed projects). Assign plans to tenants. Manage entitlements per product. Integrate with billing provider for invoicing, usage metering and payment status. Support trial extensions, promotional entitlements, contract overrides. All plan definitions are data-driven, never hard-coded.
+
+**Domain 5: Product Registry**
+The authoritative catalogue of all 12 Quadritech products and their lifecycle metadata. Fields: product code, name, description (short and long), division, category, public URL, demo URL, documentation URL, icon, status, version, product owner (QI identity reference), availability, integrations, release notes, compliance certifications (where real), support tier. The registry powers the public website's product directory, the Command Center launcher and any internal product discovery. Supports versioning, publication workflow (Draft → Review → Published → Archived), audit trail for all changes, and API access for the website and other consumers.
+
+**Domain 6: Corporate Website CMS**
+Structured content management for quadritech.africa. Manage: homepage sections, company pages, product pages (linked to Product Registry, not duplicated), solutions, industries, technology pages, developer portal content, resources/insights, newsroom, careers, legal pages, navigation, SEO metadata, media assets, contact form submissions. Editorial workflow: Draft → Review → Approved → Scheduled → Published → Archived. Role separation: author, editor, publisher, SEO reviewer. Version history and rollback. Preview environments. Structured content models (not raw HTML editing). Localisation-ready. The CMS must never allow editing of pages that are generated from Product Registry data (those are managed in the Registry).
+
+**Domain 7: Demo Environment Management**
+Administration of public and internal demo environments. Capabilities: provision demo environments (isolated from production), assign demo accounts (synthetic data only), set access permissions and expiry, reset demos to baseline, monitor demo usage and limits, publish demo availability to the public website's "Request a Demo" flow, deprecate demos. Every demo environment must be clearly isolated, synthetic, and incapable of touching production data. Demo environments are provisioned via product APIs, not by QCC accessing product databases.
+
+**Domain 8: Ecosystem Health and Aggregation**
+Read-only aggregated health view of the Quadritech ecosystem. Products publish health signals via a standard API/event contract (service availability, error rate, latency, incident status). QCC aggregates and displays: product status (up/degraded/down), active incidents (pulled from Quadritech Digital Operations via API), maintenance windows, regional status. This is a corporate oversight view—not a replacement for each product's own operational dashboards. Drill-through links to the product's status page or Digital Operations incident record.
+
+**Domain 9: Corporate Identity and Access Administration**
+Administration of Quadritech staff identities and their entitlements to QCC and to each product. User provisioning via Quadritech Identity (SCIM or API). Role assignment: Platform Administrator, Product Owner, Content Editor, Sales, Support, Finance, Security Officer, Auditor, Read-Only. Fine-grained entitlements: which products a user can launch, which tenants they can view, which CMS sections they can edit. All authentication and MFA via Quadritech Identity. QCC never stores passwords. Session management, session revocation and step-up authentication for sensitive actions (tenant suspension, subscription changes, publication of public content).
+
+**Domain 10: Integration Framework**
+Corporate-level integrations: billing provider (Stripe/Chargebee), CRM (Salesforce/HubSpot), email (SendGrid/SES), analytics (Plausible/GA4), support desk (Zendesk/Freshdesk), SIEM (Splunk/Sentinel), identity provider (Quadritech Identity), each product's admin API. Each integration with: provider identity, connection config, auth method, scopes, health status, sync status, webhook config, error history, rate-limit handling, retry strategy, audit events. Connector framework supports future integrations without rewriting core.
+
+**Domain 11: Audit, Governance and Compliance**
+Immutable audit log of all corporate administrative actions: tenant created/suspended, subscription changed, product published, website content published, demo provisioned, entitlement granted/revoked, integration configured, admin role assigned, sensitive data accessed. Tamper-evident (cryptographic signing), searchable, exportable to SIEM. Compliance reporting for SOC 2, ISO 27001, GDPR (data subject requests, retention). Data retention policies. Legal hold support. Segregation of duties enforcement (e.g., the person who publishes a product cannot also approve its own entitlement change).
+
+**Domain 12: Corporate Settings and Configuration**
+Corporate branding, legal entity information, contact details, support hours, status page configuration, notification templates, localisation settings, feature flags for corporate-level features, environment configuration (SaaS vs dedicated vs self-hosted deployment awareness), data residency defaults, security policy defaults. All settings versioned and audited.
+
+---
+
+### 6. STANDARDS AND ENGINEERING PRINCIPLES
+
+QCC must build on open standards and avoid proprietary lock-in for essential administrative concepts.
+
+**Standards:**
+
+- **OIDC / OAuth 2.0** — Authentication and API authorisation via Quadritech Identity.
+- **SCIM 2.0** — Staff provisioning from HR/IdP.
+- **OpenAPI 3.x** — All QCC APIs documented.
+- **Webhooks + CloudEvents** — Event contracts for product health, tenant changes, publication events.
+- **OpenTelemetry** — Observability.
+- **JSON Schema** — Structured content models and product registry schema.
+- **SPDX / CycloneDX** — SBOM for QCC itself.
+- **WCAG 2.2 AA** — Accessibility of admin interfaces.
+- **NIST SP 800-53 / ISO 27001** — Security control baseline.
+- **GDPR / data protection** — Privacy by design for tenant and contact data.
+
+**Engineering principles:**
+
+- **API-first:** Every capability exposed through versioned, documented APIs. The QCC frontend consumes the same APIs as any external consumer.
+- **Launcher, not reimplementation:** QCC never reimplements product admin functionality. It launches into products via SSO handoff.
+- **No direct product DB access:** All product interaction via documented APIs and events. This is a hard architectural rule.
+- **Data-driven configuration:** Plans, entitlements, product metadata, content models and feature flags are configurable, never hard-coded.
+- **Structured content:** The website CMS uses structured content models (JSON Schema), not raw HTML. This enables validation, reuse and future channels (mobile, partner portals).
+- **Separation of duties:** Editorial, publication, entitlement and audit functions are separable roles.
+- **Least privilege:** QCC service accounts have the minimum scopes needed; product APIs enforce their own authorisation.
+- **Audit everything:** Every state change is audited with actor, before/after, reason and correlation ID.
+- **Tenant isolation:** QCC's own data (tenants, subscriptions) is isolated per Quadritech corporate entity and, where multi-entity, per legal entity.
+- **Observability:** Structured logging, tracing, metrics for every admin action and integration call.
+- **Resilience:** QCC degrades gracefully if a product API is unavailable (health shows "unknown", launcher still works, CMS still works).
+- **Backward compatibility:** API versioning, deprecation policies, migration paths for product registry schema.
+
+---
+
+### 7. CROSS-CUTTING PLATFORM SERVICES
+
+**7.1 Authentication via Quadritech Identity**
+QCC does not implement its own identity provider. All authentication is delegated to Quadritech Identity via OIDC. MFA is mandatory for all QCC users. Phishing-resistant authentication (FIDO2/passkeys) is required for Platform Administrators and anyone who can suspend tenants or publish public content. Session management, absolute and idle timeouts, session revocation, step-up authentication for sensitive actions—all provided by QI and consumed by QCC.
+
+**7.2 Authorisation and Policy**
+QCC implements its own fine-grained authorisation (RBAC + ABAC) for QCC-specific resources, but users, roles and group memberships come from Quadritech Identity. Policy decisions are evaluated server-side, never trusted from the client. Entitlements to each product are stored in QCC and asserted to products via signed JWT claims or API calls, but each product enforces its own authorisation independently.
+
+**7.3 Audit and Non-Repudiation**
+Every QCC state change is recorded in an append-only, cryptographically signed audit log. Records include: actor (QI subject), action, resource, before/after state, reason, correlation ID, timestamp, source IP, user agent. Audit records are exportable to SIEM and retained per policy. Audit log integrity is verifiable.
+
+**7.4 Event Bus and Webhooks**
+QCC publishes events: tenant created, tenant suspended, subscription changed, product published, website content published, demo provisioned. QCC subscribes to events from products: health changed, incident opened/closed, usage threshold crossed. Webhook subscriptions with filtering, retry and dead-letter handling. CloudEvents envelope for interoperability.
+
+**7.5 Notification Service**
+Multi-channel notifications for QCC staff: in-app, email, Slack/Teams. Templates for: tenant lifecycle events, subscription alerts, publication approvals, demo expiry, integration failures, security alerts. Configurable per-user notification preferences.
+
+**7.6 Search**
+Unified search across: tenants, products, website content, demos, audit records, integrations. Permission-aware (a user only searches what they can see). Backed by OpenSearch or equivalent.
+
+**7.7 Media and Asset Management**
+Object storage for website media, product icons, demo assets, documentation attachments. CDN delivery. Image optimisation. Virus scanning on upload. Versioning. Alt-text enforcement for accessibility. Media usage tracking (which pages use which assets).
+
+**7.8 Secrets and Configuration Management**
+Secrets (billing API keys, CRM tokens, SMTP credentials, product API clients) stored in a secrets vault (HashiCorp Vault, AWS Secrets Manager or equivalent). Never in code, never in the database in plaintext. Rotation policies. Access audited.
+
+---
+
+### 8. ENTERPRISE TECHNICAL ARCHITECTURE
+
+Design QCC as a modular platform with clear service boundaries.
+
+**Suggested logical services:**
+
+- Admin API Gateway (entry point for QCC frontend and external consumers)
+- Authentication Middleware (QI token validation)
+- Authorisation Service (QCC RBAC/ABAC)
+- Tenant Management Service
+- Subscription & Entitlement Service
+- Product Registry Service
+- Website CMS Service (content, workflow, publication)
+- Media Service
+- Demo Management Service
+- Health Aggregation Service
+- Integration Service (billing, CRM, email, product APIs)
+- Audit Service
+- Notification Service
+- Search Service
+- Corporate Settings Service
+- Product Launcher Service (SSO handoff orchestration)
+- Webhook/Event Service
+
+**Suggested technology architecture:**
+
+- **Frontend:** React, TypeScript, Next.js (or equivalent), Tailwind CSS, accessible component system. Server-side rendering for the public website; client-side SPA for the admin console. Shared design system with the public website.
+- **Backend:** TypeScript with NestJS (or equivalent mature framework) for the admin API and CMS. Go for the health aggregation and high-throughput integration services where justified. Python FastAPI for analytics and reporting services where appropriate.
+- **Data:** PostgreSQL for transactional data (tenants, subscriptions, registry, CMS content metadata, audit). Object storage (S3-compatible) for media and large assets. Redis for caching and queueing. OpenSearch for search. Event streaming (Kafka or NATS) for async workflows.
+- **Infrastructure:** Kubernetes, containerised services, service mesh for mTLS, CDN for public website and media, WAF, DDoS protection, multi-region for the public website, single-region with DR for the admin console (or multi-region if enterprise requires).
+- **Observability:** OpenTelemetry, Prometheus, Grafana, distributed tracing, structured logging, error tracking (Sentry or equivalent).
+- **Security:** mTLS between services, secrets vault, encryption at rest and in transit, network policies, runtime security, SIEM integration, vulnerability scanning, SBOM.
+
+**Architecture requirements:**
+
+- API-first with OpenAPI specifications for all QCC APIs.
+- Clear bounded contexts between CMS, Registry, Tenants and Health.
+- Database ownership: each service owns its schema; no cross-service DB joins.
+- Tenant isolation at the QCC corporate level (multi-entity support if Quadritech operates multiple legal entities).
+- Horizontal scalability, especially for the public website and CMS preview.
+- Asynchronous execution for long-running jobs (demo provisioning, tenant provisioning, content publication to CDN).
+- Idempotent event processing with retry and dead-letter.
+- Rate limiting on all APIs.
+- Secure secrets management.
+- Encryption in transit and at rest.
+- Backup and disaster recovery with defined RPO/RTO.
+- Structured logging, distributed tracing, metrics and alerting.
+- Migration and rollback strategies.
+- Static site generation or ISR for the public website for performance and resilience (website should remain available even if admin is down).
+
+---
+
+### 9. SECURITY REQUIREMENTS
+
+QCC is a high-value target: it controls the public website, product metadata, tenant lifecycle and subscription entitlements. Security must be exceptional.
+
+**Implement:**
+
+- Authentication exclusively via Quadritech Identity (OIDC). No local passwords.
+- MFA mandatory for all users. Phishing-resistant (FIDO2/passkeys) mandatory for Platform Administrators, publishers of public content, and anyone who can suspend tenants or change subscriptions.
+- Step-up authentication for sensitive actions: tenant suspension, subscription downgrade, product publication, legal content publication, bulk entitlement changes, integration credential changes.
+- Least-privilege access with fine-grained entitlements.
+- Separation of duties: author ≠ reviewer ≠ publisher for public content; requester ≠ approver for entitlements; nobody can approve their own privileged access.
+- Strict separation from product operational data: QCC never holds product DB credentials; all interaction via product APIs with scoped service accounts.
+- CSRF protection, XSS prevention, SQL injection prevention, SSRF protection, input validation.
+- Rate limiting and abuse protection on all endpoints, especially authentication handoff and public form submissions.
+- Secure session management (via QI) with absolute and idle timeouts, revocation.
+- Secret redaction in logs and audit trails.
+- Encryption in transit (TLS 1.3) and at rest (AES-256).
+- Audit logging of all sensitive actions, tamper-evident, exportable to SIEM.
+- Dependency scanning, container scanning, SAST/DAST in CI.
+- Backup security and tested restore procedures.
+- Incident response procedures specific to corporate administration compromise.
+- WAF and DDoS protection for the public website and admin entry points.
+- Content Security Policy, HSTS, secure headers for the public website.
+- Privacy controls: cookie consent, data subject request handling, retention policies, legal hold.
+- Compliance alignment: SOC 2 Type II, ISO 27001, GDPR, and any sector-specific requirements as Quadritech's customer base demands.
+
+**Critical security boundaries:**
+
+- The public website must remain available even if the admin console is down (static generation / ISR, CDN, no runtime dependency on admin).
+- Compromise of QCC must not grant access to customer operational data (no product DB credentials, scoped product APIs only).
+- Compromise of a product must not grant access to QCC (separate identities, separate secrets, network policies).
+- Demo environments must be isolated from production and from each other.
+- Public form submissions (contact, demo requests) must be validated, rate-limited, spam-protected and never allow injection into admin systems.
+- Legal and privacy content must be version-controlled with publication audit trail.
+
+---
+
+### 10. USER EXPERIENCE AND DESIGN SYSTEM
+
+Build a premium, accessible, role-aware administration experience.
+
+**Visual identity:**
+
+- Quadritech blue and white.
+- Modern enterprise typography.
+- Clear hierarchy, generous spacing, professional data visualisation.
+- Accessible contrast (WCAG 2.2 AA minimum).
+- Consistent interaction patterns with the public website and other Quadritech products.
+- Responsive across desktop, laptop and tablet (mobile support for read-only and approvals where practical).
+
+**Admin Home (role-aware):**
+
+- Platform Administrator: ecosystem health, tenant overview, subscription alerts, pending approvals, recent audit events, product launcher.
+- Product Owner: my products, publication status, demo status, usage trends, pending content reviews.
+- Content Editor: my drafts, review queue, publication schedule, media library, SEO health.
+- Sales/BD: tenant pipeline, demo requests, contact enquiries, subscription status.
+- Support: tenant lookup, entitlement view, demo access, recent tickets.
+- Finance: subscription overview, usage metering, billing status, contract renewals.
+- Security Officer: audit events, access reviews, integration health, security alerts.
+- Auditor: read-only access to audit, compliance reports, policy configuration.
+
+**Product Launcher:**
+
+- Grid or list of products the user is authorised to administer.
+- Each card: icon, name, status badge, version, owner, health indicator, "Launch" button.
+- Search and filter by division, status, my products.
+- Clear indication when a product is in Preview/In Development (so admins don't confuse demo with production).
+- SSO handoff: clicking Launch performs OIDC token exchange with the target product, which then authenticates the user via its own QI integration. No credential sharing.
+
+**Tenant Console:**
+
+- Tenant list with search, filter by status, tier, products, region.
+- Tenant detail: profile, subscription, entitlements, products assigned, usage summary (from product APIs), lifecycle state, contract reference, audit trail.
+- Actions: create tenant, change tier, add/remove product entitlement, suspend, reactivate, initiate offboarding.
+- All sensitive actions require reason and, where configured, approval.
+
+**Product Registry Console:**
+
+- Product list with status, version, owner, last published.
+- Product detail: all registry fields, publication workflow, version history, audit trail.
+- Diff view between versions.
+- Publication action (with approval if required).
+- Preview of how the product appears on the public website.
+
+**Website CMS:**
+
+- Content tree (pages, sections, reusable blocks).
+- Structured content editor (fields, not raw HTML).
+- Editorial workflow: Draft → Review → Approved → Scheduled → Published → Archived.
+- Preview (staging environment).
+- SEO panel per page: title, description, canonical, OG image, schema.
+- Media library with alt-text enforcement.
+- Navigation editor.
+- Localisation (if applicable).
+- Publication calendar.
+- Rollback to previous version.
+
+**Demo Manager:**
+
+- Demo catalogue: which demos exist, which products, which environments, status.
+- Provision new demo, reset, extend, deprecate.
+- Demo accounts (synthetic only) and access links.
+- Usage analytics and limits.
+- Public demo availability (feeds the website's "Request a Demo" flow).
+
+**Health Dashboard:**
+
+- Product status grid (up/degraded/down/unknown).
+- Active incidents (from Digital Operations via API).
+- Maintenance windows.
+- Regional status.
+- Drill-through to product status pages.
+
+**Audit Console:**
+
+- Search and filter by actor, action, resource, time, correlation ID.
+- Export to CSV/JSON/SIEM.
+- Integrity verification.
+- Compliance reports (SOC 2 evidence, access reviews, data subject requests).
+
+**Integrations Console:**
+
+- List of configured integrations with health, last sync, error history.
+- Configure new integration (guided wizard).
+- Test connection.
+- Rotate credentials.
+- View audit trail.
+
+**Settings:**
+
+- Corporate profile, branding, legal entity, contact details.
+- Feature flags (corporate-level).
+- Security policy defaults.
+- Notification templates.
+- Environment configuration.
+
+**Accessibility:**
+
+- Keyboard navigation throughout.
+- Screen-reader compatibility.
+- Accessible forms with proper labels and error handling.
+- Focus management in modals and wizards.
+- Reduced-motion support.
+- Colour-blind-safe status indicators (not colour alone).
+
+---
+
+### 11. QUADRITECH ECOSYSTEM INTEGRATION
+
+QCC is the corporate control plane of the Quadritech ecosystem.
+
+**Quadritech Identity:**
+- QCC authenticates all users via QI (OIDC).
+- QCC provisions staff identities and role assignments via QI SCIM/API.
+- QCC consumes QI session and MFA context.
+- QCC does not implement its own identity store.
+- QCC links to QI Admin Console for identity administration (does not duplicate).
+
+**All 12 Quadritech products:**
+- QCC launches into each product's admin console via SSO handoff (OIDC token exchange).
+- QCC reads product health signals via product status API.
+- QCC reads aggregated usage for subscription metering via product usage API.
+- QCC provisions/deprovisions tenants in each product via product tenant API.
+- QCC never accesses product databases directly.
+- QCC's Product Registry metadata is consumed by each product's admin (for consistent naming, versioning, status).
+
+**Quadritech Developer Platform:**
+- QCC launches into QDP admin.
+- QCC reads QDP health and usage.
+- QCC provisions QDP tenant on customer onboarding.
+- QDP's product page on the public website is driven by QCC's Product Registry.
+
+**Quadritech Enterprise AI Assistant:**
+- QCC launches into AI Assistant admin.
+- QCC provides corporate knowledge sources metadata (for the assistant's enterprise search) via API.
+- QCC does not expose customer tenant data to the assistant.
+
+**Quadritech Security & Compliance Console:**
+- QCC consumes security posture summaries for ecosystem health.
+- QCC provides corporate compliance evidence (QCC's own audit) to the Console.
+- QCC launches into Console for security operations.
+
+**Quadritech Digital Operations:**
+- QCC consumes incident status for ecosystem health.
+- QCC creates change requests for corporate changes (e.g., product launch) where required.
+- QCC launches into Digital Operations for incident/change management.
+
+**Quadritech Cloud Management:**
+- QCC does not provision customer cloud resources (that is Cloud Management).
+- QCC may provision QCC's own infrastructure via Cloud Management APIs where applicable.
+- QCC reads cloud cost summaries for corporate finance reporting.
+
+**Quadritech API & Integration Platform:**
+- QCC publishes its own APIs via the API platform (for external consumers like the public website, partner portals).
+- QCC consumes API platform for integration management.
+
+**Quadritech Flow:**
+- QCC triggers workflows for approval chains, tenant provisioning, publication pipelines.
+- QCC receives workflow events.
+
+**Quadritech Data & Analytics:**
+- QCC publishes corporate events (tenant changes, publications, demo usage) to Data & Analytics.
+- QCC consumes analytics for subscription metering and corporate reporting.
+
+**Quadritech AI Agent Platform:**
+- QCC may host corporate-level administrative agents (e.g., content quality agent, tenant health agent) via the Agent Platform.
+- QCC does not host customer agents.
+
+**Quadritech Endpoint & Device Management:**
+- Minimal integration: QCC may display endpoint compliance summaries for corporate staff devices (for security officer view).
+
+**Integration principles:**
+- Use documented APIs and event contracts.
+- No direct database access between QCC and any product.
+- QCC service accounts have minimum scopes; each product enforces its own authorisation.
+- SSO handoff uses standard OIDC token exchange (RFC 8693) or equivalent; no shared sessions across products.
+- Event contracts use CloudEvents envelope with versioned schemas.
+
+---
+
+### 12. DEPLOYMENT MODELS AND COMMERCIAL CAPABILITIES
+
+**Deployment patterns for QCC itself:**
+
+1. **Quadritech-managed SaaS** — The default: QCC runs as a multi-tenant (multi-corporate-entity) service managed by Quadritech.
+2. **Dedicated enterprise environment** — For large Quadritech deployments or partner-operated instances, QCC can be deployed in a dedicated environment.
+3. **Customer-managed / self-hosted** — For scenarios where a partner operates a Quadritech-branded instance in their own infrastructure (e.g., a regional partner). QCC supports self-hosted deployment with documented runbooks.
+
+**Data residency:** QCC's data (tenant metadata, product registry, CMS, audit) can be deployed regionally to satisfy data protection requirements. The public website is CDN-distributed globally; the admin console is region-pinned.
+
+**Commercial model:** QCC is **not sold as a standalone product**. It is the corporate administration layer for Quadritech Solutions and, in partner scenarios, for partners operating Quadritech-branded instances. Its cost is part of Quadritech's corporate operations or partner licensing. The product registry and CMS capabilities, however, are foundational to the Quadritech business and must be enterprise-grade.
+
+**If QCC is offered to partners (future):**
+- Partner licensing model (not end-customer).
+- Partner-branded instance with QCC as the admin layer.
+- Entitlement to the Quadritech product portfolio governed by partner agreement.
+- Partner's customers are tenants within the partner's QCC instance.
+- Billing flows through the partner, not directly to Quadritech (or via a revenue-share integration).
+
+---
+
+### 13. ENGINEERING DELIVERY ROADMAP
+
+Do not attempt to implement every module simultaneously.
+
+**Phase 0 — Discovery and architecture (3-4 weeks)**
+- Current-state assessment of quadritech.africa and any existing admin.
+- Competitive analysis and capability matrix.
+- Product requirements and user journeys per role.
+- Domain model (tenants, products, subscriptions, content, demos, audit).
+- System architecture and API specifications.
+- Threat model.
+- UX prototypes for Admin Home, Product Launcher, Tenant Console, Product Registry, CMS.
+- Engineering roadmap.
+
+**Phase 1 — Foundation (6-8 weeks)**
+- Authentication via Quadritech Identity (OIDC, MFA).
+- Authorisation (RBAC/ABAC) for QCC roles.
+- Corporate Admin Home (basic).
+- Product Launcher (with SSO handoff to products that are ready).
+- Product Registry (data model, CRUD, publication workflow, API for website).
+- Audit foundation.
+- Corporate Settings.
+
+**Phase 2 — Website CMS and public site integration (8-10 weeks)**
+- Structured content models.
+- Editorial workflow (Draft → Review → Published).
+- Media library with alt-text enforcement.
+- Navigation editor.
+- SEO metadata management.
+- Preview environment.
+- Public website consumption of Product Registry and CMS via API.
+- Contact form submission handling and routing.
+- Legal page management.
+
+**Phase 3 — Tenant and Subscription administration (8-10 weeks)**
+- Tenant management (create, lifecycle, offboarding).
+- Subscription plans (configurable dimensions).
+- Entitlement assignment per product.
+- Billing integration (Stripe/Chargebee).
+- Usage metering aggregation from products.
+- Tenant detail view with product entitlements.
+- Tenant provisioning workflows (calling product APIs).
+
+**Phase 4 — Demo management and ecosystem health (6-8 weeks)**
+- Demo environment provisioning (via product APIs).
+- Demo accounts (synthetic), expiry, reset, deprecation.
+- Public demo availability feed to website.
+- Health aggregation service (consuming product health APIs).
+- Health dashboard.
+- Incident display (from Digital Operations).
+- Drill-through links.
+
+**Phase 5 — Integrations, audit and governance (6-8 weeks)**
+- Integration framework (billing, CRM, email, SIEM, analytics).
+- Audit console with search, export, integrity verification.
+- Compliance reporting (SOC 2 evidence, access reviews, DSR).
+- Separation-of-duties enforcement.
+- Segregation-of-duties testing.
+- Notification service (in-app, email, Slack/Teams).
+
+**Phase 6 — Enterprise readiness and hardening (6-8 weeks)**
+- High availability and DR.
+- Performance optimisation.
+- Security testing (pen test, threat model validation).
+- Accessibility audit (WCAG 2.2 AA).
+- Operational runbooks.
+- Compliance readiness (SOC 2, ISO 27001).
+- Self-hosted deployment packaging (if pursuing partner model).
+- Documentation (admin, developer, operations).
+
+**For every phase, produce a demonstrable, tested and documented increment.**
+
+---
+
+### 14. TESTING AND ACCEPTANCE CRITERIA
+
+The platform is not complete because the admin dashboard renders.
+
+**Automated tests must cover:**
+
+- Unit testing for all QCC logic.
+- Integration testing for QI authentication and product API calls.
+- API contract testing for all QCC APIs (including the Product Registry API consumed by the website).
+- End-to-end testing for: SSO handoff to each product, tenant lifecycle, subscription change, content publication, demo provisioning, audit recording.
+- Security testing: OWASP, injection, CSRF, XSS, SSRF, auth bypass, privilege escalation.
+- Authorisation testing: every role/permission combination, separation-of-duties enforcement.
+- Tenant isolation testing at the QCC corporate level (multi-entity).
+- Separation from product data testing: verify QCC cannot access product DBs, only APIs.
+- Website availability testing: public site remains up when admin is down.
+- Performance and load testing: CMS publication, Product Registry API for high-traffic website, tenant provisioning.
+- Backup and restore testing.
+- Failure recovery testing: product API unavailable, QI unavailable (graceful degradation).
+- Accessibility testing (WCAG 2.2 AA).
+- Penetration testing (third-party or internal red team).
+
+**Mandatory product acceptance tests:**
+
+1. A Quadritech staff member authenticates via Quadritech Identity with MFA.
+2. A Platform Administrator sees the Product Launcher with all products they are entitled to; a Content Editor sees only CMS.
+3. Clicking "Launch" on a product performs SSO handoff and the user lands in that product's admin authenticated, without re-entering credentials.
+4. An administrator creates a tenant, assigns a subscription plan and product entitlements; the tenant is provisioned in each product via API.
+5. An administrator suspends a tenant; each product receives the suspension via API; audit records the action.
+6. A content editor creates a product page (from Product Registry data, not raw HTML), submits for review; an editor approves; a publisher publishes; the public website reflects the change within the publication SLA.
+7. The public website's product directory is driven entirely by the Product Registry API; changing a product's status in QCC updates the website.
+8. A demo environment is provisioned via product API, uses synthetic data only, has an expiry, and cannot access production.
+9. A contact form submission on the public website is recorded in QCC, routed to the correct team, and visible in the Sales view.
+10. The Health Dashboard shows product status aggregated from product health APIs; when a product reports degraded, QCC shows it.
+11. When a product API is unavailable, QCC degrades gracefully: health shows "unknown", launcher still works for other products, CMS still works.
+12. Every sensitive action (tenant suspension, subscription change, publication, entitlement change) is recorded in the tamper-evident audit log with actor, before/after, reason.
+13. Separation of duties is enforced: an author cannot publish their own content; a requester cannot approve their own entitlement change; a Platform Admin cannot approve their own privileged access.
+14. The public website remains fully available when the QCC admin console is taken offline.
+15. A user from one Quadritech corporate entity cannot see another entity's tenants (multi-entity isolation).
+16. QCC cannot directly query any product's database; all product interaction is via documented APIs and is logged.
+17. Audit log integrity can be verified cryptographically; export to SIEM works.
+18. A data subject request (GDPR) can be initiated, tracked and completed with evidence.
+19. The Product Registry API is versioned, documented (OpenAPI) and consumed by the public website without direct DB access.
+20. Accessibility: all admin interfaces pass WCAG 2.2 AA automated and manual checks.
+
+**For capabilities not yet implemented, clearly show their status rather than presenting simulated success.**
+
+---
+
+### 15. REQUIRED ENGINEERING DELIVERABLES
+
+Produce and maintain:
+
+- Product requirements document.
+- Competitive capability matrix.
+- Product information architecture.
+- Role and permission matrix.
+- UX/UI design system (shared with the public website).
+- Architecture decision records.
+- Domain model and entity relationship diagrams.
+- System architecture diagrams.
+- API specifications (OpenAPI) for all QCC APIs, including the Product Registry API consumed by the website.
+- Database migrations and schema documentation.
+- Integration specifications (product APIs, billing, CRM, email, SIEM).
+- Threat model and security architecture.
+- Separation-of-duties matrix.
+- Data protection impact assessment (DPIA) for tenant and contact data.
+- CI/CD architecture and deployment runbooks.
+- Automated test suites with coverage reports.
+- Operational runbooks (incident response, key rotation, DR, tenant offboarding).
+- Administrator documentation.
+- Developer documentation (for QCC API consumers, including the public website team).
+- Partner documentation (if partner model is pursued).
+- Compliance mapping (SOC 2, ISO 27001, GDPR).
+- Product roadmap and release notes.
+- Known limitations register.
+
+Keep documentation aligned with the actual implementation.
+
+---
+
+### 16. IMPORTANT BUILDING INSTRUCTIONS
+
+Follow these rules throughout development.
+
+- Do not build a static admin demo and present it as a working Command Center.
+- Do not use fake tenant, product, subscription or content data as evidence of real functionality.
+- Use synthetic demo data only in clearly identified demo environments.
+- Do not expose production credentials, customer data or internal system details in demonstrations.
+- Do not implement all features in one massive unstructured application.
+- Do not introduce microservices without a clear operational reason.
+- Do not hard-code tenant identities, plans, entitlements or product metadata.
+- Do not bypass Quadritech Identity.
+- **Do not access any product's database directly.** This is a hard rule. All product interaction is via documented APIs and events.
+- **Do not reimplement product admin functionality in QCC.** QCC launches into products; it does not duplicate them.
+- Do not build proprietary replacements for mature specialist systems (billing, CRM, email) unless there is a clear strategic reason. Integrate first.
+- Prefer documented open standards and integration contracts.
+- Build real backend services and persistence.
+- Implement loading, empty, error and success states.
+- Make every visible action perform its advertised function.
+- Ensure that security, tenant isolation and separation from product data are tested continuously.
+- Maintain a clear distinction between native capabilities, integrated capabilities and planned capabilities.
+- Record architectural decisions and technical debt.
+- Build for extensibility and enterprise operations from the beginning.
+- Keep the public website available independently of the admin console.
+
+---
+
+### 17. FIRST EXECUTION TASK
+
+Before writing large amounts of code, conduct a structured assessment of the existing Quadritech platform, website and admin codebase.
+
+Determine:
+
+- Current state of quadritech.africa (framework, hosting, CMS if any).
+- Existing /admin implementation (if any).
+- Existing authentication and QI integration.
+- Existing product registry (if any).
+- Existing content management.
+- Existing tenant/subscription data model (if any).
+- Existing product APIs and health endpoints.
+- Existing design system and reusable components.
+- Existing deployment environment.
+- Existing audit and notification services.
+- Existing integrations (billing, CRM, email).
+
+Do not unnecessarily replace working foundations.
+
+Then produce:
+
+**A.** Current-state assessment of website and admin.
+**B.** Target-state QCC architecture.
+**C.** Competitive feature matrix (M365 Admin, Google Workspace Admin, Salesforce Setup, Stripe Billing, Contentful, AWS Workshop Studio, ServiceNow CSDM).
+**D.** Role and permission matrix.
+**E.** Separation-of-duties matrix.
+**F.** Prioritised product backlog.
+**G.** Phase 1 implementation plan.
+**H.** Database and API design, including the Product Registry API contract consumed by the public website.
+**I.** Initial UX structure for Admin Home, Product Launcher, Tenant Console, Product Registry, CMS.
+**J.** Security and threat model, including the QCC-vs-product-data boundary.
+**K.** Acceptance criteria for Phase 1.
+**L.** Engineering implementation sequence.
+
+After approval of the architecture, implement Phase 1.
+
+At the end of each phase, provide:
+
+- What was implemented.
+- What is genuinely operational.
+- What was tested.
+- What remains incomplete.
+- Known defects.
+- Security findings.
+- Technical debt.
+- Next implementation priorities.
+
+Do not silently skip requirements.
+
+---
+
+### 18. FINAL PRODUCT VISION
+
+Quadritech Command Center should become the **corporate and ecosystem control plane** through which Quadritech administers its public presence, its product portfolio, its customer relationships, its subscriptions, its demo environments and its ecosystem health—with the security, governance and operational maturity of a serious enterprise technology company.
+
+Its strongest differentiation should be the combination of:
+
+- **One authenticated entry point** for Quadritech staff, with SSO handoff into every product's own admin console.
+- **A genuine Product Registry** as the single source of truth for product metadata, lifecycle and availability, consumed by the public website and by every product's admin.
+- **Structured, workflow-driven website CMS** with editorial roles, versioning, preview and publication audit.
+- **Tenant and subscription administration** at the corporate level, with entitlements pushed to products via API—never product DB access.
+- **Demo environment management** with strict isolation, synthetic data and lifecycle control.
+- **Ecosystem health aggregation** as a corporate oversight view, without duplicating product operational dashboards.
+- **Exceptional audit, governance and separation of duties** for corporate administration.
+- **Clean architectural separation** from product operational data—QCC is the control plane, not the data plane.
+
+Build a Command Center that can serve a startup operating a single Quadritech instance, a national enterprise with thousands of tenants, a partner operating a Quadritech-branded regional instance, or a multinational deploying Quadritech across multiple legal entities.
+
+The objective is not to create another admin panel. The objective is to create the **trusted corporate control plane** that keeps the Quadritech ecosystem coherent, credible and governable as it grows—while keeping every product's operational data safely behind its own API boundary.
+
+---
+
+**FINAL EXPECTATION**
+
+Build a world-class corporate and ecosystem administration portal.
+
+When a Quadritech platform administrator opens `quadritech.africa/admin`, they should see a single, secure, role-aware control plane that gives them exactly what they need: the products they administer, the tenants they manage, the content they publish, the demos they provision, the health of the ecosystem and the audit trail of every action—without ever blurring the line between corporate administration and customer operational data.
+
+When a customer or partner evaluates Quadritech, the Command Center should reinforce that this is a company that takes governance, security and operational discipline seriously—not a collection of disconnected tools held together by shared branding.
+
+The measure of success is not that the admin dashboard looks impressive. The measure of success is that Quadritech can operate a growing ecosystem of products, tenants, partners and public content with confidence, knowing that the corporate control plane is secure, auditable, governed and cleanly separated from every product's operational domain.
+
+The `/admin/product-name` pattern is the visible expression of this architecture: one entry point, every product, each product sovereign in its own domain. Build it that way.

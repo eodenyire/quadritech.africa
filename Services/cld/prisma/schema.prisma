@@ -1,0 +1,347 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Cloud Providers (AWS, Azure, GCP, etc.)
+model CloudProvider {
+  id                  String   @id @default(cuid())
+  name                String   @unique
+  code                String   @unique
+  apiEndpoint         String
+  documentationUrl    String?
+  supportedRegions    String[] @default([])
+  serviceCategories   String[] @default([])
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  accounts            CloudAccount[]
+  regions             CloudRegion[]
+  templates           InfrastructureTemplate[]
+
+  @@map("cloud_providers")
+  @@index([code])
+}
+
+// Cloud Accounts (User's cloud provider accounts)
+model CloudAccount {
+  id                  String   @id @default(cuid())
+  providerId          String
+  provider            CloudProvider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  accountName         String
+  accountId           String
+  accessKey           String   @db.Text
+  secretKey           String   @db.Text
+  region              String   @default("us-east-1")
+  status              String   @default("active") // active, inactive, suspended
+  lastSync            DateTime?
+  syncInterval        Int      @default(3600) // seconds
+  isDefault           Boolean  @default(false)
+  metadata            Json?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  createdBy           String?
+
+  resources           Resource[]
+  resourceGroups      ResourceGroup[]
+  resourceCosts       ResourceCost[]
+  deployments         Deployment[]
+  disasterRecovery    DisasterRecovery[]
+  costOptimization    CostOptimizationRule[]
+  auditLogs           CloudAuditLog[]
+  
+  @@unique([providerId, accountId])
+  @@map("cloud_accounts")
+  @@index([providerId])
+  @@index([status])
+  @@index([createdBy])
+}
+
+// Cloud Regions
+model CloudRegion {
+  id                  String   @id @default(cuid())
+  providerId          String
+  provider            CloudProvider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  regionCode          String
+  regionName          String
+  country             String?
+  latitude            Float?
+  longitude           Float?
+  isAvailable         Boolean  @default(true)
+  costMultiplier      Float    @default(1.0)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  resources           Resource[]
+
+  @@unique([providerId, regionCode])
+  @@map("cloud_regions")
+  @@index([providerId])
+  @@index([isAvailable])
+}
+
+// Cloud Resources (EC2 instances, VMs, databases, etc.)
+model Resource {
+  id                  String   @id @default(cuid())
+  accountId           String
+  account             CloudAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  regionId            String
+  region              CloudRegion @relation(fields: [regionId], references: [id], onDelete: Cascade)
+  groupId             String?
+  group               ResourceGroup? @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  
+  resourceId          String   // Cloud provider resource ID
+  resourceType        String   // ec2, vm, database, storage, etc.
+  resourceName        String
+  status              String   @default("running") // running, stopped, terminated, failed
+  
+  configuration       Json     // Resource-specific config
+  tags                Json?    // Key-value tags
+  estimatedCost       Float    @default(0)
+  actualCost          Float    @default(0)
+  
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  lastSyncAt          DateTime?
+
+  resourceCosts       ResourceCost[]
+  auditLogs           CloudAuditLog[]
+
+  @@unique([accountId, resourceId])
+  @@map("resources")
+  @@index([accountId])
+  @@index([regionId])
+  @@index([groupId])
+  @@index([resourceType])
+  @@index([status])
+}
+
+// Resource Groups (organize resources)
+model ResourceGroup {
+  id                  String   @id @default(cuid())
+  accountId           String
+  account             CloudAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  
+  groupName           String
+  description         String?
+  environment         String   @default("production") // production, staging, development
+  tags                Json?
+  
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  resources           Resource[]
+  auditLogs           CloudAuditLog[]
+
+  @@unique([accountId, groupName])
+  @@map("resource_groups")
+  @@index([accountId])
+  @@index([environment])
+}
+
+// Resource Costs (tracking costs over time)
+model ResourceCost {
+  id                  String   @id @default(cuid())
+  accountId           String
+  account             CloudAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  resourceId          String?
+  resource            Resource? @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  
+  costDate            DateTime
+  computeCost         Float    @default(0)
+  storageCost         Float    @default(0)
+  networkCost         Float    @default(0)
+  databaseCost        Float    @default(0)
+  otherCost           Float    @default(0)
+  totalCost           Float    @default(0)
+  
+  currency            String   @default("USD")
+  costBreakdown       Json?    // Detailed cost breakdown
+  
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@map("resource_costs")
+  @@index([accountId])
+  @@index([resourceId])
+  @@index([costDate])
+}
+
+// Infrastructure Templates (reusable deployment templates)
+model InfrastructureTemplate {
+  id                  String   @id @default(cuid())
+  providerId          String
+  provider            CloudProvider @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  
+  templateName        String
+  description         String?
+  templateType        String   // terraform, cloudformation, bicep, etc.
+  version             String   @default("1.0.0")
+  
+  templateContent     String   @db.Text
+  parameters          Json     // Template parameters with defaults
+  outputs             Json?    // Expected outputs
+  
+  isPublic            Boolean  @default(false)
+  tags                String[]
+  
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  createdBy           String?
+
+  deployments         Deployment[]
+  auditLogs           CloudAuditLog[]
+
+  @@unique([providerId, templateName, version])
+  @@map("infrastructure_templates")
+  @@index([providerId])
+  @@index([templateType])
+  @@index([isPublic])
+}
+
+// Deployments (track infrastructure deployments)
+model Deployment {
+  id                  String   @id @default(cuid())
+  accountId           String
+  account             CloudAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  templateId          String
+  template            InfrastructureTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  
+  deploymentName      String
+  status              String   @default("pending") // pending, in_progress, completed, failed, rolled_back
+  
+  parameters          Json     // Deployment parameters
+  outputs             Json?    // Deployment outputs
+  errorMessage        String?
+  
+  startedAt           DateTime?
+  completedAt         DateTime?
+  duration            Int?     // in seconds
+  
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  createdBy           String?
+
+  auditLogs           CloudAuditLog[]
+
+  @@map("deployments")
+  @@index([accountId])
+  @@index([templateId])
+  @@index([status])
+  @@index([createdBy])
+}
+
+// Disaster Recovery Configuration
+model DisasterRecovery {
+  id                  String   @id @default(cuid())
+  accountId           String
+  account             CloudAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  
+  strategyName        String
+  recoveryStrategy    String   // rpo_rto, pilot_light, warm_standby, multi_site
+  
+  primaryRegion       String
+  secondaryRegion     String?
+  
+  backupFrequency     Int      @default(3600) // seconds
+  backupRetention     Int      @default(2592000) // 30 days in seconds
+  
+  rpoMinutes          Int      // Recovery Point Objective
+  rtoMinutes          Int      // Recovery Time Objective
+  
+  status              String   @default("configured") // configured, testing, active, failed
+  lastTestDate        DateTime?
+  lastSuccessfulTest  DateTime?
+  
+  configuration       Json?    // DR-specific configuration
+  
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  auditLogs           CloudAuditLog[]
+
+  @@unique([accountId, strategyName])
+  @@map("disaster_recovery")
+  @@index([accountId])
+  @@index([recoveryStrategy])
+  @@index([status])
+}
+
+// Cost Optimization Rules
+model CostOptimizationRule {
+  id                  String   @id @default(cuid())
+  accountId           String
+  account             CloudAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  
+  ruleName            String
+  ruleType            String   // auto_shutdown, reserved_instances, spot_instances, right_sizing, etc.
+  
+  resourceType        String?  // Target resource type or null for all
+  conditions          Json     // Rule conditions
+  actions             Json     // Actions to take when rule triggers
+  
+  isEnabled           Boolean  @default(true)
+  estimatedSavings    Float    @default(0)
+  actualSavings       Float    @default(0)
+  
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  auditLogs           CloudAuditLog[]
+
+  @@unique([accountId, ruleName])
+  @@map("cost_optimization_rules")
+  @@index([accountId])
+  @@index([ruleType])
+  @@index([isEnabled])
+}
+
+// Cloud Audit Log (comprehensive audit trail)
+model CloudAuditLog {
+  id                  String   @id @default(cuid())
+  accountId           String
+  account             CloudAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  
+  action              String   // create, update, delete, deploy, terminate, etc.
+  resourceType        String   // resource, account, template, deployment, etc.
+  resourceId          String?  // Associated resource ID
+  
+  resource            Resource? @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  group               ResourceGroup? @relation(fields: [groupId], references: [id], onDelete: SetNull)
+  template            InfrastructureTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  
+  groupId             String?
+  templateId          String?
+  deploymentId        String?
+  deployment          Deployment? @relation(fields: [deploymentId], references: [id], onDelete: SetNull)
+  drId                String?
+  drConfig            DisasterRecovery? @relation(fields: [drId], references: [id], onDelete: SetNull)
+  
+  userId              String?
+  username            String?
+  
+  changes             Json?    // Before/after changes
+  metadata            Json?    // Additional context
+  ipAddress           String?
+  userAgent           String?
+  
+  status              String   @default("success") // success, failure
+  errorMessage        String?
+  
+  createdAt           DateTime @default(now())
+
+  @@map("cloud_audit_log")
+  @@index([accountId])
+  @@index([action])
+  @@index([resourceType])
+  @@index([resourceId])
+  @@index([userId])
+  @@index([createdAt])
+}

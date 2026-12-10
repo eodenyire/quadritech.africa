@@ -1,0 +1,64 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: quadritech-identity-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: quadritech_identity
+      MYSQL_USER: identity_user
+      MYSQL_PASSWORD: identity_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "identity_user", "-pidentity_password"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - identity-network
+
+  identity:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: quadritech-identity-service
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      HOSTNAME: 0.0.0.0
+      DATABASE_URL: mysql://identity_user:identity_password@mysql:3306/quadritech_identity
+      IDENTITY_ISSUER: http://localhost:3001
+      JWT_SECRET: dev-jwt-secret-change-in-production-at-least-32-chars
+      MASTER_ENCRYPTION_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      SESSION_SECRET: dev-session-secret
+    ports:
+      - "3001:3001"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+      - ./node_modules:/app/node_modules
+    networks:
+      - identity-network
+
+  mysql-adminer:
+    image: adminer:latest
+    container_name: quadritech-identity-adminer
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+    networks:
+      - identity-network
+
+volumes:
+  mysql_data:
+
+networks:
+  identity-network:
+    driver: bridge

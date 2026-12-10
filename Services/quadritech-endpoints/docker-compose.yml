@@ -1,0 +1,74 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: quadritech-endpoints-db
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-root}
+      MYSQL_DATABASE: ${DB_NAME:-quadritech_endpoints}
+      MYSQL_USER: ${DB_USER:-quadritech}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-secure_password}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test:
+        - CMD
+        - mysqladmin
+        - ping
+        - -h
+        - localhost
+        - -u
+        - root
+        - -p${DB_PASSWORD:-root}
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  endpoints-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: quadritech-endpoints
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3016}:3016"
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: 3016
+      HOSTNAME: 0.0.0.0
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: ${DB_USER:-quadritech}
+      DB_PASSWORD: ${DB_PASSWORD:-secure_password}
+      DB_NAME: ${DB_NAME:-quadritech_endpoints}
+      SERVICE_VERSION: 1.0.0
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      DEVICE_HEARTBEAT_INTERVAL: 60000
+      DEVICE_HEARTBEAT_TIMEOUT: 300000
+      TELEMETRY_BATCH_SIZE: 100
+      TELEMETRY_BATCH_TIMEOUT: 30000
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+    command: npm run dev
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3016/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  default:
+    name: quadritech-network

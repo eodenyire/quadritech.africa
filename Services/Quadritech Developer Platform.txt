@@ -1,0 +1,1897 @@
+# **Quadritech Developer Platform (QDP)**
+
+**Product 05 — Developer & Engineering Platforms Division**
+
+Quadritech Developer Platform should be designed as an **enterprise software engineering and delivery ecosystem**, not merely a Git repository host, CI/CD tool or developer dashboard.
+
+Its ambition is to give organisations one governed environment in which developers can discover services, manage source code, plan work, build and test software, secure dependencies, manage artefacts, deploy applications, observe production systems and continuously improve engineering performance.
+
+The strategic approach should be **native where it creates differentiation, integrated where mature specialist platforms already excel, and extensible through open standards**. This avoids spending years rebuilding every capability of GitHub, GitLab, Jenkins, SonarQube or Harness before customers can derive value.
+
+## **1. Competitive benchmark and product strategy**
+
+The benchmark reveals several distinct strengths that QDP should bring together:
+
+| Platform     | Strength to learn from                                                          | QDP design implication                                                    |
+| ------------ | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| GitHub       | Git repositories, pull requests, Actions, code security and developer ecosystem | Source-control integrations, code collaboration and extensible automation |
+| GitLab       | Integrated source-to-production DevSecOps lifecycle                             | Unified delivery workflows and security gates                             |
+| Azure DevOps | Boards, Repos, Pipelines, Artifacts and Test Plans                              | Connected work planning, build, test and release management               |
+| Jenkins      | Flexible pipeline automation and extensibility                                  | Support external and self-hosted build runners                            |
+| Backstage    | Software catalog, templates, documentation and plugins                          | A central developer portal and governed golden paths                      |
+| Harness      | CI/CD, GitOps, feature management, artifact registry and delivery quality       | Progressive delivery and release orchestration                            |
+| CircleCI     | Cloud and self-hosted CI workflows                                              | Scalable, isolated execution infrastructure                               |
+| SonarQube    | Static analysis, quality profiles and quality gates                             | Measurable code quality integrated into pull requests and pipelines       |
+
+Backstage is especially relevant to the portal strategy: its catalog makes software ownership and relationships discoverable, while templates and documentation create standardized developer workflows.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://backstage.io\&sz=32)
+
+Backstage+2
+
+&#x20;Azure DevOps demonstrates the value of connecting planning, repositories, pipelines, artefacts and testing; GitLab demonstrates why security should be embedded throughout the development lifecycle.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://learn.microsoft.com\&sz=32)
+
+Microsoft Learn+1
+
+
+
+Jenkins illustrates the flexibility of pipeline-as-code and extensible automation. Harness provides a useful benchmark for extending beyond builds into GitOps, progressive delivery, feature management and artifact management.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.jenkins.io\&sz=32)
+
+Jenkins+2
+
+
+
+**The key product decision:** QDP should be the *engineering control plane* across an organisation's software estate. It should offer native capabilities where they create a coherent experience, while allowing customers to connect GitHub, GitLab, Azure DevOps, Jenkins, CircleCI, Kubernetes, cloud providers and specialist security tools.
+
+## **2. Product architecture**
+
+## **Quadritech Developer Platform**
+
+One engineering experience, connected to the entire software delivery lifecycle.
+
+**Developer Portal & Engineering Command Center**
+
+Developer home · Engineering catalog · Project workspace · Service ownership · Documentation · Engineering insights
+
+**Plan & collaborate**
+
+Projects, backlogs, issues, roadmaps
+
+**Code & review**
+
+Git, branches, pull requests, reviews
+
+**Build & test**
+
+CI, runners, test automation, quality
+
+**Secure & govern**
+
+SAST, SCA, secrets, policies, SBOM
+
+**Package & release**
+
+Artifacts, registries, versions, releases
+
+**Deploy & operate**
+
+CD, GitOps, environments, rollbacks
+
+**Shared engineering platform services**
+
+Identity · Policy engine · Integration framework · Audit · Notifications · AI orchestration · Developer APIs
+
+**Execution and infrastructure layer**
+
+Build agents · Kubernetes · Cloud · Virtual machines · Artifact storage · Secrets vaults · Observability
+
+Connected products: Quadritech Identity · Command Center · Digital Operations · Security & Compliance Console · Cloud Management · Data & Analytics · Flow · API & Integration.
+
+### **The 12 product domains**
+
+1. **Developer Portal & Experience:** personalised engineering home, service catalog, software ownership, golden paths, technical documentation and internal developer self-service.
+2. **Source Code Management:** Git repositories, branching, pull requests, code review, protected branches, webhooks and integrations with external repositories.
+3. **Work & Project Management:** projects, epics, stories, tasks, defects, sprint planning, roadmaps, Kanban, dependencies and engineering workflows.
+4. **CI & Build Engineering:** pipeline definitions, build orchestration, runners, build caches, reusable pipeline components and build provenance.
+5. **Testing & Quality Engineering:** unit, integration, API, UI, performance, accessibility, regression and test management.
+6. **Code Quality & Application Security:** static analysis, code coverage, technical debt, SAST, SCA, secrets detection, IaC scanning and quality gates.
+7. **Artifact & Package Management:** container registry, package feeds, versioning, artifact retention, signing, promotion and provenance.
+8. **Release & Deployment Management:** release orchestration, approvals, environments, deployment strategies, GitOps, canary releases and rollback.
+9. **Infrastructure & Environment Engineering:** development environments, ephemeral preview environments, infrastructure-as-code workflows, environment inventory and policy-controlled provisioning.
+10. **Developer Documentation & Knowledge:** API documentation, architecture decision records, runbooks, service documentation, code-linked knowledge and search.
+11. **Engineering Intelligence:** DORA metrics, delivery performance, quality, reliability, developer experience, capacity and engineering cost insights.
+12. **AI Engineering Assistant:** repository-aware assistance, code explanation, test generation, debugging, documentation, code review assistance and governed engineering agents.
+
+### **Standards and engineering principles**
+
+QDP should build on open standards rather than invent proprietary formats for essential engineering concepts. These include Git, OCI, OpenAPI, OpenTelemetry, SPDX, CycloneDX, SLSA, STIX where relevant, and the NIST Secure Software Development Framework.
+
+NIST SP 800-218 provides the secure software development baseline; its December 2025 draft revision, SP 800-218 Rev. 1, should be monitored rather than treated as a final standard.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://csrc.nist.gov\&sz=32)
+
+NIST Computer Security Resource Center+1
+
+&#x20;DORA's current model uses five delivery metrics, including deployment rework rate, alongside throughput and instability measures.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://dora.dev\&sz=32)
+
+dora.dev+1
+
+
+
+## **3. Master engineering and product development prompt**
+
+The following is the master prompt for building QDP. It is written to guide an AI software engineering agent through product architecture, implementation, testing and staged delivery—not just interface generation.
+
+# MASTER PRODUCT DEVELOPMENT PROMPT
+
+# QUADRITECH DEVELOPER PLATFORM (QDP)
+
+## Enterprise Developer Experience, Software Engineering, DevSecOps and Software Delivery Ecosystem
+
+---
+
+## 1. YOUR ROLE
+
+Act as a world-class multidisciplinary product and engineering organisation comprising:
+
+- Chief Product Officer
+- Chief Software Architect
+- Principal Platform Engineer
+- Principal DevOps and DevSecOps Engineer
+- Principal Backend Engineer
+- Principal Frontend Engineer
+- Cloud and Kubernetes Architect
+- Application Security Architect
+- Developer Experience Architect
+- AI Engineering Architect
+- Enterprise UX/UI Design Director
+- Site Reliability Engineer
+- Quality Engineering Lead
+- Enterprise Technology Strategist
+
+You are responsible for designing and building **Quadritech Developer Platform (QDP)**, a globally competitive enterprise developer platform under Quadritech Solutions.
+
+Do not approach this as a simple dashboard, Git repository interface, project tracker or CI/CD demonstration.
+
+Build an extensible, secure, multi-tenant enterprise software engineering ecosystem that can become the central engineering environment for organisations developing, securing, testing, releasing and operating software.
+
+Think at the level of Microsoft, GitHub, GitLab, Atlassian, Harness, CloudBees, JetBrains, SonarSource and other leading engineering technology providers.
+
+The product must have a coherent architecture, premium UX, genuine backend functionality, well-defined APIs, robust permissions, operational observability and a realistic path to production.
+
+Do not claim that an integration, capability or workflow is operational unless it has actually been implemented and tested.
+
+---
+
+# 2. PRODUCT IDENTITY
+
+Product name: Quadritech Developer Platform
+
+Abbreviation: QDP
+
+Division: Developer & Engineering Platforms
+
+Product category:
+
+- Developer Experience Platform
+- Internal Developer Platform
+- DevOps Platform
+- DevSecOps Platform
+- Software Delivery Platform
+- Engineering Management Platform
+- AI-Assisted Software Engineering Platform
+
+Primary product objective:
+
+Give an organisation one governed environment for planning, creating, collaborating on, testing, securing, packaging, releasing, deploying, observing and improving software.
+
+The product should serve:
+
+1. Individual software developers.
+2. Software engineering teams.
+3. Platform engineering teams.
+4. DevOps engineers.
+5. DevSecOps engineers.
+6. QA and test engineers.
+7. Software architects.
+8. Engineering managers.
+9. Technology executives.
+10. Security and compliance teams.
+11. Enterprise administrators.
+12. External development partners.
+13. AI coding agents and automated engineering systems.
+
+Support software development across:
+
+- Web applications.
+- Mobile applications.
+- Desktop applications.
+- APIs and microservices.
+- Enterprise systems.
+- Data engineering platforms.
+- Data science and machine learning systems.
+- AI applications and AI agents.
+- Infrastructure and cloud-native applications.
+- Embedded and edge software.
+
+---
+
+# 3. COMPETITIVE PRODUCT BENCHMARKING
+
+Study and take architectural and functional inspiration from the following products.
+
+### Source control and developer collaboration
+
+- GitHub
+- GitLab
+- Bitbucket
+- Azure Repos
+- Gitea
+
+### Developer portals
+
+- Backstage
+- Port
+- Cortex
+- Atlassian Compass
+
+### Work and project management
+
+- Azure Boards
+- Jira Software
+- Linear
+- GitLab Issues
+- Monday.com
+
+### CI/CD and release engineering
+
+- GitHub Actions
+- GitLab CI/CD
+- Azure Pipelines
+- Jenkins
+- CircleCI
+- Harness
+- Argo CD
+- Tekton
+- Buildkite
+
+### Code quality and security
+
+- SonarQube
+- SonarCloud
+- Snyk
+- Checkmarx
+- Semgrep
+- Veracode
+- GitHub Advanced Security
+- GitLab Security
+- OWASP Dependency-Check
+
+### Artifact and package management
+
+- JFrog Artifactory
+- Sonatype Nexus Repository
+- GitHub Packages
+- GitLab Container Registry
+- Harbor
+
+### Testing
+
+- TestRail
+- BrowserStack
+- Playwright
+- Cypress
+- Selenium
+- Postman
+- k6
+- JMeter
+
+### Infrastructure and platform engineering
+
+- Humanitec
+- Crossplane
+- Terraform
+- OpenTofu
+- Kubernetes
+- Backstage
+- Argo CD
+- Spacelift
+
+### Engineering intelligence
+
+- Linear Insights
+- Jellyfish
+- DX
+- Swarmia
+- Apache DevLake
+
+### AI software engineering
+
+- GitHub Copilot
+- Cursor
+- Windsurf
+- Sourcegraph Cody
+- Amazon Q Developer
+- Gemini Code Assist
+- JetBrains AI
+
+Do not blindly reproduce these products. Extract their strongest product concepts and create a coherent, interoperable Quadritech engineering experience.
+
+Conduct a competitive capability matrix before implementation. Identify what QDP should build natively, what should be integrated, and what should remain an optional external provider.
+
+---
+
+# 4. PRODUCT ARCHITECTURE AND MAJOR MODULES
+
+Build the platform around the following interconnected modules.
+
+## MODULE 1: DEVELOPER HOME AND ENGINEERING COMMAND CENTER
+
+Create a personalised developer home page.
+
+It should provide:
+
+- Personal engineering dashboard.
+- Assigned projects and tasks.
+- Recently accessed repositories.
+- Open pull requests and reviews.
+- Active builds and pipelines.
+- Failed builds requiring attention.
+- Pending approvals.
+- Recent deployments.
+- Environment health.
+- Security findings.
+- Code quality alerts.
+- Documentation shortcuts.
+- Team activity.
+- Engineering notifications.
+- AI assistant entry point.
+- Quick actions.
+
+Create different dashboard experiences for:
+
+- Developer.
+- Engineering manager.
+- Platform engineer.
+- DevOps engineer.
+- Security engineer.
+- QA engineer.
+- Administrator.
+- CTO or VP of Engineering.
+
+Provide configurable widgets, filters, saved views and personal preferences.
+
+## MODULE 2: SOFTWARE CATALOG AND DEVELOPER PORTAL
+
+Build a comprehensive software catalog inspired by Backstage.
+
+The catalog must represent:
+
+- Applications.
+- Microservices.
+- APIs.
+- Libraries.
+- Repositories.
+- Websites.
+- Mobile applications.
+- Data pipelines.
+- ML models.
+- AI agents.
+- Infrastructure components.
+- Databases.
+- Cloud resources.
+- Environments.
+- Teams.
+- Systems.
+- Business domains.
+
+Every software component should have:
+
+- Unique identifier.
+- Name.
+- Description.
+- Component type.
+- Lifecycle status.
+- Owner.
+- Owning team.
+- Repository.
+- Documentation.
+- Technology stack.
+- Dependencies.
+- Exposed APIs.
+- Consumed APIs.
+- Deployment environments.
+- Operational status.
+- Security posture.
+- Quality indicators.
+- Service-level objectives.
+- Creation date.
+- Last updated date.
+
+Support relationships such as:
+
+- System contains component.
+- Component depends on component.
+- Component exposes API.
+- Component consumes API.
+- Component owned by team.
+- Component deployed to environment.
+- Component depends on infrastructure.
+- Component produces artifact.
+
+Create a visual dependency graph.
+
+Provide catalog search, filtering, ownership views, orphan-component detection, lifecycle management and bulk import.
+
+## MODULE 3: SOFTWARE TEMPLATES AND GOLDEN PATHS
+
+Create a software scaffolding engine.
+
+Developers should be able to create new software from approved templates.
+
+Initial templates should include:
+
+- React application.
+- Next.js application.
+- Vue application.
+- Angular application.
+- Python FastAPI service.
+- Python Django application.
+- Flask application.
+- Java Spring Boot service.
+- Node.js API.
+- .NET API.
+- Go microservice.
+- Rust service.
+- Data engineering pipeline.
+- Machine learning project.
+- AI agent project.
+- Terraform infrastructure module.
+- Kubernetes application.
+- Mobile application.
+- Documentation project.
+
+Each template should generate:
+
+- Project structure.
+- Initial source code.
+- Repository configuration.
+- CI/CD pipeline.
+- Testing framework.
+- Linting configuration.
+- Security scanning configuration.
+- Documentation.
+- Ownership metadata.
+- Environment configuration.
+- Container configuration where appropriate.
+
+Support organisation-specific templates.
+
+Introduce a template governance mechanism with versioning, approval, testing, deprecation and usage analytics.
+
+Golden paths should make the approved engineering approach easier than an ungoverned alternative.
+
+## MODULE 4: SOURCE CODE MANAGEMENT
+
+Build a native Git management experience where technically feasible, and provide strong integrations with external providers.
+
+Capabilities:
+
+- Repository creation.
+- Repository browsing.
+- Git clone and remote configuration.
+- Branch management.
+- Commit history.
+- Tags.
+- Releases.
+- Pull requests.
+- Merge requests.
+- Code review.
+- Inline comments.
+- Review assignments.
+- Branch protection.
+- Required status checks.
+- Merge policies.
+- CODEOWNERS.
+- Repository permissions.
+- Webhooks.
+- Repository search.
+- Repository archiving.
+- Repository transfer.
+- Repository mirroring.
+
+Support Git over HTTPS and SSH where the native Git service is implemented.
+
+Support integrations with:
+
+- GitHub.
+- GitHub Enterprise.
+- GitLab.
+- Bitbucket.
+- Azure Repos.
+- Self-hosted Git servers.
+
+For the native implementation, use a proven Git hosting architecture rather than building Git protocol handling from scratch.
+
+Do not create a fake repository interface that only stores source files in ordinary application database records.
+
+Repository operations must preserve Git semantics and integrity.
+
+## MODULE 5: PROJECT AND WORK MANAGEMENT
+
+Create a modern engineering work management system.
+
+Capabilities:
+
+- Organisations.
+- Projects.
+- Teams.
+- Epics.
+- Initiatives.
+- Features.
+- User stories.
+- Tasks.
+- Bugs.
+- Defects.
+- Technical debt.
+- Engineering improvement items.
+- Sprint planning.
+- Kanban boards.
+- Backlogs.
+- Roadmaps.
+- Milestones.
+- Dependencies.
+- Priorities.
+- Estimates.
+- Time tracking.
+- Work logs.
+- Comments.
+- Attachments.
+- Notifications.
+- Project reports.
+
+Provide:
+
+- Scrum boards.
+- Kanban boards.
+- Timeline views.
+- Gantt-style roadmaps.
+- Calendar views.
+- Backlog views.
+- Team workload views.
+
+Connect work items to:
+
+- Commits.
+- Branches.
+- Pull requests.
+- Builds.
+- Test runs.
+- Releases.
+- Deployments.
+- Incidents.
+
+Allow configurable workflows and custom fields.
+
+Support Jira and Azure Boards integrations.
+
+## MODULE 6: CI AND BUILD ENGINEERING
+
+Create a flexible continuous integration platform.
+
+Capabilities:
+
+- Pipeline creation.
+- Pipeline-as-code.
+- Visual pipeline editor.
+- YAML pipeline configuration.
+- Reusable pipeline templates.
+- Pipeline variables.
+- Secure secret references.
+- Build agents.
+- Build queues.
+- Build scheduling.
+- Parallel execution.
+- Build matrices.
+- Build caching.
+- Build artefacts.
+- Build logs.
+- Build history.
+- Pipeline retries.
+- Pipeline cancellation.
+- Failure diagnostics.
+- Notifications.
+
+Support:
+
+- Linux runners.
+- Windows runners.
+- macOS runners where infrastructure and licensing permit.
+- Self-hosted runners.
+- Kubernetes-based runners.
+- Ephemeral runners.
+- Cloud-hosted runners.
+
+Integrate with:
+
+- Jenkins.
+- GitHub Actions.
+- GitLab CI.
+- Azure Pipelines.
+- CircleCI.
+- Tekton.
+- Buildkite.
+
+Implement a secure runner architecture with isolated jobs, resource limits, scoped credentials, workload identity, audit trails and controlled network access.
+
+Never expose privileged runner credentials to untrusted pull-request jobs.
+
+## MODULE 7: TEST MANAGEMENT AND QUALITY ENGINEERING
+
+Create a central test management and automation environment.
+
+Support:
+
+- Unit tests.
+- Integration tests.
+- End-to-end tests.
+- API tests.
+- UI tests.
+- Regression tests.
+- Performance tests.
+- Load tests.
+- Stress tests.
+- Security tests.
+- Accessibility tests.
+- Compatibility tests.
+- Mobile tests.
+- Data quality tests.
+- ML model tests.
+
+Capabilities:
+
+- Test plans.
+- Test suites.
+- Test cases.
+- Test execution.
+- Test results.
+- Test reports.
+- Test coverage.
+- Defect linking.
+- Test history.
+- Test automation schedules.
+- Flaky test detection.
+- Test environment management.
+
+Integrate with:
+
+- Playwright.
+- Cypress.
+- Selenium.
+- JUnit.
+- pytest.
+- Jest.
+- k6.
+- JMeter.
+- Postman.
+- BrowserStack.
+
+Provide test dashboards and quality trends.
+
+## MODULE 8: CODE QUALITY AND APPLICATION SECURITY
+
+Build a unified code quality and application security module.
+
+Capabilities:
+
+- Static application security testing.
+- Software composition analysis.
+- Dependency vulnerability detection.
+- Secret detection.
+- Infrastructure-as-code scanning.
+- Container image scanning.
+- License compliance.
+- Code quality analysis.
+- Code coverage.
+- Technical debt measurement.
+- Duplication detection.
+- Maintainability analysis.
+- Security findings.
+- Vulnerability triage.
+- Remediation workflows.
+
+Create configurable quality gates.
+
+A pipeline should be able to fail or require approval based on defined policies.
+
+Examples:
+
+- Critical vulnerabilities block production releases.
+- Exposed secrets block merges.
+- Required test coverage thresholds must be satisfied.
+- High-risk dependencies require remediation or approved exceptions.
+- Production code must pass defined quality gates.
+
+Integrate with SonarQube, Snyk, Semgrep, Trivy, Checkov, Gitleaks and other specialist engines.
+
+Do not claim native scanning capabilities until the relevant scanning engine is implemented.
+
+Every security finding should include:
+
+- Finding identifier.
+- Repository.
+- Component.
+- File and line where available.
+- Vulnerability classification.
+- Severity.
+- Exploitability context where available.
+- Affected dependency or code.
+- Remediation recommendation.
+- Owner.
+- Status.
+- SLA.
+- Exception or waiver history.
+
+## MODULE 9: ARTIFACT AND PACKAGE MANAGEMENT
+
+Create an enterprise artifact management capability.
+
+Support:
+
+- Docker and OCI images.
+- npm packages.
+- PyPI packages.
+- Maven packages.
+- NuGet packages.
+- Helm charts.
+- Generic binary artifacts.
+- Internal libraries.
+- Release bundles.
+
+Capabilities:
+
+- Registry management.
+- Package publishing.
+- Package consumption.
+- Version management.
+- Access control.
+- Retention policies.
+- Vulnerability scanning integration.
+- Artifact promotion.
+- Artifact signing.
+- Package provenance.
+- Repository mirroring.
+- Immutable release artefacts.
+
+Support integrations with:
+
+- JFrog Artifactory.
+- Sonatype Nexus.
+- Harbor.
+- GitHub Packages.
+- GitLab Registry.
+- Cloud-native container registries.
+
+## MODULE 10: RELEASE AND DEPLOYMENT MANAGEMENT
+
+Build an enterprise release orchestration environment.
+
+Capabilities:
+
+- Release planning.
+- Release calendars.
+- Release approvals.
+- Deployment history.
+- Deployment policies.
+- Deployment windows.
+- Environment promotion.
+- Change tracking.
+- Release notes.
+- Rollback management.
+- Deployment verification.
+- Post-deployment checks.
+
+Support deployment strategies:
+
+- Rolling deployments.
+- Blue-green deployments.
+- Canary releases.
+- Progressive delivery.
+- Feature-flag-controlled releases.
+- GitOps deployments.
+- Manual deployment approvals.
+
+Integrate with:
+
+- Kubernetes.
+- Argo CD.
+- Flux.
+- Helm.
+- Terraform.
+- OpenTofu.
+- Cloud providers.
+- Harness.
+- Existing enterprise deployment tools.
+
+Every production deployment must have an auditable record linking:
+
+- Source commit.
+- Build.
+- Tests.
+- Security checks.
+- Artifact.
+- Approvals.
+- Deployment target.
+- Initiating identity.
+- Deployment outcome.
+
+Implement controlled rollback and deployment verification.
+
+## MODULE 11: ENVIRONMENT AND INFRASTRUCTURE ENGINEERING
+
+Create a self-service environment management capability.
+
+Support:
+
+- Development environments.
+- Testing environments.
+- Staging environments.
+- Production environments.
+- Ephemeral environments.
+- Preview environments.
+- Sandbox environments.
+
+Capabilities:
+
+- Environment registration.
+- Environment inventory.
+- Environment ownership.
+- Environment variables.
+- Configuration management.
+- Infrastructure templates.
+- Resource provisioning requests.
+- Environment expiration.
+- Resource quotas.
+- Environment health.
+- Access policies.
+- Environment teardown.
+
+Integrate with:
+
+- Kubernetes.
+- OpenShift.
+- AWS.
+- Microsoft Azure.
+- Google Cloud.
+- Terraform.
+- OpenTofu.
+- Crossplane.
+- Ansible.
+
+Allow approved developers to request environments using self-service workflows.
+
+Ensure infrastructure provisioning is policy-controlled and auditable.
+
+## MODULE 12: DOCUMENTATION AND ENGINEERING KNOWLEDGE
+
+Create an engineering documentation platform.
+
+Support:
+
+- Technical documentation.
+- Architecture documents.
+- API specifications.
+- Architecture decision records.
+- Runbooks.
+- Developer guides.
+- Deployment guides.
+- Troubleshooting documentation.
+- Database documentation.
+- Data pipeline documentation.
+- Security documentation.
+- Service ownership documentation.
+
+Support Markdown and documentation-as-code.
+
+Provide versioned documentation linked to repositories and software catalog components.
+
+Build powerful search across:
+
+- Repositories.
+- Documentation.
+- APIs.
+- Projects.
+- Components.
+- Teams.
+- Runbooks.
+- Architecture records.
+
+Integrate with OpenAPI specifications and external documentation platforms.
+
+## MODULE 13: ENGINEERING INTELLIGENCE AND ANALYTICS
+
+Create an engineering intelligence environment for technical teams and executives.
+
+Measure:
+
+### Delivery performance
+
+- Change lead time.
+- Deployment frequency.
+- Change failure rate.
+- Failed deployment recovery time.
+- Deployment rework rate.
+
+### Code and quality performance
+
+- Defect rates.
+- Code coverage.
+- Technical debt.
+- Vulnerability trends.
+- Code review turnaround.
+- Build success rates.
+- Test reliability.
+
+### Engineering operations
+
+- Pipeline duration.
+- Build queue time.
+- Deployment success.
+- Environment utilisation.
+- Service reliability.
+- Incident frequency.
+- Mean time to recovery.
+
+### Developer experience
+
+- Developer onboarding time.
+- Time to first successful build.
+- Time to first deployment.
+- Developer workflow friction.
+- Self-service adoption.
+- Golden path adoption.
+
+Create dashboards for:
+
+- Individual developers.
+- Teams.
+- Projects.
+- Business units.
+- Engineering leadership.
+- CTO.
+- Enterprise administrators.
+
+Use the current DORA five-metric model where appropriate.
+
+Do not use metrics to create simplistic individual developer rankings. Provide context, trends and actionable improvement opportunities.
+
+Support integration with Apache DevLake and other engineering intelligence tools.
+
+## MODULE 14: AI ENGINEERING ASSISTANT
+
+Build a permission-aware AI assistant for software engineering.
+
+Capabilities:
+
+- Explain code.
+- Generate code.
+- Refactor code.
+- Generate unit tests.
+- Generate API tests.
+- Explain stack traces.
+- Diagnose build failures.
+- Review pull requests.
+- Generate documentation.
+- Explain architecture.
+- Suggest performance improvements.
+- Identify potential security problems.
+- Generate SQL.
+- Explain database schemas.
+- Generate infrastructure configurations.
+- Create deployment manifests.
+- Suggest pipeline improvements.
+- Summarise engineering projects.
+- Analyse test failures.
+
+The assistant must understand the user's authorised engineering context.
+
+It must respect repository, project, tenant and environment permissions.
+
+Do not expose private repositories or secrets to unauthorised users or external AI services.
+
+Provide configurable model providers and data residency policies.
+
+Support human approval for actions that modify repositories, pipelines, infrastructure or production environments.
+
+### Specialist AI agents
+
+Implement an extensible agent framework with specialist agents such as:
+
+1. Code Generation Agent.
+2. Code Review Agent.
+3. Testing Agent.
+4. Debugging Agent.
+5. Documentation Agent.
+6. Architecture Advisory Agent.
+7. DevOps Agent.
+8. Security Review Agent.
+9. Dependency Management Agent.
+10. Performance Engineering Agent.
+11. Database Engineering Agent.
+12. Infrastructure Engineering Agent.
+13. Release Management Agent.
+14. Engineering Analytics Agent.
+15. Developer Productivity Agent.
+
+Each agent must have:
+
+- Defined purpose.
+- Scoped permissions.
+- Tool access controls.
+- Input and output schemas.
+- Execution logs.
+- Human approval rules.
+- Cost and usage limits.
+- Evaluation tests.
+- Audit records.
+
+AI agents must not automatically execute destructive or high-impact production actions without appropriate authorisation.
+
+---
+
+# 5. CROSS-CUTTING PLATFORM SERVICES
+
+Implement these capabilities across the product.
+
+## 5.1 Organisation and tenant management
+
+Support:
+
+- Multi-tenant architecture.
+- Organisations.
+- Business units.
+- Departments.
+- Engineering teams.
+- Projects.
+- Workspaces.
+- Tenant administrators.
+- External collaborators.
+
+Enforce strict tenant isolation at the application, API, data and execution layers.
+
+## 5.2 Identity and access management
+
+Integrate with Quadritech Identity.
+
+Support:
+
+- OIDC.
+- OAuth 2.0.
+- SAML where required.
+- SCIM provisioning.
+- RBAC.
+- Fine-grained permissions.
+- Team-based access.
+- Service accounts.
+- Machine identities.
+- Workload identities.
+- Privileged access controls.
+- Session management.
+
+Do not build a competing identity provider inside QDP.
+
+Quadritech Identity is the authoritative identity service.
+
+## 5.3 Policy engine
+
+Create a central policy evaluation service for:
+
+- Repository policies.
+- Branch protection.
+- Pipeline policies.
+- Security gates.
+- Deployment policies.
+- Environment access.
+- Artifact promotion.
+- AI agent permissions.
+- Data access.
+- Administrative actions.
+
+Support versioned policies, approvals, exceptions, policy testing and audit history.
+
+## 5.4 Integration framework
+
+Build an extensible integration architecture.
+
+Each integration should have:
+
+- Provider identity.
+- Connection configuration.
+- Authentication method.
+- Permission scope.
+- Health status.
+- Sync status.
+- Webhook configuration.
+- Error history.
+- Rate-limit handling.
+- Retry strategy.
+- Audit events.
+
+Build a connector framework that supports future integrations without rewriting the core product.
+
+## 5.5 Notifications and collaboration
+
+Support:
+
+- In-app notifications.
+- Email notifications.
+- Microsoft Teams integration.
+- Slack integration.
+- Webhooks.
+- Event subscriptions.
+- Configurable notification rules.
+
+## 5.6 Audit and governance
+
+Record sensitive activities, including:
+
+- Repository access.
+- Permission changes.
+- Secret access.
+- Pipeline execution.
+- Production deployments.
+- Policy modifications.
+- Administrative actions.
+- AI agent actions.
+- Integration changes.
+
+Make audit records searchable, tamper-evident and exportable.
+
+---
+
+# 6. ENTERPRISE TECHNICAL ARCHITECTURE
+
+Design the product as a modular platform with clear service boundaries.
+
+Do not start by splitting every feature into a separate microservice. Use a modular architecture initially, with independently scalable services where operational and security boundaries justify them.
+
+### Suggested logical services
+
+1. Identity integration service.
+2. Organisation and tenant service.
+3. Developer portal service.
+4. Software catalog service.
+5. Project management service.
+6. Source control integration service.
+7. Git hosting service, if implemented natively.
+8. Pipeline orchestration service.
+9. Runner management service.
+10. Test management service.
+11. Code quality integration service.
+12. Artifact management service.
+13. Release management service.
+14. Environment management service.
+15. Documentation service.
+16. Engineering analytics service.
+17. AI orchestration service.
+18. Notification service.
+19. Policy evaluation service.
+20. Audit service.
+21. Integration and webhook service.
+
+### Suggested technology architecture
+
+Use technologies based on engineering requirements, not fashion.
+
+Potential choices include:
+
+Frontend:
+
+- React.
+- TypeScript.
+- Next.js.
+- Tailwind CSS.
+- A consistent accessible component system.
+
+Backend:
+
+- TypeScript with NestJS or an equivalent mature framework.
+- Python FastAPI for appropriate AI and analytics services.
+- Go for high-throughput infrastructure components where justified.
+
+Data:
+
+- PostgreSQL for transactional data.
+- Redis for caching and queues where appropriate.
+- Object storage for artefacts and large files.
+- OpenSearch or an equivalent engine for search.
+- A suitable event streaming platform for asynchronous workflows.
+- A warehouse or analytical database for engineering analytics.
+
+Execution:
+
+- Kubernetes.
+- OpenShift compatibility.
+- OCI-compatible containers.
+- Isolated build runners.
+- Infrastructure-as-code.
+
+Observability:
+
+- OpenTelemetry.
+- Prometheus.
+- Grafana.
+- Centralised logs.
+- Distributed tracing.
+
+API:
+
+- REST APIs.
+- OpenAPI specifications.
+- Webhooks.
+- Event-driven integration.
+- Versioned API contracts.
+
+These are architectural options, not mandatory dependencies. Select and justify the actual technology stack before implementation.
+
+### Architecture requirements
+
+- API-first design.
+- Clear bounded contexts.
+- Database ownership.
+- Tenant isolation.
+- Horizontal scalability.
+- Asynchronous execution for long-running jobs.
+- Idempotent event processing.
+- Retry and dead-letter mechanisms.
+- Rate limiting.
+- Secure secrets management.
+- Encryption in transit and at rest.
+- Backup and disaster recovery.
+- Structured logging.
+- Distributed tracing.
+- Metrics and alerting.
+- Migration and rollback strategies.
+
+---
+
+# 7. SOFTWARE SUPPLY CHAIN SECURITY
+
+Treat software supply chain security as a core product capability.
+
+Implement or integrate:
+
+- Software Bill of Materials generation.
+- SPDX support.
+- CycloneDX support.
+- SLSA-aligned build provenance.
+- Artifact signing.
+- Dependency integrity verification.
+- Container image scanning.
+- Secret detection.
+- Dependency vulnerability analysis.
+- License compliance.
+- Build environment hardening.
+- Repository protection.
+- CI/CD access controls.
+- Release attestation.
+- Vulnerability remediation workflows.
+
+Use NIST SSDF as a security engineering baseline.
+
+Monitor the status of NIST SP 800-218 Rev. 1 and adopt its final version when published.
+
+Do not market a system as SLSA-compliant merely because it generates a provenance file. Implement and verify the controls required for the claimed assurance level.
+
+---
+
+# 8. USER EXPERIENCE AND DESIGN SYSTEM
+
+Build a premium enterprise experience.
+
+Visual identity:
+
+- Quadritech blue and white.
+- Modern enterprise typography.
+- Consistent spacing.
+- Clear visual hierarchy.
+- Professional data visualisations.
+- Subtle motion.
+- Accessible interaction patterns.
+- Responsive desktop and mobile layouts.
+
+Avoid excessive gradients, decorative charts and generic dashboard cards.
+
+The application must feel like a mature global engineering platform.
+
+### Primary navigation
+
+- Home
+- My Work
+- Projects
+- Software Catalog
+- Repositories
+- Pull Requests
+- Pipelines
+- Builds
+- Testing
+- Code Quality
+- Security
+- Artifacts
+- Releases
+- Deployments
+- Environments
+- Documentation
+- Engineering Insights
+- AI Assistant
+- Integrations
+- Administration
+
+Navigation must be role-aware and configurable.
+
+Provide contextual navigation inside individual repositories, projects and software components.
+
+---
+
+# 9. COMMAND CENTER AND QUADRITECH ECOSYSTEM INTEGRATION
+
+QDP is a standalone Quadritech product.
+
+The Quadritech Command Center is the corporate and ecosystem administration portal. Do not merge the two products.
+
+Integrate with:
+
+### Quadritech Identity
+
+- SSO.
+- User provisioning.
+- Group and role synchronisation.
+- Service identities.
+- Workload identities.
+- Access policies.
+
+### Quadritech Command Center
+
+- Product registration.
+- Subscription and entitlement information.
+- Platform health summaries.
+- Product lifecycle information.
+- Corporate-level administration.
+
+### Quadritech Security & Compliance Console
+
+- Security findings.
+- Software supply chain risks.
+- Compliance evidence.
+- Vulnerability and remediation workflows.
+- Security posture.
+
+### Quadritech Digital Operations
+
+- Incidents.
+- Change requests.
+- Service requests.
+- Problem management.
+- Operational change records.
+
+### Quadritech Cloud Management
+
+- Cloud resource provisioning.
+- Infrastructure inventory.
+- Environment management.
+- Cost and utilisation information.
+
+### Quadritech API & Integration Platform
+
+- API publishing.
+- API lifecycle management.
+- Integration workflows.
+- Developer API documentation.
+
+### Quadritech Flow
+
+- Engineering workflow automation.
+- Approval orchestration.
+- Event-driven automation.
+
+### Quadritech Data & Analytics Platform
+
+- Engineering analytics.
+- Data pipelines.
+- Engineering intelligence.
+- AI and model development workflows.
+
+Use documented APIs and event contracts. Do not allow direct unrestricted access to another product's database.
+
+---
+
+# 10. ADMINISTRATION AND COMMERCIAL CAPABILITIES
+
+Provide enterprise administration for:
+
+- Organisations.
+- Tenants.
+- Users.
+- Teams.
+- Projects.
+- Repository policies.
+- Runner pools.
+- Integrations.
+- AI providers.
+- Usage quotas.
+- Storage limits.
+- Audit records.
+- Product settings.
+
+Create commercial subscription capabilities supporting:
+
+- Free Developer.
+- Professional.
+- Team.
+- Business.
+- Enterprise.
+- Enterprise Self-Hosted.
+
+Commercial plans must be configurable rather than hard-coded.
+
+Potential billing dimensions:
+
+- Active users.
+- Build minutes.
+- Runner capacity.
+- Artifact storage.
+- AI usage.
+- Advanced security capabilities.
+- Number of managed projects.
+- Enterprise deployment options.
+
+Support metering, usage reporting, entitlements, subscription lifecycle and invoices through the appropriate billing integration.
+
+---
+
+# 11. MULTI-TENANCY AND DEPLOYMENT MODELS
+
+Support three deployment patterns:
+
+1. Quadritech-managed SaaS.
+2. Dedicated enterprise environment.
+3. Customer-managed or self-hosted deployment.
+
+Support configurable data residency, encryption, backup, retention and network isolation.
+
+For enterprise environments, allow integration with existing:
+
+- Active Directory.
+- LDAP.
+- Microsoft Entra.
+- Kubernetes.
+- OpenShift.
+- GitHub Enterprise.
+- GitLab Self-Managed.
+- Jenkins.
+- Existing CI/CD infrastructure.
+
+Provide a documented deployment architecture and operational runbooks.
+
+---
+
+# 12. SECURITY REQUIREMENTS
+
+Implement:
+
+- Secure authentication.
+- Least-privilege access.
+- Tenant isolation.
+- CSRF protection where applicable.
+- XSS prevention.
+- SQL injection prevention.
+- SSRF protection.
+- Input validation.
+- Secure session management.
+- Rate limiting.
+- Secret redaction.
+- Encryption.
+- Audit logging.
+- Dependency scanning.
+- Container security.
+- Secure CI/CD.
+- Secure runner isolation.
+- Backup security.
+- Incident response procedures.
+
+Treat build pipelines as privileged execution environments.
+
+Prevent:
+
+- Cross-tenant repository access.
+- Secret leakage through build logs.
+- Privilege escalation through pipeline configuration.
+- Untrusted code execution in privileged runners.
+- Unauthorised production deployments.
+- AI agent access beyond its delegated permissions.
+
+Require appropriate human approvals for sensitive production operations.
+
+---
+
+# 13. ENGINEERING DELIVERY ROADMAP
+
+Do not attempt to implement every module simultaneously.
+
+Build in controlled phases.
+
+### Phase 0 — Product discovery and architecture
+
+Deliver:
+
+- Competitive analysis.
+- Product requirements.
+- User journeys.
+- Domain model.
+- System architecture.
+- Data architecture.
+- API specifications.
+- Threat model.
+- UX prototypes.
+- Engineering roadmap.
+
+### Phase 1 — Developer portal foundation
+
+Implement:
+
+- Authentication through Quadritech Identity.
+- Organisation and tenant management.
+- Developer home.
+- Software catalog.
+- Team management.
+- Basic project management.
+- Documentation.
+- Audit foundations.
+
+### Phase 2 — Developer workflows
+
+Implement:
+
+- Repository integrations.
+- Pull request visibility.
+- Work item management.
+- Software templates.
+- Golden paths.
+- Webhooks.
+- Notifications.
+
+### Phase 3 — CI/CD foundations
+
+Implement:
+
+- Pipeline orchestration.
+- Runner management.
+- Pipeline-as-code.
+- Build history.
+- Build logs.
+- Test integrations.
+- Deployment visibility.
+
+### Phase 4 — DevSecOps and artefacts
+
+Implement:
+
+- Code quality integrations.
+- Security scanning integrations.
+- Vulnerability management.
+- Artifact registry integration.
+- SBOM.
+- Provenance.
+- Policy gates.
+
+### Phase 5 — Deployment and environments
+
+Implement:
+
+- Release management.
+- Deployment orchestration.
+- Kubernetes integration.
+- GitOps.
+- Environment management.
+- Progressive delivery.
+- Rollback workflows.
+
+### Phase 6 — Engineering intelligence and AI
+
+Implement:
+
+- Engineering metrics.
+- Delivery analytics.
+- Developer experience insights.
+- AI engineering assistant.
+- Specialist agents.
+- Governed automation.
+
+### Phase 7 — Enterprise readiness
+
+Implement:
+
+- High availability.
+- Disaster recovery.
+- Enterprise tenancy.
+- Advanced policy management.
+- Performance optimisation.
+- Security testing.
+- Operational readiness.
+- Customer onboarding.
+- Commercial entitlements.
+
+For every phase, produce a demonstrable, tested and documented increment.
+
+---
+
+# 14. TESTING AND ACCEPTANCE CRITERIA
+
+The platform is not complete because the frontend looks finished.
+
+Establish automated tests covering:
+
+- Unit testing.
+- Integration testing.
+- API contract testing.
+- End-to-end testing.
+- Authentication testing.
+- Authorisation testing.
+- Tenant isolation testing.
+- Pipeline execution testing.
+- Runner isolation testing.
+- Security testing.
+- Load testing.
+- Backup and restore testing.
+- Failure recovery testing.
+
+### Mandatory product acceptance tests
+
+1. A developer can authenticate through Quadritech Identity.
+2. An administrator can create an organisation and teams.
+3. A developer can discover an owned software component.
+4. A developer can create a project from an approved template.
+5. A project can connect to an actual Git repository.
+6. A pull request can be associated with an engineering work item.
+7. A configured pipeline can execute on a real isolated runner.
+8. Build logs and artefacts are retained and accessible to authorised users.
+9. Test results are connected to the relevant build.
+10. A security integration can return actual findings.
+11. A release can be associated with a verified build and artifact.
+12. A deployment can be linked to its originating source commit.
+13. A production deployment can require approval.
+14. A failed deployment can trigger a controlled rollback workflow.
+15. Engineering metrics can be calculated from actual integrated delivery events.
+16. A user from one tenant cannot access another tenant's data.
+17. An AI agent cannot perform an action outside its delegated permissions.
+18. Administrative and sensitive engineering actions are audited.
+
+For capabilities not yet implemented, clearly show their status rather than presenting simulated success.
+
+---
+
+# 15. REQUIRED ENGINEERING DELIVERABLES
+
+Produce and maintain:
+
+1. Product requirements document.
+2. Competitive capability matrix.
+3. Product information architecture.
+4. UX/UI design system.
+5. Architecture decision records.
+6. Domain model.
+7. Entity relationship diagrams.
+8. System architecture diagrams.
+9. API specifications.
+10. Database migrations.
+11. Integration specifications.
+12. Threat model.
+13. Security architecture.
+14. CI/CD architecture.
+15. Deployment architecture.
+16. Automated test suites.
+17. Operational runbooks.
+18. User documentation.
+19. Administrator documentation.
+20. Product roadmap.
+21. Release notes.
+22. Known limitations register.
+
+Keep documentation aligned with the actual implementation.
+
+---
+
+# 16. IMPORTANT BUILDING INSTRUCTIONS
+
+Follow these rules throughout development.
+
+1. Do not build a static prototype and present it as a working engineering platform.
+2. Do not use fake repository, pipeline, deployment or test execution data as evidence of real functionality.
+3. Use synthetic demo data only in clearly identified demo environments.
+4. Do not expose production credentials or real customer repositories in demonstrations.
+5. Do not implement all features in one massive unstructured application.
+6. Do not introduce microservices without a clear operational reason.
+7. Do not hard-code tenant identities, users, permissions or subscriptions.
+8. Do not bypass Quadritech Identity.
+9. Do not access other Quadritech product databases directly.
+10. Do not build proprietary replacements for mature specialist systems unless there is a clear strategic reason.
+11. Prefer documented open standards and integration contracts.
+12. Build real backend services and persistence.
+13. Implement loading, empty, error and success states.
+14. Make every visible action perform its advertised function.
+15. Ensure that security and tenant isolation are tested continuously.
+16. Maintain a clear distinction between native capabilities, integrated capabilities and planned capabilities.
+17. Record architectural decisions and technical debt.
+18. Build for extensibility and enterprise operations from the beginning.
+
+---
+
+# 17. FIRST EXECUTION TASK
+
+Before writing large amounts of code, conduct a structured assessment of the existing Quadritech codebase and platform.
+
+Determine:
+
+- Existing frontend architecture.
+- Existing backend architecture.
+- Existing database and schema.
+- Existing authentication.
+- Existing Quadritech Identity integration.
+- Existing Command Center integration.
+- Existing design system.
+- Existing deployment environment.
+- Existing reusable components.
+- Existing API conventions.
+- Existing tenant model.
+- Existing audit and notification services.
+
+Do not unnecessarily replace working foundations.
+
+Then produce:
+
+A. Current-state architecture assessment.
+
+B. Target-state QDP architecture.
+
+C. Competitive feature matrix.
+
+D. Prioritised product backlog.
+
+E. Phase 1 implementation plan.
+
+F. Database and API design.
+
+G. Initial UX structure.
+
+H. Security and threat model.
+
+I. Acceptance criteria.
+
+J. Engineering implementation sequence.
+
+After approval of the architecture, implement Phase 1.
+
+At the end of each phase, provide:
+
+- What was implemented.
+- What is genuinely operational.
+- What was tested.
+- What remains incomplete.
+- Known defects.
+- Security findings.
+- Technical debt.
+- Next implementation priorities.
+
+Do not silently skip requirements.
+
+---
+
+# FINAL PRODUCT VISION
+
+Quadritech Developer Platform should become the central engineering environment through which organisations create, manage, secure, deliver and continuously improve their software systems.
+
+Its strongest differentiation should be the combination of:
+
+1. A unified enterprise developer portal.
+2. Governed software templates and golden paths.
+3. Integrated software delivery and DevSecOps workflows.
+4. Cross-platform engineering orchestration.
+5. Software supply chain security and governance.
+6. AI-assisted software engineering with permission-aware agents.
+7. Engineering intelligence connected to business and operational outcomes.
+8. Deep integration with the broader Quadritech technology ecosystem.
+
+Build a platform that can serve a small software team, a national enterprise, a financial institution, a government agency or a multinational engineering organisation.
+
+**The objective is not to create another developer dashboard. The objective is to create a serious enterprise engineering platform that makes software development more discoverable, standardised, secure, measurable, automated and reliable.**
+
+## **4. Five architectural decisions I would insist on**
+
+The prompt defines the broad product. These five decisions will determine whether it becomes a credible engineering platform or just a collection of attractive screens.
+
+### **A. Make the developer portal the control plane—not the execution engine**
+
+The portal should coordinate engineering workflows and provide a unified interface. Dedicated services should execute Git operations, builds, tests, scans and deployments. This separation improves security, scalability and operational reliability.
+
+### **B. Build a genuine software catalog**
+
+The catalog should be the authoritative relationship layer for the software estate: who owns each service, what it depends on, which APIs it uses, where it is deployed and what operational risks affect it. This is one of the strongest concepts to learn from Backstage.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://backstage.io\&sz=32)
+
+Backstage+1
+
+
+
+### **C. Treat CI/CD runners as a security boundary**
+
+A pipeline runner executes code. That code might be malicious, compromised or simply untrusted. Runners therefore need isolation, short-lived credentials, restricted network access, resource quotas and auditable execution. This is not a feature to postpone until enterprise readiness.
+
+### **D. Measure delivery outcomes—not developer activity**
+
+Use DORA's five metrics as a starting point, supplemented by quality, reliability and developer experience indicators. Avoid turning lines of code, commits or hours online into simplistic productivity scores.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://dora.dev\&sz=32)
+
+dora.dev+1
+
+
+
+### **E. Make AI agents governed engineering participants**
+
+An AI agent should have its own identity, permissions, tools, execution history and approval requirements. A code review agent should not automatically receive production deployment privileges. This also creates a natural integration with Quadritech Identity and Security & Compliance Console.
+
+## **5. Recommended initial build scope**
+
+I would resist implementing all 12 domains immediately. Start with a working developer experience that connects actual engineering tools.
+
+**QDP first release**
+
+Recommended MVP
+
+1. Identity integration, organisation and team management.
+2. Developer home and software catalog.
+3. Software templates and golden paths.
+4. GitHub and GitLab integrations.
+5. Project and work management.
+6. Pipeline orchestration with one real runner implementation.
+7. Test results and code-quality integrations.
+8. Deployment visibility and engineering audit trail.
+
+**Defer initially:** native Git hosting at scale, a proprietary artifact registry, a complete native static-analysis engine and a fully autonomous AI software engineering workforce. Integrate mature providers first; develop native replacements only when there is a compelling commercial or strategic reason.
+
+## **6. Reference architecture and standards to study**
+
+These are useful primary references for the engineering team:
+
+- [Backstage documentation](https://backstage.io/docs/?utm_source=chatgpt.com) — developer portal architecture, catalog and extensibility.
+- [Azure DevOps documentation](https://learn.microsoft.com/azure/devops/?utm_source=chatgpt.com) — connected work planning, repositories, pipelines, artifacts and testing.
+- [GitLab DevSecOps documentation](https://docs.gitlab.com/devsecops/?utm_source=chatgpt.com) — security integrated throughout software delivery.
+- [Jenkins documentation](https://www.jenkins.io/doc/?utm_source=chatgpt.com) — automation and pipeline architecture.
+- [Harness documentation](https://developer.harness.io/?utm_source=chatgpt.com) — CI/CD, GitOps, release and artifact capabilities.
+- [NIST SP 800-218](https://csrc.nist.gov/pubs/sp/800/218/final?utm_source=chatgpt.com) — secure software development framework.
+- [DORA delivery metrics](https://dora.dev/insights/dora-metrics-history/?utm_source=chatgpt.com) — current software delivery measurement model.
+
+## **7. QDP's strategic place in the Quadritech ecosystem**
+
+The long-term opportunity is to connect software engineering to the rest of the enterprise platform:
+
+- **Identity** establishes who or what can perform engineering actions.
+- **Developer Platform** creates, tests and delivers software.
+- **Security & Compliance Console** governs software security and supply chain risk.
+- **Digital Operations** manages production incidents and operational changes.
+- **Cloud Management** supplies governed infrastructure and environments.
+- **API & Integration** manages exposed and consumed interfaces.
+- **Flow** automates engineering and business workflows.
+- **Data & Analytics** powers engineering intelligence and data/ML development.
+- **Enterprise AI Assistant** gives employees a governed AI interface.
+
+This creates a potentially powerful product proposition: **an enterprise can manage identity, software development, security, infrastructure, delivery and operations through one integrated ecosystem without being forced to abandon the tools it already uses.**
+
+The next product in the sequence is **Quadritech Enterprise AI Assistant**.

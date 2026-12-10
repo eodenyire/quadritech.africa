@@ -1,0 +1,556 @@
+openapi: 3.0.0
+info:
+  title: Quadritech Data & Analytics Service API
+  description: Enterprise data pipeline, warehouse, and analytics platform
+  version: 1.0.0
+  contact:
+    name: Quadritech Data Team
+    email: data-team@quadritech.example.com
+  license:
+    name: MIT
+
+servers:
+  - url: http://localhost:3014
+    description: Development
+  - url: https://data.quadritech.com
+    description: Production
+
+paths:
+  /health:
+    get:
+      summary: Health Check
+      description: Check if the service is running
+      tags:
+        - System
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  service:
+                    type: string
+                    example: quadritech-data
+                  port:
+                    type: number
+                    example: 3014
+
+  /trpc/sources.list:
+    get:
+      summary: List Data Sources
+      description: Get all data sources with optional filtering
+      tags:
+        - Data Sources
+      parameters:
+        - name: isActive
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of data sources
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DataSource'
+
+  /trpc/sources.create:
+    post:
+      summary: Create Data Source
+      description: Create a new data source configuration
+      tags:
+        - Data Sources
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateDataSourceInput'
+      responses:
+        '200':
+          description: Data source created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataSource'
+        '400':
+          description: Invalid input
+
+  /trpc/pipelines.list:
+    get:
+      summary: List Data Pipelines
+      description: Get all pipelines with optional filtering
+      tags:
+        - Pipelines
+      parameters:
+        - name: sourceId
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [draft, scheduled, running, paused, failed]
+      responses:
+        '200':
+          description: List of pipelines
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DataPipeline'
+
+  /trpc/pipelines.create:
+    post:
+      summary: Create Pipeline
+      description: Create a new ETL pipeline
+      tags:
+        - Pipelines
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateDataPipelineInput'
+      responses:
+        '200':
+          description: Pipeline created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DataPipeline'
+
+  /trpc/warehouse.tables.list:
+    get:
+      summary: List Warehouse Tables
+      tags:
+        - Warehouse
+      responses:
+        '200':
+          description: List of warehouse tables
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/WarehouseTable'
+
+  /trpc/warehouse.query:
+    post:
+      summary: Execute Query
+      description: Execute SQL query against warehouse
+      tags:
+        - Warehouse
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryExecutionInput'
+      responses:
+        '200':
+          description: Query results
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                  rowCount:
+                    type: number
+                  cached:
+                    type: boolean
+                  executionTime:
+                    type: number
+
+  /trpc/dashboards.list:
+    get:
+      summary: List Dashboards
+      tags:
+        - Dashboards
+      parameters:
+        - name: isPublic
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of dashboards
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Dashboard'
+
+  /trpc/dashboards.create:
+    post:
+      summary: Create Dashboard
+      tags:
+        - Dashboards
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateDashboardInput'
+      responses:
+        '200':
+          description: Dashboard created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Dashboard'
+
+  /trpc/reports.list:
+    get:
+      summary: List Reports
+      tags:
+        - Reports
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [draft, generated, scheduled, archived]
+      responses:
+        '200':
+          description: List of reports
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Report'
+
+  /trpc/reports.create:
+    post:
+      summary: Create Report
+      tags:
+        - Reports
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReportInput'
+      responses:
+        '200':
+          description: Report created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+
+  /trpc/quality.getScore:
+    get:
+      summary: Get Data Quality Score
+      tags:
+        - Data Quality
+      parameters:
+        - name: tableId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Quality score
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  score:
+                    type: number
+                    minimum: 0
+                    maximum: 100
+                  status:
+                    type: string
+                    enum: [pass, warning, fail]
+
+  /trpc/transformations.list:
+    get:
+      summary: List Transformation Rules
+      tags:
+        - Transformations
+      parameters:
+        - name: isActive
+          in: query
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of transformation rules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TransformationRule'
+
+components:
+  schemas:
+    DataSource:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        type:
+          type: string
+          enum: [database, api, s3, kafka, csv, json]
+        description:
+          type: string
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
+    CreateDataSourceInput:
+      type: object
+      required:
+        - name
+        - type
+        - connectionConfig
+        - credentialsEncrypted
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        type:
+          type: string
+          enum: [database, api, s3, kafka, csv, json]
+        description:
+          type: string
+        connectionConfig:
+          type: object
+        credentialsEncrypted:
+          type: string
+
+    DataPipeline:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        sourceId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [draft, scheduled, running, paused, failed]
+        schedule:
+          type: string
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
+    CreateDataPipelineInput:
+      type: object
+      required:
+        - name
+        - sourceId
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        sourceId:
+          type: string
+          format: uuid
+        targetTableId:
+          type: string
+          format: uuid
+        transformationRules:
+          type: object
+        schedule:
+          type: string
+
+    WarehouseTable:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        schema:
+          type: string
+        tableDefinition:
+          type: array
+          items:
+            type: object
+            properties:
+              name:
+                type: string
+              type:
+                type: string
+        totalRecords:
+          type: number
+        isPublic:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+
+    QueryExecutionInput:
+      type: object
+      required:
+        - query
+      properties:
+        query:
+          type: string
+        parameters:
+          type: object
+        useCache:
+          type: boolean
+        cacheTtl:
+          type: number
+
+    Dashboard:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
+        layout:
+          type: object
+        refreshInterval:
+          type: number
+        isPublic:
+          type: boolean
+        ownerId:
+          type: string
+          format: uuid
+        createdAt:
+          type: string
+          format: date-time
+
+    CreateDashboardInput:
+      type: object
+      required:
+        - name
+        - layout
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        layout:
+          type: object
+        refreshInterval:
+          type: number
+        isPublic:
+          type: boolean
+
+    Report:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        format:
+          type: string
+          enum: [pdf, excel, powerpoint, html]
+        status:
+          type: string
+          enum: [draft, generated, scheduled, archived]
+        generatedUrl:
+          type: string
+        generatedAt:
+          type: string
+          format: date-time
+
+    CreateReportInput:
+      type: object
+      required:
+        - name
+        - format
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        dashboardId:
+          type: string
+          format: uuid
+        format:
+          type: string
+          enum: [pdf, excel, powerpoint, html]
+
+    TransformationRule:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        ruleType:
+          type: string
+          enum: [mapping, filter, aggregation, join, split, merge]
+        isActive:
+          type: boolean
+        priority:
+          type: number
+        createdAt:
+          type: string
+          format: date-time
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - BearerAuth: []
+
+tags:
+  - name: System
+    description: System operations
+  - name: Data Sources
+    description: Data source management
+  - name: Pipelines
+    description: Pipeline orchestration
+  - name: Warehouse
+    description: Data warehouse operations
+  - name: Dashboards
+    description: Analytics dashboards
+  - name: Reports
+    description: Report generation
+  - name: Data Quality
+    description: Data quality monitoring
+  - name: Transformations
+    description: Data transformation rules

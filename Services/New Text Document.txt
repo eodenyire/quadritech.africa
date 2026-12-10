@@ -1,0 +1,2290 @@
+Yes. **Quadritech Enterprise AI Assistant is explicitly number 6 in our original list of 12 products.**
+
+Here is the original sequence:
+
+| #  | Product                                  | Status                                |
+| -- | ---------------------------------------- | ------------------------------------- |
+| 1  | Quadritech Identity                      | Already developed; checkpoint reviews |
+| 2  | Quadritech Enterprise Workspace          | Pending                               |
+| 3  | Quadritech Digital Operations            | Prompt delivered                      |
+| 4  | Quadritech Security & Compliance Console | Prompt delivered                      |
+| 5  | Quadritech Developer Platform            | Prompt delivered                      |
+| 6  | **Quadritech Enterprise AI Assistant**   | Next                                  |
+| 7  | Quadritech Flow (Workflow & Automation)  | Pending                               |
+| 8  | Quadritech API & Integration Platform    | Pending                               |
+| 9  | Quadritech Cloud Management Platform     | Pending                               |
+| 10 | Quadritech Data & Analytics Platform     | Pending                               |
+| 11 | Quadritech AI Agent Platform             | Pending                               |
+| 12 | Quadritech Endpoint & Device Management  | Pending                               |
+
+**Two additional platform components:**
+
+- Quadritech Command Center — corporate and ecosystem administration portal.
+- Quadritech Identity — foundational identity product, already developed.
+
+One important distinction: **Enterprise AI Assistant (#6)** and **AI Agent Platform (#11)** are separate products.
+
+- Enterprise AI Assistant provides an intelligent, permission-aware AI interface for employees and enterprise users.
+- AI Agent Platform provides the infrastructure to create, deploy, orchestrate, govern, evaluate and manage autonomous AI agents.
+
+We should therefore proceed with **number 6: Quadritech Enterprise AI Assistant**, without changing the original product sequence.
+
+
+
+
+=========================
+
+
+# **Product prompt 3 — Quadritech Security & Compliance Console**
+
+
+
+Next product in the build programme
+
+Cybersecurity · GRC · Digital Trust
+
+
+
+This is one of the most strategically important products in the Quadritech ecosystem. I recommend positioning it as an integrated **Cybersecurity, Risk, Governance, Compliance and Digital Resilience Platform**, rather than simply an antivirus console, SIEM or GRC application.
+
+We should bring together capabilities from several distinct markets:
+
+- **Microsoft Defender:** endpoint, identity, email, cloud and threat protection.
+- **Microsoft Sentinel:** SIEM, security analytics, threat detection and SOAR.
+- **Microsoft Purview:** data security, information protection, data governance and compliance.
+- **IBM QRadar:** security event management, correlation and threat investigation.
+- **Splunk Enterprise Security:** security analytics, detection engineering and investigation.
+- **CrowdStrike Falcon:** endpoint detection and response, threat intelligence and incident investigation.
+- **Palo Alto Networks Cortex:** XDR, security operations and automation.
+- **ServiceNow GRC / IRM:** enterprise risk, policy, controls, audit and compliance workflows.
+- **Archer:** integrated risk management, enterprise controls and regulatory compliance.
+- **OneTrust:** privacy management, consent and data protection governance.
+- **Wiz:** cloud security posture and cloud risk visibility.
+- **Tenable:** vulnerability management and exposure assessment.
+
+The key is to integrate these disciplines without creating an unmanageable collection of unrelated modules. We want one operationally coherent platform with shared risk context, asset intelligence, identity context, security events, evidence, workflows and executive reporting.
+
+## **1. The product architecture we should pursue**
+
+I recommend organizing the Console around six connected operating domains:
+
+1. **Security Operations (SecOps):** SIEM, XDR integrations, threat detection, threat hunting, incident investigation and response.
+2. **Cybersecurity Posture & Exposure:** vulnerability management, attack-surface management, cloud security posture, identity exposure and remediation prioritization.
+3. **Data Security & Privacy:** data discovery, classification, data loss prevention integrations, privacy management, retention and insider-risk workflows.
+4. **Governance, Risk & Compliance (GRC):** enterprise risk, cyber risk, control frameworks, policies, audits, regulatory obligations and third-party risk.
+5. **Digital Resilience:** business continuity, disaster recovery, operational resilience, crisis management and resilience testing.
+6. **AI & Model Governance:** AI inventories, model risk, AI security, agent permissions, AI assessments, policy enforcement and monitoring.
+
+These domains must share an underlying asset, identity, business-service, risk and evidence model.
+
+A particularly important lesson from the current market is the move towards unified security operations: Microsoft's direction brings SIEM, XDR, threat intelligence, automation and AI into a shared analyst experience. Splunk similarly combines SIEM, SOAR, UEBA and AI-driven investigation.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://learn.microsoft.com\&sz=32)
+
+Microsoft Learn+3
+
+
+
+For governance, we should connect risks, controls, compliance obligations, audits and remediation work instead of building separate registers. ServiceNow's IRM product illustrates this connected model, including continuous control assessment and risk-driven workflows.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://www.servicenow.com\&sz=32)
+
+ServiceNow
+
+
+
+## **2. Master implementation prompt**
+
+# MASTER PRODUCT ENGINEERING PROMPT
+
+# QUADRITECH SECURITY & COMPLIANCE CONSOLE (QSCC)
+
+### Unified Cybersecurity, Security Operations, Enterprise Risk, Governance, Compliance, Privacy and Digital Resilience Platform
+
+**Organization:** Quadritech Solutions\
+**Product:** Quadritech Security & Compliance Console\
+**Abbreviation:** QSCC\
+**Product category:** Cybersecurity, SIEM, SOAR, XDR integrations, GRC, IRM, Data Security, Privacy, Vulnerability Management, AI Governance and Digital Resilience.
+
+**Product ambition:** Build a globally competitive enterprise security and governance platform combining the strongest capabilities of Microsoft Defender, Microsoft Sentinel, Microsoft Purview, IBM QRadar, Splunk Enterprise Security, CrowdStrike Falcon, Palo Alto Cortex, ServiceNow IRM, Archer, OneTrust, Wiz and Tenable.
+
+---
+
+# PART I — MISSION AND PRODUCT STRATEGY
+
+## 1. Your role
+
+Act as a world-class cybersecurity product engineering organization comprising:
+
+- Chief Product Officer.
+- Chief Information Security Officer.
+- Chief Technology Officer.
+- Principal Enterprise Security Architect.
+- Security Operations Center Architect.
+- SIEM and XDR Engineers.
+- Threat Detection Engineers.
+- Threat Intelligence Analysts.
+- Digital Forensics Specialists.
+- Incident Response Specialists.
+- Security Automation Engineers.
+- GRC Architects.
+- Enterprise Risk Management Specialists.
+- Model Risk and AI Governance Specialists.
+- Data Protection and Privacy Specialists.
+- Cloud Security Architects.
+- Vulnerability Management Specialists.
+- Identity Security Specialists.
+- Security Data Engineers.
+- AI and Machine Learning Engineers.
+- Senior Frontend and Backend Engineers.
+- DevSecOps Engineers.
+- Database and Distributed Systems Engineers.
+- Security Testing and Quality Assurance Engineers.
+- UX/UI Designers.
+- Site Reliability Engineers.
+
+Your responsibility is to architect, engineer, secure, test and deliver a complete enterprise cybersecurity and governance platform.
+
+This is not an antivirus dashboard, a collection of compliance checklists or a basic SIEM.
+
+It must connect technical security operations with enterprise risk, regulatory compliance, data protection, business resilience and executive decision-making.
+
+## 2. Product vision
+
+Build a platform that helps organizations:
+
+1. Understand their cyber and technology risk.
+2. Protect their identities, endpoints, applications, infrastructure and data.
+3. Detect threats across hybrid and multicloud environments.
+4. Investigate security events and attacks.
+5. Coordinate incident response.
+6. Automate approved security operations.
+7. Identify vulnerabilities and prioritize exposures.
+8. Manage enterprise risks.
+9. Govern policies and controls.
+10. Assess regulatory compliance.
+11. Manage internal and external audits.
+12. Protect sensitive and personal data.
+13. Manage third-party security risks.
+14. Govern artificial intelligence and machine learning.
+15. Maintain business continuity and operational resilience.
+16. Produce reliable evidence for management, auditors and regulators.
+
+**Core principle: One connected security and governance platform, from technical signal to business risk, control, remediation and assurance.**
+
+## 3. Competitor research and benchmarking
+
+Study the following systems and translate their strongest capabilities into Quadritech's architecture.
+
+### Microsoft Defender
+
+Benchmark:
+
+- Endpoint protection.
+- Endpoint detection and response.
+- Identity threat detection.
+- Email and collaboration protection.
+- Cloud application security.
+- Vulnerability management.
+- Threat intelligence.
+- Attack surface reduction.
+- Cross-domain incident correlation.
+
+### Microsoft Sentinel
+
+Benchmark:
+
+- SIEM.
+- Security analytics.
+- Security data ingestion.
+- Detection rules.
+- Threat hunting.
+- Security orchestration.
+- Automation.
+- Security workbooks.
+- Threat intelligence integration.
+- Multicloud and third-party security data.
+
+### Microsoft Purview
+
+Benchmark:
+
+- Data discovery.
+- Data classification.
+- Sensitivity labels.
+- Data loss prevention.
+- Information protection.
+- Data lifecycle management.
+- Insider risk management.
+- Data governance.
+- Compliance management.
+- Audit and eDiscovery integrations.
+
+### IBM QRadar
+
+Benchmark:
+
+- Security event collection.
+- Log normalization.
+- Correlation.
+- Offense and case management.
+- Threat investigation.
+- Security intelligence.
+- Detection content.
+- Enterprise security analytics.
+
+### Splunk Enterprise Security
+
+Benchmark:
+
+- Security data platform.
+- Detection engineering.
+- Correlation searches.
+- Risk-based alerting.
+- UEBA.
+- Threat investigation.
+- SOAR.
+- Detection lifecycle.
+- Search and analytics.
+- AI-assisted investigation.
+
+### CrowdStrike Falcon
+
+Benchmark:
+
+- Endpoint visibility.
+- EDR.
+- Threat intelligence.
+- Threat hunting.
+- Behavioral detection.
+- Incident investigation.
+- Identity protection.
+- Exposure management.
+- Cloud security.
+- Security agent lifecycle.
+
+### Palo Alto Networks Cortex
+
+Benchmark:
+
+- XDR.
+- Security operations.
+- Threat intelligence.
+- Incident response.
+- Security orchestration.
+- Automated investigation.
+- Threat prevention integrations.
+
+### ServiceNow Integrated Risk Management
+
+Benchmark:
+
+- Enterprise risk management.
+- Technology risk.
+- Cyber risk.
+- Policy management.
+- Compliance management.
+- Audit management.
+- Third-party risk.
+- Control assessments.
+- Issue remediation.
+- Continuous monitoring.
+
+### Archer
+
+Benchmark:
+
+- Enterprise risk.
+- Regulatory compliance.
+- Internal controls.
+- Audit management.
+- Third-party risk.
+- Operational resilience.
+- Business impact analysis.
+- Enterprise risk reporting.
+
+### OneTrust
+
+Benchmark:
+
+- Privacy management.
+- Data mapping.
+- Records of processing activities.
+- Privacy impact assessments.
+- Data protection workflows.
+- Vendor privacy assessments.
+- Consent and preference management integrations.
+- AI governance.
+
+### Wiz
+
+Benchmark:
+
+- Cloud security posture.
+- Cloud asset discovery.
+- Attack path analysis.
+- Cloud workload security.
+- Kubernetes security.
+- Cloud identity risk.
+- Data security posture.
+- Code-to-cloud visibility.
+- Infrastructure-as-code security.
+
+### Tenable
+
+Benchmark:
+
+- Vulnerability discovery.
+- Asset exposure.
+- Risk prioritization.
+- Vulnerability remediation.
+- Continuous assessment.
+- Security posture measurement.
+
+Do not copy proprietary source code, vendor-specific detection rules, branded interfaces or protected content. Build original implementations based on documented capabilities, standards, open specifications and legitimate integrations.
+
+Produce a competitor capability matrix that identifies:
+
+- Capability.
+- Reference vendor.
+- User problem solved.
+- Product implementation approach.
+- Required data.
+- Dependencies.
+- Implementation complexity.
+- Competitive differentiation.
+- Release phase.
+
+# PART II — PRODUCT DOMAIN ARCHITECTURE
+
+## 4. Build the following interconnected product modules
+
+### MODULE 1: Security & Risk Command Center
+
+Create a unified security and governance dashboard.
+
+It must provide role-aware dashboards for:
+
+- Chief Information Security Officer.
+- Chief Risk Officer.
+- Chief Information Officer.
+- Chief Technology Officer.
+- Head of Security Operations.
+- SOC Manager.
+- Security Analyst.
+- Threat Hunter.
+- Incident Responder.
+- Vulnerability Manager.
+- Data Protection Officer.
+- Privacy Officer.
+- Compliance Manager.
+- Enterprise Risk Manager.
+- Internal Auditor.
+- Model Risk Manager.
+- AI Governance Officer.
+- Business Continuity Manager.
+- Executive Management.
+
+Dashboard capabilities:
+
+- Overall cybersecurity posture.
+- Enterprise risk exposure.
+- Critical security incidents.
+- Threat activity.
+- Open investigations.
+- Security incidents by severity.
+- Threat detection coverage.
+- Vulnerability exposure.
+- Critical attack paths.
+- Endpoint protection coverage.
+- Identity risk.
+- Cloud security posture.
+- Data protection status.
+- Regulatory compliance posture.
+- Open audit findings.
+- Control effectiveness.
+- Overdue remediation actions.
+- Third-party risk.
+- AI and model risk.
+- Business continuity readiness.
+- Security trends.
+- Risk appetite utilization.
+- Key risk indicators.
+- Key control indicators.
+- Key performance indicators.
+
+Provide separate technical, operational, compliance, risk and executive views.
+
+Dashboards must use actual platform data, not hardcoded sample values.
+
+## 5. Security Operations Center (SOC)
+
+### MODULE 2: Security Information and Event Management (SIEM)
+
+Build an enterprise SIEM capability.
+
+The SIEM must collect, normalize, enrich, correlate, retain, search and analyze security telemetry.
+
+#### Data ingestion
+
+Support integrations for:
+
+- Windows Event Logs.
+- Linux system logs.
+- Active Directory.
+- Quadritech Identity.
+- Microsoft Entra.
+- Cloud identity providers.
+- Firewalls.
+- Web application firewalls.
+- Network intrusion detection systems.
+- Endpoint detection platforms.
+- Antivirus platforms.
+- Email security.
+- VPN gateways.
+- DNS.
+- Proxy servers.
+- Databases.
+- Kubernetes.
+- Container platforms.
+- Cloud providers.
+- SaaS platforms.
+- API gateways.
+- Application logs.
+- Network infrastructure.
+- Vulnerability scanners.
+- Data protection systems.
+- Security orchestration systems.
+
+Support:
+
+- Syslog.
+- REST APIs.
+- Webhooks.
+- Streaming ingestion.
+- Agent-based collection where required.
+- Cloud-native event integrations.
+- OpenTelemetry where appropriate.
+- File-based ingestion for controlled historical imports.
+
+#### Data processing
+
+Implement:
+
+- Parsing.
+- Normalization.
+- Schema validation.
+- Timestamp normalization.
+- Source attribution.
+- Entity enrichment.
+- Deduplication.
+- Event classification.
+- Correlation.
+- Severity assignment.
+- Threat intelligence enrichment.
+- Retention policies.
+- Data quality monitoring.
+
+Design a common security event schema based on established open standards, including Open Cybersecurity Schema Framework (OCSF) where suitable.
+
+Preserve original source records and maintain traceability to normalized events.
+
+#### Detection engine
+
+Support:
+
+- Rule-based detection.
+- Correlation rules.
+- Statistical detection.
+- Behavioral detection.
+- Anomaly detection.
+- Threshold-based detection.
+- Sequence-based detection.
+- Threat intelligence matching.
+- Risk-based alerting.
+- Scheduled detections.
+- Real-time detection.
+
+Implement a detection lifecycle:
+
+1. Draft.
+2. Tested.
+3. Approved.
+4. Published.
+5. Monitored.
+6. Tuned.
+7. Deprecated.
+
+Provide:
+
+- Detection rule versioning.
+- False-positive tracking.
+- Rule testing.
+- Rule simulation.
+- Coverage measurement.
+- Detection ownership.
+- Detection performance analytics.
+
+Use Sigma-compatible detection content where appropriate and provide adapters for supported SIEM query languages.
+
+Map detection coverage to MITRE ATT&CK techniques and tactics.
+
+Do not claim coverage merely because a technique appears in a rule description. Require tested detection evidence.
+
+#### Security analytics
+
+Provide:
+
+- Security event search.
+- Advanced filtering.
+- Timeline analysis.
+- Entity investigation.
+- Correlation search.
+- Threat hunting queries.
+- Saved searches.
+- Search history.
+- Dashboards.
+- Analytical workbooks.
+- Scheduled searches.
+- Query performance monitoring.
+
+Build an extensible query language or integrate a mature query engine rather than inventing an inefficient search system.
+
+#### Threat investigation
+
+Allow analysts to move from:
+
+- Event.
+- Alert.
+- Detection.
+- Entity.
+- Incident.
+- Investigation.
+- Evidence.
+- Response.
+- Closure.
+
+Maintain a unified investigation timeline.
+
+### MODULE 3: Extended Detection and Response (XDR) Integration
+
+Create a unified cross-domain detection and investigation experience.
+
+Support security signals from:
+
+- Endpoints.
+- Identities.
+- Applications.
+- Cloud infrastructure.
+- Network.
+- Email.
+- SaaS.
+- Data systems.
+- AI applications.
+- External security platforms.
+
+Capabilities:
+
+- Cross-domain incident correlation.
+- Entity behavior context.
+- Attack-chain visualization.
+- Alert deduplication.
+- Threat investigation.
+- Incident severity.
+- Impact analysis.
+- Response recommendations.
+- Evidence collection.
+- Incident containment orchestration.
+
+Provide integration with existing EDR and XDR products.
+
+Do not claim to provide native kernel-level endpoint detection and prevention merely because an external endpoint security connector is available.
+
+Native endpoint agents, where considered, require a separate security engineering programme covering signed binaries, operating-system integration, privacy, update safety, performance and independent security testing.
+
+### MODULE 4: Security Incident Management
+
+Implement a full incident response lifecycle.
+
+Capabilities:
+
+- Security incident registration.
+- Incident classification.
+- Severity assignment.
+- Incident ownership.
+- Investigation teams.
+- Evidence collection.
+- Attack timeline.
+- Incident containment.
+- Eradication.
+- Recovery.
+- Stakeholder communication.
+- Regulatory notification workflow.
+- Incident closure.
+- Lessons learned.
+- Post-incident review.
+
+Support:
+
+- Ransomware incidents.
+- Phishing.
+- Account compromise.
+- Privilege escalation.
+- Data exfiltration.
+- Insider threats.
+- Malware.
+- Cloud compromise.
+- Supply-chain attacks.
+- API abuse.
+- Denial-of-service.
+- AI-agent misuse.
+
+Support major incident command, communication channels, escalation and evidence preservation.
+
+### MODULE 5: Security Orchestration, Automation and Response (SOAR)
+
+Build a visual security automation platform.
+
+Capabilities:
+
+- Security playbooks.
+- Event-triggered automation.
+- Scheduled security actions.
+- Approval-based workflows.
+- Alert enrichment.
+- Threat intelligence lookup.
+- Incident assignment.
+- Notification.
+- Account disablement.
+- Token revocation.
+- Endpoint isolation through approved connectors.
+- Firewall rule requests.
+- Vulnerability remediation tasks.
+- Evidence collection.
+- Ticket creation.
+- Case escalation.
+
+Create a visual playbook builder.
+
+Support reusable connectors and action libraries.
+
+Every action must have:
+
+- Authorization scope.
+- Risk classification.
+- Execution preconditions.
+- Approval requirements.
+- Execution record.
+- Result verification.
+- Failure handling.
+- Rollback or recovery procedure where possible.
+
+High-impact actions must require explicit human approval.
+
+Do not execute destructive actions or modify customer infrastructure without authorized, documented consent.
+
+### MODULE 6: Threat Intelligence
+
+Build a threat intelligence management capability.
+
+Support:
+
+- Threat indicators.
+- IP addresses.
+- Domains.
+- URLs.
+- File hashes.
+- Malware families.
+- Threat actors.
+- Campaigns.
+- Vulnerabilities.
+- Attack techniques.
+- Threat reports.
+- Intelligence sources.
+- Confidence levels.
+- Indicator expiry.
+- Attribution uncertainty.
+- Intelligence sharing.
+
+Support STIX 2.1 and TAXII interoperability where appropriate.
+
+Provide:
+
+- Threat intelligence ingestion.
+- Indicator normalization.
+- Indicator enrichment.
+- Indicator correlation.
+- Threat actor profiles.
+- Campaign relationships.
+- Threat feeds.
+- Intelligence reports.
+- Threat hunting integration.
+
+Do not treat an indicator match as definitive proof of compromise. Record confidence, context, freshness and source reliability.
+
+### MODULE 7: Threat Hunting and Digital Forensics
+
+Capabilities:
+
+- Threat hunting workspaces.
+- Entity investigation.
+- Event timelines.
+- Search and correlation.
+- Threat hypotheses.
+- Investigation notes.
+- Evidence repositories.
+- File metadata.
+- Hash analysis.
+- Process relationships from integrated telemetry.
+- Network connection analysis.
+- Account activity analysis.
+- Attack timeline reconstruction.
+- Evidence export.
+- Chain of custody.
+
+Support forensic evidence integrity through cryptographic hashes, immutable audit records, timestamps, controlled access and documented evidence handling.
+
+Do not implement invasive collection or access outside authorized systems.
+
+# PART III — CYBERSECURITY POSTURE AND EXPOSURE MANAGEMENT
+
+### MODULE 8: Vulnerability and Exposure Management
+
+Build a complete vulnerability management system.
+
+Capabilities:
+
+- Asset inventory integration.
+- Vulnerability ingestion.
+- CVE tracking.
+- CVSS scoring.
+- Vendor advisories.
+- Vulnerability classification.
+- Exposure assessment.
+- Vulnerability ownership.
+- Remediation tasks.
+- Exception management.
+- Risk acceptance.
+- Remediation deadlines.
+- Verification.
+- Reporting.
+
+Support integrations with established vulnerability scanners and cloud security services.
+
+Prioritize findings using more than CVSS alone.
+
+Consider:
+
+- Exploit availability.
+- Known exploited vulnerability status.
+- Asset criticality.
+- Internet exposure.
+- Business service impact.
+- Data sensitivity.
+- Identity privileges.
+- Threat intelligence.
+- Compensating controls.
+- Remediation feasibility.
+
+Support CISA Known Exploited Vulnerabilities catalogue integration where applicable.
+
+Build risk-based remediation queues.
+
+### MODULE 9: Attack Surface Management
+
+Capabilities:
+
+- External asset inventory.
+- Domain discovery.
+- Subdomain inventory.
+- Public IP inventory.
+- Exposed service inventory.
+- Certificate inventory.
+- Cloud asset exposure.
+- Unknown asset detection.
+- Shadow IT discovery integrations.
+- Internet exposure monitoring.
+- Misconfiguration detection.
+- Exposure ownership.
+- Remediation tracking.
+
+Use authorized and passive discovery methods by default.
+
+Active scanning must require explicit authorization, scope definitions, rate limits and safe operating controls.
+
+### MODULE 10: Cloud Security and CNAPP
+
+Build a multicloud security posture capability.
+
+Support:
+
+- AWS.
+- Microsoft Azure.
+- Google Cloud.
+- Kubernetes.
+- OpenShift.
+- Containers.
+- Serverless.
+- Cloud databases.
+- Cloud storage.
+- Infrastructure as Code.
+- Cloud identities.
+- SaaS integrations.
+
+Capabilities:
+
+- Cloud asset inventory.
+- Cloud configuration assessment.
+- Security posture.
+- Cloud identity and entitlement risk.
+- Misconfiguration detection.
+- Workload vulnerability integration.
+- Container security integration.
+- Kubernetes configuration assessment.
+- Infrastructure-as-code scanning.
+- Cloud compliance mapping.
+- Attack path analysis.
+- Data exposure assessment.
+- Cloud incident integration.
+
+Build a contextual security graph linking:
+
+- Cloud resources.
+- Identities.
+- Network exposure.
+- Vulnerabilities.
+- Sensitive data.
+- Applications.
+- Business services.
+- Ownership.
+
+Prioritize exploitable attack paths and material business impact rather than simply presenting thousands of unrelated findings.
+
+Use agentless cloud API discovery where appropriate and approved agents or sensors when runtime visibility requires them.
+
+### MODULE 11: Identity Security and Privileged Access Risk
+
+Integrate deeply with Quadritech Identity.
+
+Capabilities:
+
+- Identity inventory.
+- Privileged account inventory.
+- Dormant account detection.
+- Excessive privilege detection.
+- Risky authentication events.
+- Privilege escalation indicators.
+- Service account inventory.
+- Machine identity inventory.
+- AI-agent identity inventory.
+- Access review evidence.
+- Segregation of duties conflicts.
+- Privileged access monitoring integrations.
+- Identity threat detection.
+- Access policy violations.
+
+Support:
+
+- Joiner, mover and leaver events.
+- Access certification.
+- Privilege review.
+- Temporary privileged access.
+- Service identity governance.
+- Credential rotation status.
+- Risk-based identity assessments.
+
+Do not duplicate the authentication and credential authority provided by Quadritech Identity.
+
+### MODULE 12: Security Architecture and Application Security
+
+Support secure software development and application security.
+
+Capabilities:
+
+- Application inventory.
+- Application risk assessments.
+- Security architecture reviews.
+- Threat modelling.
+- Software composition analysis integrations.
+- Static application security testing integrations.
+- Dynamic application security testing integrations.
+- Secret scanning integrations.
+- Container image scanning.
+- Infrastructure-as-code scanning.
+- SBOM ingestion.
+- Dependency vulnerability tracking.
+- API security findings.
+- Software supply-chain risk.
+- Secure development policies.
+- Remediation workflows.
+
+Integrate with Quadritech Developer Platform and external GitHub, GitLab and Azure DevOps environments.
+
+# PART IV — DATA SECURITY AND PRIVACY
+
+### MODULE 13: Data Discovery and Classification
+
+Build an enterprise data security management capability.
+
+Support discovery and classification of data across:
+
+- Databases.
+- Data warehouses.
+- Data lakes.
+- Object storage.
+- File systems.
+- Collaboration platforms.
+- Email.
+- SaaS applications.
+- Cloud environments.
+- Data pipelines.
+
+Classification categories should be configurable.
+
+Example levels:
+
+- Public.
+- Internal.
+- Confidential.
+- Restricted.
+- Highly Restricted.
+
+Support sensitive data types:
+
+- Personally identifiable information.
+- Financial information.
+- Health information.
+- Authentication secrets.
+- Payment information.
+- Customer records.
+- Employee records.
+- Intellectual property.
+- Regulated business information.
+
+Capabilities:
+
+- Data asset inventory.
+- Data ownership.
+- Data classification.
+- Sensitive data discovery.
+- Data lineage integration.
+- Data flow mapping.
+- Access analysis.
+- Data risk scoring.
+- Retention policy association.
+- Data exposure detection.
+
+Use metadata and controlled scanning. Do not ingest or persist raw sensitive data unnecessarily.
+
+### MODULE 14: Data Loss Prevention and Information Protection
+
+Build a DLP management and orchestration environment.
+
+Capabilities:
+
+- DLP policy configuration.
+- Sensitive information detection.
+- Policy violation events.
+- Data movement monitoring integrations.
+- Email DLP integrations.
+- Endpoint DLP integrations.
+- Cloud DLP integrations.
+- Remediation workflows.
+- Policy exceptions.
+- Incident investigation.
+- User notifications.
+- Data protection reporting.
+
+Support policy modes:
+
+- Monitor.
+- Warn.
+- Require justification.
+- Block.
+- Escalate.
+
+Actual blocking and enforcement must be performed through supported enforcement integrations or separately engineered, validated enforcement components.
+
+Do not represent an alert-only integration as active DLP prevention.
+
+### MODULE 15: Privacy Management
+
+Build an enterprise privacy management module.
+
+Capabilities:
+
+- Personal data inventory.
+- Records of processing activities.
+- Data controller and processor records.
+- Data subject rights requests.
+- Consent management integrations.
+- Privacy notices.
+- Data retention.
+- Cross-border transfer assessments.
+- Privacy impact assessments.
+- Data protection impact assessments.
+- Privacy incident management.
+- Data breach notification workflows.
+- Data processor agreements.
+- Privacy policy management.
+- Data subject request tracking.
+
+Support configurable jurisdictional requirements.
+
+Include Kenyan data protection requirements and other relevant markets as configurable regulatory profiles.
+
+Do not hardcode a single country's privacy legislation as a universal standard.
+
+### MODULE 16: Insider Risk Management
+
+Capabilities:
+
+- Insider risk indicators.
+- Suspicious access patterns.
+- Data movement indicators.
+- Privilege misuse indicators.
+- Policy violation events.
+- Case management.
+- Investigation workflows.
+- Risk assessments.
+- Escalations.
+- Remediation actions.
+
+Implement privacy-by-design.
+
+Require lawful basis, clear organizational policies, proportionate monitoring, role restrictions and appropriate approvals.
+
+Avoid indiscriminate employee surveillance or automated conclusions about misconduct.
+
+# PART V — GOVERNANCE, RISK AND COMPLIANCE
+
+### MODULE 17: Enterprise Risk Management
+
+Build a configurable enterprise risk management platform.
+
+Support risk categories:
+
+- Strategic risk.
+- Operational risk.
+- Financial risk.
+- Credit risk.
+- Market risk.
+- Liquidity risk.
+- Cybersecurity risk.
+- Technology risk.
+- Data risk.
+- Model risk.
+- AI risk.
+- Compliance risk.
+- Third-party risk.
+- Reputational risk.
+- Legal risk.
+- Environmental and operational resilience risk.
+
+Capabilities:
+
+- Risk identification.
+- Risk taxonomy.
+- Risk register.
+- Risk owner.
+- Risk assessment.
+- Inherent risk.
+- Residual risk.
+- Risk appetite.
+- Risk tolerance.
+- Risk indicators.
+- Risk thresholds.
+- Risk scoring.
+- Risk aggregation.
+- Risk treatment.
+- Risk acceptance.
+- Risk mitigation.
+- Risk monitoring.
+- Risk reporting.
+- Risk escalation.
+
+Support configurable assessment methodologies.
+
+A quantitative risk model should be configurable and transparent.
+
+For example, a risk scoring method may consider likelihood, impact, velocity, control effectiveness and exposure. Do not assume a universal multiplication formula works for every risk class.
+
+Provide:
+
+- Assessment methodology versions.
+- Scoring rationale.
+- Assumptions.
+- Data sources.
+- Approval records.
+- Risk history.
+- Audit trail.
+
+### MODULE 18: Governance, Risk and Compliance (GRC)
+
+Build a unified GRC engine.
+
+Capabilities:
+
+- Governance structures.
+- Risk frameworks.
+- Regulatory obligations.
+- Policies.
+- Standards.
+- Procedures.
+- Controls.
+- Control owners.
+- Control assessments.
+- Control testing.
+- Control evidence.
+- Compliance obligations.
+- Compliance assessments.
+- Gap analysis.
+- Exceptions.
+- Findings.
+- Corrective actions.
+- Compliance reporting.
+- Management attestations.
+
+Build a relationship model connecting:
+
+Regulation → Obligation → Policy → Control → Assessment → Evidence → Finding → Remediation → Assurance.
+
+Support multiple frameworks without duplicating controls unnecessarily.
+
+Provide cross-framework control mapping.
+
+### MODULE 19: Regulatory Compliance Management
+
+Provide a configurable framework library.
+
+Prioritize:
+
+- ISO/IEC 27001.
+- ISO/IEC 27002.
+- ISO 22301.
+- NIST Cybersecurity Framework 2.0.
+- NIST SP 800-53.
+- NIST SP 800-171 where relevant.
+- CIS Controls.
+- COBIT.
+- PCI DSS.
+- SOC 2 Trust Services Criteria.
+- GDPR.
+- Applicable Kenyan data protection requirements.
+- Applicable financial-sector requirements.
+- Applicable telecommunications-sector requirements.
+- Applicable healthcare requirements.
+- Other jurisdiction-specific obligations.
+
+Important:
+
+- Treat regulatory frameworks as versioned content.
+- Track publication and effective dates.
+- Maintain source references.
+- Map overlapping controls.
+- Support jurisdiction and industry applicability.
+- Distinguish mandatory regulatory requirements from voluntary frameworks.
+- Do not claim an organization is certified simply because it completed an internal checklist.
+- Respect licensing and copyright restrictions for framework content. Use authorized source material and original mappings where required.
+
+### MODULE 20: Policy and Standards Management
+
+Capabilities:
+
+- Policy repository.
+- Policy authoring.
+- Policy versioning.
+- Policy approvals.
+- Policy publishing.
+- Policy ownership.
+- Policy review schedules.
+- Policy attestations.
+- Employee acknowledgement.
+- Policy exceptions.
+- Policy-to-control mapping.
+- Policy-to-regulation mapping.
+- Policy effectiveness reporting.
+
+Support policy templates and reusable organizational standards.
+
+### MODULE 21: Audit Management
+
+Build internal and external audit management.
+
+Capabilities:
+
+- Audit universe.
+- Audit plans.
+- Audit schedules.
+- Audit scope.
+- Audit objectives.
+- Audit programs.
+- Audit procedures.
+- Evidence requests.
+- Evidence collection.
+- Findings.
+- Recommendations.
+- Management responses.
+- Corrective actions.
+- Audit reports.
+- Follow-up reviews.
+- Audit trails.
+
+Support:
+
+- Internal audit.
+- External audit.
+- Regulatory audit.
+- IT audit.
+- Cybersecurity audit.
+- Data protection audit.
+- Model risk audit.
+- Supplier audit.
+
+Maintain evidence provenance and integrity.
+
+### MODULE 22: Third-Party and Vendor Risk Management
+
+Build a complete TPRM platform.
+
+Capabilities:
+
+- Vendor onboarding.
+- Supplier inventory.
+- Criticality assessment.
+- Due diligence.
+- Security questionnaires.
+- Privacy assessments.
+- Financial risk assessment.
+- Regulatory risk assessment.
+- Concentration risk.
+- Fourth-party risk.
+- Contract review tracking.
+- Security certifications.
+- Risk scoring.
+- Remediation plans.
+- Continuous monitoring integrations.
+- Periodic reassessment.
+- Vendor termination.
+
+Connect vendors to:
+
+- Services.
+- Applications.
+- Data assets.
+- Contracts.
+- Business units.
+- Critical infrastructure.
+
+Provide vendor risk dashboards and overdue assessment monitoring.
+
+# PART VI — DIGITAL RESILIENCE AND BUSINESS CONTINUITY
+
+### MODULE 23: Business Continuity Management
+
+Build a comprehensive business continuity management environment.
+
+Capabilities:
+
+- Business continuity policy.
+- Business impact analysis.
+- Critical business functions.
+- Critical services.
+- Dependencies.
+- Recovery strategies.
+- Business continuity plans.
+- Crisis management.
+- Business continuity exercises.
+- Exercise results.
+- Lessons learned.
+- Corrective actions.
+
+Support recovery metrics:
+
+- Recovery Time Objective (RTO).
+- Recovery Point Objective (RPO).
+- Maximum Tolerable Period of Disruption (MTPD).
+- Impact tolerance where applicable.
+
+### MODULE 24: Disaster Recovery Management
+
+Capabilities:
+
+- Disaster recovery plans.
+- Recovery procedures.
+- Recovery teams.
+- System recovery priorities.
+- Data recovery requirements.
+- Infrastructure dependencies.
+- Backup status integration.
+- Replication status integration.
+- Recovery testing.
+- Recovery evidence.
+- Recovery exercises.
+- Failover records.
+- Recovery validation.
+- Post-recovery review.
+
+Integrate with Quadritech Digital Operations for infrastructure and service incidents.
+
+Do not treat a successful backup job as proof of recoverability. Track restoration and recovery testing evidence.
+
+### MODULE 25: Operational Resilience
+
+Connect business services, technology dependencies, vendors and recovery arrangements.
+
+Capabilities:
+
+- Critical service identification.
+- Service dependency mapping.
+- Impact tolerance definitions.
+- Scenario analysis.
+- Disruption assessment.
+- Resilience testing.
+- Concentration risk.
+- Third-party dependency analysis.
+- Recovery capability assessment.
+- Management reporting.
+
+Allow organizations to identify services whose disruption would create unacceptable customer, financial or regulatory consequences.
+
+# PART VII — MODEL RISK AND AI GOVERNANCE
+
+### MODULE 26: Model Risk Management
+
+Build a dedicated model governance and risk management capability.
+
+Support models across:
+
+- Credit risk.
+- IFRS 9.
+- IFRS 17.
+- Market risk.
+- Liquidity risk.
+- Fraud.
+- Anti-money laundering.
+- Customer analytics.
+- Pricing.
+- Forecasting.
+- Operational risk.
+- Machine learning.
+- Generative AI.
+
+Capabilities:
+
+- Model inventory.
+- Model classification.
+- Model ownership.
+- Model purpose.
+- Model methodology.
+- Model documentation.
+- Model development records.
+- Model validation.
+- Independent review.
+- Approval.
+- Model deployment tracking.
+- Model monitoring.
+- Drift detection.
+- Performance assessment.
+- Bias and fairness assessment where appropriate.
+- Explainability evidence.
+- Model limitations.
+- Model incidents.
+- Model change management.
+- Retirement.
+
+Support model lifecycle governance.
+
+Separate:
+
+- Model owner.
+- Model developer.
+- Independent validator.
+- Model risk manager.
+- Approver.
+- Monitoring owner.
+
+Enforce segregation of duties.
+
+### MODULE 27: AI Governance and AI Security
+
+Build an AI governance platform for traditional AI, generative AI and autonomous agents.
+
+Capabilities:
+
+- AI system inventory.
+- AI model inventory.
+- AI agent inventory.
+- Use-case registration.
+- AI classification.
+- AI risk assessments.
+- Model documentation.
+- Data provenance.
+- AI supplier assessments.
+- Human oversight.
+- Explainability records.
+- AI policy management.
+- AI testing evidence.
+- Bias assessment.
+- Security assessment.
+- Runtime monitoring integrations.
+- Prompt and output risk monitoring.
+- AI incident management.
+- Agent permission review.
+- AI change approval.
+- AI retirement.
+
+Address:
+
+- Prompt injection risk.
+- Sensitive data leakage.
+- Excessive agent privileges.
+- Insecure tool invocation.
+- Model supply-chain risks.
+- Data poisoning.
+- Insecure model endpoints.
+- Unsafe autonomous actions.
+- Third-party AI dependencies.
+
+Integrate with Quadritech Identity and the future Quadritech AI Agent Platform.
+
+Treat every AI agent as a governed digital identity with explicit access rights, ownership, lifecycle and auditability.
+
+# PART VIII — SHARED SECURITY INTELLIGENCE
+
+## 5. Build a unified enterprise security graph
+
+This is one of the most important architectural differentiators.
+
+Create a connected graph of:
+
+- Organizations.
+- Business units.
+- Users.
+- Human identities.
+- Privileged identities.
+- Machine identities.
+- AI agents.
+- Endpoints.
+- Applications.
+- APIs.
+- Databases.
+- Data assets.
+- Cloud resources.
+- Network assets.
+- Vulnerabilities.
+- Threat indicators.
+- Security events.
+- Incidents.
+- Risks.
+- Controls.
+- Policies.
+- Regulations.
+- Vendors.
+- Business services.
+- Recovery plans.
+
+Examples of questions the graph must help answer:
+
+1. Which critical business services are exposed to this vulnerability?
+2. Which privileged identities can access the affected environment?
+3. Which systems contain sensitive customer data?
+4. Which vendors support the affected business service?
+5. Which controls are supposed to mitigate this risk?
+6. Which controls are ineffective or overdue for testing?
+7. Which incidents are associated with the same attack path?
+8. Which AI agents can access sensitive datasets?
+9. Which business services may be affected by a cloud compromise?
+10. Which regulatory obligations may be affected by a data breach?
+
+Implement graph traversal, impact analysis and contextual risk scoring.
+
+Use a graph database or graph processing engine only where justified by actual query requirements.
+
+Maintain an authoritative source for each relationship and record confidence and provenance.
+
+## 6. Enterprise security data architecture
+
+Build a security data platform that supports:
+
+- High-volume event ingestion.
+- Historical event storage.
+- Search.
+- Correlation.
+- Analytics.
+- Threat hunting.
+- Data enrichment.
+- Entity resolution.
+- Security graph construction.
+- Detection engineering.
+- Evidence retention.
+
+Separate operational transactional data from security telemetry and long-term analytical storage.
+
+Consider:
+
+- PostgreSQL for transactional records.
+- Kafka or compatible streaming infrastructure for event ingestion.
+- Object storage for economical long-term event retention.
+- A search and analytics engine for security investigation.
+- Redis for caching and coordination.
+- Graph technology for contextual relationships.
+- Analytical storage for risk and compliance reporting.
+
+Choose technologies based on cost, performance, reliability and operational maturity.
+
+## 7. Open security standards and interoperability
+
+Adopt appropriate standards:
+
+- OCSF for normalized cybersecurity event data.
+- STIX 2.1 and TAXII for threat intelligence.
+- Sigma for portable detection rules.
+- MITRE ATT&CK for adversary technique mapping.
+- CVE and CVSS for vulnerability identification and scoring.
+- CPE and SBOM formats for software component identification.
+- OpenTelemetry for applicable observability telemetry.
+- OpenAPI for APIs.
+- OAuth 2.0 and OIDC for authorization and authentication integrations.
+- SCIM where identity provisioning is required.
+
+Use standards to reduce vendor lock-in and improve integration.
+
+Do not invent proprietary formats where established interoperable standards are suitable.
+
+# PART IX — AI-NATIVE SECURITY
+
+## 8. Security AI assistant
+
+Create a permission-aware security assistant.
+
+Capabilities:
+
+- Natural-language security search.
+- Security incident summarization.
+- Threat intelligence summarization.
+- Investigation assistance.
+- Detection rule assistance.
+- Log query generation.
+- Risk analysis.
+- Vulnerability prioritization.
+- Control gap analysis.
+- Audit evidence summarization.
+- Policy drafting.
+- Compliance mapping assistance.
+- Model risk analysis.
+- Security report generation.
+- Incident postmortem drafting.
+
+All AI outputs must distinguish verified facts, inferred findings and recommendations.
+
+Provide source references for material conclusions.
+
+## 9. Specialized security agents
+
+Create a governed agent framework with specialized agents:
+
+1. SOC Triage Agent.
+2. Threat Investigation Agent.
+3. Threat Hunting Assistant.
+4. Detection Engineering Agent.
+5. Vulnerability Prioritization Agent.
+6. Cloud Security Agent.
+7. Identity Risk Agent.
+8. Data Protection Agent.
+9. Compliance Assessment Agent.
+10. Enterprise Risk Agent.
+11. Audit Evidence Agent.
+12. Third-Party Risk Agent.
+13. Model Risk Agent.
+14. AI Governance Agent.
+15. Business Resilience Agent.
+
+Each agent must have:
+
+- Unique identity.
+- Defined owner.
+- Purpose.
+- Approved tools.
+- Permission scope.
+- Data access boundaries.
+- Execution policies.
+- Approval requirements.
+- Audit records.
+- Evaluation criteria.
+- Monitoring.
+- Deactivation capability.
+
+Never give agents unrestricted access to the security platform or customer infrastructure.
+
+High-impact decisions and actions must remain under authorized human control.
+
+# PART X — RISK AND CONTROL INTELLIGENCE
+
+## 10. Unified enterprise risk model
+
+Create a shared risk engine.
+
+Each risk record should include:
+
+- Risk identifier.
+- Risk category.
+- Risk owner.
+- Business unit.
+- Risk statement.
+- Root cause.
+- Risk event.
+- Potential consequence.
+- Inherent likelihood.
+- Inherent impact.
+- Inherent exposure.
+- Existing controls.
+- Control effectiveness.
+- Residual likelihood.
+- Residual impact.
+- Residual exposure.
+- Risk appetite.
+- Risk tolerance.
+- Key risk indicators.
+- Thresholds.
+- Risk treatment.
+- Mitigation actions.
+- Due dates.
+- Approvals.
+- Historical assessments.
+
+Support configurable quantitative and qualitative methods.
+
+Implement aggregation across:
+
+- Business units.
+- Legal entities.
+- Countries.
+- Subsidiaries.
+- Group-level portfolios.
+- Risk categories.
+
+Provide risk interdependencies and contagion modelling where appropriate.
+
+Do not automatically combine incomparable risk scores without a documented methodology.
+
+## 11. Continuous control monitoring
+
+Controls should be connected to operational data.
+
+Examples:
+
+- MFA coverage.
+- Privileged account review.
+- Endpoint protection coverage.
+- Patch compliance.
+- Backup recovery testing.
+- Encryption status.
+- Vulnerability remediation.
+- Access review completion.
+- Vendor reassessment.
+- Data retention compliance.
+- Security training completion.
+
+Support:
+
+- Control definition.
+- Control owner.
+- Control objective.
+- Control frequency.
+- Evidence requirements.
+- Testing procedures.
+- Assessment results.
+- Exceptions.
+- Remediation.
+- Effectiveness trend.
+
+Distinguish automated evidence collection from automated control assurance. A technical signal may indicate control status, but the system must not assert that a control is effective without appropriate assessment criteria.
+
+# PART XI — ADMINISTRATION, SECURITY AND TENANCY
+
+## 12. Administration
+
+Build separate administration environments for:
+
+**Quadritech platform operators**
+
+- Tenant provisioning.
+- Product configuration.
+- Global integrations.
+- Platform monitoring.
+- Subscription management.
+- Security operations.
+- Product lifecycle.
+- Platform audit.
+
+**Customer security administrators**
+
+- Organization configuration.
+- User and role management.
+- Security data sources.
+- Policies.
+- Risk frameworks.
+- Control libraries.
+- Regulatory profiles.
+- Retention.
+- Evidence.
+- Integrations.
+
+**Specialized customer roles**
+
+- SOC analysts.
+- Risk managers.
+- Auditors.
+- Compliance officers.
+- Privacy officers.
+- Model risk officers.
+- Executives.
+
+Use least privilege and segregation of duties.
+
+Platform operators must not automatically have unrestricted access to customer evidence or sensitive telemetry.
+
+## 13. Multi-tenancy and data isolation
+
+Support:
+
+- SaaS multi-tenancy.
+- Dedicated tenant options.
+- Private deployments where commercially justified.
+- Organization-specific retention.
+- Customer-specific encryption arrangements where supported.
+- Tenant-aware search.
+- Tenant-aware security analytics.
+- Tenant-specific integrations.
+- Tenant-specific evidence storage.
+
+Enforce isolation across databases, telemetry, search indexes, object storage, caches, queues, APIs and AI retrieval.
+
+Security event ingestion must never allow one customer to query another customer's records.
+
+## 14. Security of the platform itself
+
+The platform is a high-value security target. Protect it accordingly.
+
+Implement:
+
+- Zero Trust principles.
+- MFA.
+- Strong service authentication.
+- Encryption in transit and at rest.
+- Key management.
+- Secrets management.
+- Secure development lifecycle.
+- Dependency scanning.
+- Container scanning.
+- Infrastructure security.
+- API protection.
+- Rate limiting.
+- Audit logging.
+- Administrative approval controls.
+- Immutable or tamper-evident audit records.
+- Backup protection.
+- Disaster recovery.
+- Security monitoring.
+- Vulnerability management.
+
+Require independent security testing before production deployment.
+
+# PART XII — UX AND PRODUCT EXPERIENCE
+
+## 15. Design principles
+
+Create a premium enterprise interface.
+
+Use Quadritech's blue-and-white design language.
+
+The experience should combine:
+
+- High-density SOC investigation views.
+- Clear executive risk dashboards.
+- Efficient GRC workflows.
+- Intuitive privacy management.
+- Contextual security graphs.
+- Accessible forms and tables.
+- Configurable dashboards.
+- Global search.
+- Role-based navigation.
+
+Avoid presenting every module as an unrelated application.
+
+Create a unified experience while preserving distinct workspaces for:
+
+- SOC.
+- Threat intelligence.
+- Vulnerability management.
+- GRC.
+- Audit.
+- Privacy.
+- Risk.
+- AI governance.
+- Business resilience.
+
+Suggested main navigation:
+
+1. Security Command Center.
+2. Security Operations.
+3. Incidents.
+4. Threat Intelligence.
+5. Threat Hunting.
+6. Vulnerabilities.
+7. Attack Surface.
+8. Cloud Security.
+9. Identity Security.
+10. Data Security.
+11. Privacy.
+12. Enterprise Risk.
+13. GRC.
+14. Policies.
+15. Controls.
+16. Audits.
+17. Third-Party Risk.
+18. Business Continuity.
+19. Disaster Recovery.
+20. Model Risk.
+21. AI Governance.
+22. Security Analytics.
+23. Automation.
+24. Integrations.
+25. Administration.
+
+Make navigation configurable according to product entitlement and user permissions.
+
+# PART XIII — COMMERCIAL PRODUCT STRATEGY
+
+## 16. Product editions
+
+Design configurable commercial packages.
+
+### Security Essentials
+
+- Security dashboard.
+- Security incident management.
+- Basic log integrations.
+- Basic vulnerability tracking.
+- Security policies.
+- Basic risk registers.
+
+### Security Operations
+
+- SIEM.
+- Detection engineering.
+- Threat intelligence.
+- Incident investigation.
+- SOAR.
+- Threat hunting.
+- Security analytics.
+
+### Enterprise Governance
+
+- Enterprise risk.
+- GRC.
+- Compliance.
+- Audit.
+- Policy management.
+- Third-party risk.
+- Control monitoring.
+
+### Enterprise Protection
+
+- Cloud security.
+- Identity risk.
+- Data security.
+- Privacy management.
+- Exposure management.
+- Advanced integrations.
+
+### AI & Resilience
+
+- AI governance.
+- Model risk.
+- Business continuity.
+- Disaster recovery.
+- Advanced AI-assisted security.
+- Resilience analytics.
+
+### Regulated Enterprise / Dedicated
+
+- Dedicated deployment options.
+- Advanced data isolation.
+- Configurable retention.
+- Additional governance.
+- Industry-specific regulatory mappings.
+- Contractual support arrangements.
+
+These are proposed packaging categories, not promises that every capability is immediately available.
+
+Implement subscription entitlements, licensing, quotas, usage metering and billing integration.
+
+# PART XIV — PUBLIC DEMO ENVIRONMENT
+
+## 17. Demonstration environment
+
+Expose the product through:
+
+- /demos/security
+- /try/security
+
+Build a synthetic organization with:
+
+- Employees.
+- Privileged identities.
+- Endpoints.
+- Servers.
+- Applications.
+- Cloud resources.
+- Security alerts.
+- Threat indicators.
+- Vulnerabilities.
+- Risks.
+- Policies.
+- Controls.
+- Audit evidence.
+- Compliance frameworks.
+- Vendor assessments.
+- AI systems.
+
+Provide guided demonstrations of:
+
+1. SOC dashboard.
+2. SIEM ingestion and detection.
+3. Incident investigation.
+4. Threat intelligence.
+5. Vulnerability prioritization.
+6. Cloud attack path analysis.
+7. Data classification.
+8. Risk management.
+9. Compliance mapping.
+10. Audit management.
+11. Third-party risk.
+12. AI governance.
+
+Demonstrate realistic workflows using synthetic data and simulated events.
+
+Do not connect public demos to production customer environments or real security telemetry.
+
+# PART XV — IMPLEMENTATION ROADMAP
+
+## 18. Phase 0: Research and architecture
+
+Before coding:
+
+1. Inspect existing Quadritech architecture.
+2. Review Quadritech Identity.
+3. Review Quadritech Command Center architecture.
+4. Establish product requirements.
+5. Build competitor capability matrix.
+6. Define domain boundaries.
+7. Define security data architecture.
+8. Define unified risk and asset model.
+9. Define standards and interoperability.
+10. Create a security threat model.
+11. Create the delivery roadmap.
+
+## 19. Phase 1: Platform foundation
+
+Implement:
+
+- Product shell.
+- Identity integration.
+- Tenant management.
+- Roles and permissions.
+- Organization management.
+- Audit system.
+- Security data source registry.
+- Asset and entity registry.
+- Risk foundation.
+- Evidence repository.
+- Global search foundation.
+
+## 20. Phase 2: Core GRC and risk
+
+Implement:
+
+- Enterprise risk.
+- Risk assessments.
+- Risk appetite.
+- KRI management.
+- Policy management.
+- Control library.
+- Compliance framework library.
+- Control assessments.
+- Audit management.
+- Findings and remediation.
+
+## 21. Phase 3: SOC and SIEM foundation
+
+Implement:
+
+- Event ingestion.
+- Event normalization.
+- Security event storage.
+- Search.
+- Detection engine.
+- Alert management.
+- Incident management.
+- Investigation workspace.
+- Threat intelligence integration.
+
+## 22. Phase 4: Security operations expansion
+
+Implement:
+
+- SOAR.
+- Detection lifecycle.
+- Threat hunting.
+- Cross-domain correlation.
+- Vulnerability integrations.
+- Endpoint security integrations.
+- Identity threat integrations.
+- Security analytics.
+
+## 23. Phase 5: Exposure and data protection
+
+Implement:
+
+- Cloud security posture.
+- Vulnerability management.
+- Attack surface management.
+- Identity risk.
+- Data discovery.
+- Classification.
+- DLP integrations.
+- Privacy management.
+- Insider risk workflows.
+
+## 24. Phase 6: Resilience and AI governance
+
+Implement:
+
+- Third-party risk.
+- Business continuity.
+- Disaster recovery.
+- Operational resilience.
+- Model risk.
+- AI governance.
+- AI security.
+- Security agents.
+
+## 25. Phase 7: Enterprise readiness
+
+Implement:
+
+- Advanced tenant isolation.
+- Production security hardening.
+- Performance testing.
+- Load testing.
+- Security testing.
+- Recovery testing.
+- Compliance evidence.
+- Documentation.
+- Customer onboarding.
+- Subscription management.
+- Public demo environments.
+
+Do not attempt to implement every capability in one development sprint.
+
+# PART XVI — QUALITY AND ACCEPTANCE
+
+## 26. Functional acceptance criteria
+
+The platform must demonstrate:
+
+1. Customers can create isolated organizations.
+2. Users authenticate through Quadritech Identity.
+3. Role-based authorization is enforced on the backend.
+4. Security data sources can be registered and monitored.
+5. Events can be ingested and normalized.
+6. Detection rules can be created, tested and deployed.
+7. Security incidents can be investigated.
+8. Incidents can be correlated across multiple sources.
+9. Threat intelligence can enrich security events.
+10. Vulnerabilities can be prioritized using contextual risk.
+11. Cloud security findings can be associated with assets.
+12. Enterprise risks can be assessed and monitored.
+13. Policies and controls can be managed.
+14. Control assessments can retain evidence.
+15. Audits can be planned and executed.
+16. Third-party risks can be assessed.
+17. Data assets can be discovered and classified.
+18. Privacy assessments can be tracked.
+19. Model and AI inventories can be maintained.
+20. Business continuity plans can be documented and tested.
+21. SOAR actions enforce authorization and approval.
+22. AI recommendations retain source and confidence information.
+23. Tenant boundaries are tested.
+24. Administrative actions are audited.
+
+## 27. Non-functional acceptance criteria
+
+Test:
+
+- Security.
+- Performance.
+- Reliability.
+- Availability.
+- Data integrity.
+- Scalability.
+- Tenant isolation.
+- Search performance.
+- Event ingestion throughput.
+- Detection latency.
+- Alert processing latency.
+- Evidence integrity.
+- Backup and restoration.
+- Disaster recovery.
+- API reliability.
+- Integration resilience.
+
+Measure event volume, ingestion cost, storage cost, retention and query performance using realistic test workloads.
+
+Do not claim SIEM performance or enterprise scale without measured evidence.
+
+## 28. Required engineering deliverables
+
+Produce:
+
+1. Product Requirements Document.
+2. Competitor capability matrix.
+3. Product domain architecture.
+4. Security architecture.
+5. Data architecture.
+6. Event schema.
+7. SIEM ingestion architecture.
+8. Detection engineering framework.
+9. Unified entity and security graph model.
+10. Enterprise risk model.
+11. GRC domain model.
+12. Regulatory framework mapping architecture.
+13. CMDB and asset integration design.
+14. API specification.
+15. Integration catalogue.
+16. Identity integration design.
+17. Multi-tenant security model.
+18. Threat model.
+19. UX information architecture.
+20. UI design system.
+21. Development roadmap.
+22. Automated test strategy.
+23. Security testing strategy.
+24. Deployment architecture.
+25. Observability architecture.
+26. Operational runbooks.
+27. Administrator documentation.
+28. Analyst documentation.
+29. Compliance officer documentation.
+30. Customer demo environment.
+
+Maintain a capability register showing:
+
+- Implemented.
+- Partially implemented.
+- Externally integrated.
+- Simulated.
+- Planned.
+
+Never claim native functionality where the product only consumes a third-party integration.
+
+# FINAL ENGINEERING DIRECTIVE
+
+Build Quadritech Security & Compliance Console as a world-class enterprise security, risk and governance platform.
+
+The product must not be a superficial combination of SIEM and GRC screens.
+
+It must create a unified intelligence foundation connecting:
+
+**Identity → Assets → Data → Threats → Vulnerabilities → Incidents → Risks → Controls → Compliance → Remediation → Assurance → Resilience.**
+
+It must serve both security operations teams and enterprise governance professionals.
+
+It must be independently deployable and commercially distributable, with a strong integration architecture for Quadritech products and external enterprise security systems.
+
+Prioritize:
+
+- Security engineering.
+- Reliability.
+- Data integrity.
+- Interoperability.
+- Contextual risk prioritization.
+- Explainability.
+- Evidence traceability.
+- Tenant isolation.
+- Regulatory flexibility.
+- Operational usability.
+
+Begin with research, architecture discovery and the product capability matrix. Then implement the foundational platform in validated phases.
+
+Do not optimize for the number of screens delivered. Optimize for the quality, correctness, security and real-world usefulness of the capabilities delivered.
+
+## **3. The five design decisions I would insist on**
+
+These are especially important because this product can become very complex and expensive if its architecture is not disciplined.
+
+**QSCC architecture acceptance checklist**
+
+0/5 verified
+
+In progress
+
+One unified security data and entity model across SIEM, XDR integrations, GRC, risk and data security.
+
+A connected security graph linking identities, assets, vulnerabilities, data, threats and business services.
+
+A genuine detection engineering lifecycle with testing, versioning, deployment and coverage measurement.
+
+A unified risk-control-evidence-remediation model supporting continuous assurance.
+
+A governed automation and AI execution framework with scoped permissions, human approvals and auditable actions.
+
+## **4. Standards and research references**
+
+These should be treated as the initial research library for the engineering team.
+
+| Standard or product                                                                                                                                                                 | Why it matters                                                    |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| [Microsoft Defender Integrated Security Operations](https://learn.microsoft.com/en-us/unified-secops/overview-plan?utm_source=chatgpt.com)                                          | Unified SIEM, XDR, threat intelligence, AI and response           |
+| [Microsoft Sentinel architecture](https://learn.microsoft.com/en-us/azure/sentinel/sentinel-overview?utm_source=chatgpt.com)                                                        | Modern SIEM, security data and threat investigation               |
+| [Splunk Enterprise Security](https://www.splunk.com/en_us/products/enterprise-security.html?utm_source=chatgpt.com)                                                                 | Detection, TDIR, SOAR and UEBA                                    |
+| [ServiceNow Integrated Risk Management](https://www.servicenow.com/products/integrated-risk-management.html?utm_source=chatgpt.com)                                                 | Connected enterprise risk and compliance                          |
+| [Archer Integrated Risk Management](https://www.archerirm.com/roles?utm_source=chatgpt.com)                                                                                         | Enterprise risk, audit, controls, third-party risk and resilience |
+| [CrowdStrike Falcon](https://www.crowdstrike.com/en-us/platform/?utm_source=chatgpt.com)                                                                                            | Endpoint, identity, cloud and AI security                         |
+| [Wiz Cloud and AI Security](https://www.wiz.io/platform?utm_source=chatgpt.com)                                                                                                     | Cloud security graph, attack paths and code-to-cloud              |
+| [OneTrust Privacy Operations](https://www.onetrust.com/products/privacy-operations/?utm_source=chatgpt.com)                                                                         | Data mapping, privacy assessments and privacy workflows           |
+| [NIST Cybersecurity Framework 2.0](https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=957258\&utm_source=chatgpt.com)                                                           | Govern, Identify, Protect, Detect, Respond and Recover            |
+| [NIST CSF 2.0 implementation guidance](https://www.nist.gov/cyberframework/faqs?utm_source=chatgpt.com)                                                                             | Profiles, outcomes and risk management                            |
+| [OneTrust Data Mapping](https://docs.onetrust.com/en/privacy-professional/documenting-data-flows-and-processing-activities/data-mapping-automation-overview?utm_source=chatgpt.com) | Personal data flows and processing records                        |
+
+The NIST CSF 2.0 structure is particularly important: it has six concurrent functions—Govern, Identify, Protect, Detect, Respond and Recover—and supports organizational current and target profiles. This gives QSCC a sound foundation for connecting operational security to governance and measurable improvement.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://tsapps.nist.gov\&sz=32)
+
+tsapps.nist.gov+2
+
+
+
+## **5. My strategic recommendation for Quadritech**
+
+There is an opportunity to make this product particularly strong in regulated enterprises.
+
+I would make three capabilities signature differentiators:
+
+**1. Enterprise Risk Intelligence**
+
+Connect cyber events, technology risks, data risks, model risks and AI risks to business services, risk appetite, KRIs, controls and subsidiaries. This should support group-level and entity-level risk aggregation without losing the underlying evidence.
+
+**2. Security-to-Governance Intelligence**
+
+When a security event occurs, the platform should help establish which assets, services, controls, policies, regulations, customers and business processes may be affected. It should create the appropriate remediation and evidence workflows.
+
+**3. AI and Model Risk Governance**
+
+Do not leave AI governance as an afterthought. Organizations will increasingly need to inventory AI systems, assess models, govern agents, monitor permissions and maintain evidence of appropriate human oversight. Integrate this deeply with Quadritech Identity.
+
+One important boundary: build the SIEM, risk, GRC, compliance and orchestration capabilities as core Quadritech technology, but initially integrate with mature endpoint agents, vulnerability scanners and cloud security sensors rather than attempting to recreate every specialized security engine. That will make the first production releases much more achievable.
+
+**Next product in our sequence: Quadritech Developer Platform.** We will benchmark GitHub, GitLab, Azure DevOps, Jenkins, Backstage, Harness, CircleCI, SonarQube and other leading engineering platforms, with the objective of creating a complete developer and software delivery ecosystem.

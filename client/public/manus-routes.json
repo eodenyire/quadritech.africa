@@ -1,0 +1,26 @@
+{
+  "routes": [
+    { "path": "/", "title": "Quadritech Solutions" },
+    { "path": "/company", "title": "Company" },
+    { "path": "/company/mission", "title": "Mission and vision" },
+    { "path": "/company/leadership", "title": "Leadership and governance" },
+    { "path": "/company/careers", "title": "Careers" },
+    { "path": "/company/newsroom", "title": "Newsroom" },
+    { "path": "/products", "title": "Products" },
+    { "path": "/products/:slug", "title": "Product detail" },
+    { "path": "/solutions", "title": "Solutions" },
+    { "path": "/solutions/:slug", "title": "Solution detail" },
+    { "path": "/industries", "title": "Industries" },
+    { "path": "/industries/:slug", "title": "Industry detail" },
+    { "path": "/technology", "title": "Technology and innovation" },
+    { "path": "/developers", "title": "Developers" },
+    { "path": "/resources", "title": "Resources" },
+    { "path": "/contact", "title": "Contact" },
+    { "path": "/admin", "title": "Command Center service gateway" },
+    { "path": "/admin/identity", "title": "Quadritech Identity readiness" },
+    { "path": "/admin/workspace", "title": "Enterprise Workspace access gate" },
+    { "path": "/privacy", "title": "Privacy notice draft" },
+    { "path": "/cookies", "title": "Cookie notice draft" },
+    { "path": "/terms", "title": "Terms draft" }
+  ]
+}
