@@ -3,6 +3,10 @@ import { Route, Switch, useLocation } from "wouter";
 import { industries, products, solutions } from "./data/siteData";
 import { ContactPage, ContentPage, HomePage, NotFoundPage, PortfolioIndex, PortfolioPageView, ProductPage, ProductsPage } from "./pages/SitePages";
 import { CommandCenterPage, IdentityReadinessPage, WorkspaceGatePage } from "./pages/AdminPages";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { LoginPage } from "@/pages/LoginPage";
+import { DashboardPage } from "@/pages/DashboardPage";
+import { ProductLauncherPage } from "@/pages/ProductLauncherPage";
 
 type Meta = { title: string; description: string };
 const fixedMeta: Record<string, Meta> = {
@@ -47,7 +51,11 @@ export default function App(){return <><Metadata/><Switch>
   <Route path="/solutions">{()=> <PortfolioIndex type="solution"/>}</Route><Route path="/solutions/:slug">{params=><PortfolioPageView slug={params.slug} type="solution"/>}</Route>
   <Route path="/industries">{()=> <PortfolioIndex type="industry"/>}</Route><Route path="/industries/:slug">{params=><PortfolioPageView slug={params.slug} type="industry"/>}</Route>
   <Route path="/company">{()=> <ContentPage kind="company"/>}</Route><Route path="/company/mission">{()=> <ContentPage kind="mission"/>}</Route><Route path="/company/leadership">{()=> <ContentPage kind="leadership"/>}</Route><Route path="/company/careers">{()=> <ContentPage kind="careers"/>}</Route><Route path="/company/newsroom">{()=> <ContentPage kind="newsroom"/>}</Route>
-  <Route path="/technology">{()=> <ContentPage kind="technology"/>}</Route><Route path="/developers">{()=> <ContentPage kind="developers"/>}</Route><Route path="/resources">{()=> <ContentPage kind="resources"/>}</Route><Route path="/contact" component={ContactPage}/><Route path="/admin/workspace" component={WorkspaceGatePage}/><Route path="/admin" component={CommandCenterPage}/><Route path="/privacy">{()=> <ContentPage kind="privacy"/>}</Route><Route path="/cookies">{()=> <ContentPage kind="cookies"/>}</Route><Route path="/terms">{()=> <ContentPage kind="terms"/>}</Route>
+  <Route path="/technology">{()=> <ContentPage kind="technology"/>}</Route><Route path="/developers">{()=> <ContentPage kind="developers"/>}</Route><Route path="/resources">{()=> <ContentPage kind="resources"/>}</Route><Route path="/contact" component={ContactPage}/><Route path="/admin/workspace" component={WorkspaceGatePage}/>
+  <Route path="/admin/login" component={LoginPage}/>
+  <Route path="/admin/dashboard" component={DashboardPage}/>
+  <Route path="/admin/products/:productId">{params=><ProductLauncherPage productId={params.productId}/>}</Route>
+  <Route path="/admin" component={CommandCenterPage}/><Route path="/privacy">{()=> <ContentPage kind="privacy"/>}</Route><Route path="/cookies">{()=> <ContentPage kind="cookies"/>}</Route><Route path="/terms">{()=> <ContentPage kind="terms"/>}</Route>
   <Route path="/admin/identity" component={IdentityReadinessPage}/>
   <Route component={NotFoundPage}/>
 </Switch></>}
